@@ -175,13 +175,21 @@ def main():
     tok, model, vocab, mu_s, sd_s, dcfg = load_models(args.ckpt, args.tokenizer, dev)
 
     # 1) 文本条件采样
+    #    注意：朝向必须用 rot0..rot14 离散 token（见 shapes3d.orientation_phrase），
+    #    不能写 "facing 180 degrees"——那不在数据范围（−30..30）内，也会变成 <unk>。
+    from pi.data.shapes3d import render_text as _rt
+
+    def P(floor, wall, obj, scale, shape, orient):
+        return _rt({"floor_hue": floor, "wall_hue": wall, "object_hue": obj,
+                    "scale": scale, "shape": shape, "orientation": orient}, 0.0, None)
+
     prompts = [
-        "a medium red cube on a blue floor in front of a gray wall, facing 180 degrees",
-        "a medium green sphere on a blue floor in front of a gray wall, facing 180 degrees",
-        "a tiny cyan cylinder on a yellow floor in front of a red wall, facing 60 degrees",
-        "a huge purple capsule on a green floor in front of a orange wall, facing 120 degrees",
-        "a small yellow cube on a red floor in front of a blue wall, facing 0 degrees",
-        "a medium blue sphere on a white floor in front of a black wall, facing 90 degrees",
+        P(5, 8, 0, 4, 0, 7),    # medium red cube, blue floor, gray wall, facing front
+        P(5, 8, 3, 4, 1, 10),   # medium green sphere
+        P(2, 0, 4, 0, 2, 4),    # tiny cyan cylinder, yellow floor, red wall
+        P(3, 1, 6, 7, 3, 12),   # huge purple capsule, green floor, orange wall
+        P(0, 5, 2, 2, 0, 7),    # small yellow cube, red floor, blue wall
+        P(8, 9, 5, 4, 1, 0),    # medium blue sphere, gray floor, brown wall
     ]
     z = sample(model, vocab, prompts, mu_s, sd_s, dev, steps=args.steps,
                cfg_scale=args.cfg, seed=args.seed)
@@ -207,8 +215,8 @@ def main():
 
     # 4) 概念求交：两个条件的速度场相加（真正的组合生成）
     #    对照组：只用 c1 / 只用 c2 / 求交（c1∩c2）
-    c1 = "a medium red cube on a blue floor in front of a gray wall, facing 0 degrees"
-    c2 = "a medium cyan sphere on a blue floor in front of a gray wall, facing 0 degrees"
+    c1 = P(5, 8, 0, 4, 0, 7)   # 红立方
+    c2 = P(5, 8, 4, 4, 1, 7)   # 青球（同场景，只换物体 色/形状）
     zs = []
     for seed in range(3):
         zs.append(sample(model, vocab, [c1], mu_s, sd_s, dev, steps=args.steps,

@@ -7,6 +7,15 @@
 3. 在 z 上做流匹配：z_t = (1-t)z_0 + t z_1，回归速度场 v(z_t, t | c)
 4. 采样：从噪声积分到数据，再交给坐标解码器渲染成像素
 
+v0.5 新增（部分条件训练）
+------------------------
+`--omit_prob 0.3`：**每一步**重新为每张图随机省略 30% 的因子词。
+关键点是"每步重采样"而不是"每图固定一个文本"：
+- 同一张图在不同步会拿到不同的省略组合（有时给颜色、有时不给朝向……）
+- 模型因此学到"只给部分因子时仍要生成合法图像"，这是"文本 = 求交算子"的前提。
+`--text_drop 0.1`：以一定概率把整条文本替换成 `a shape`（训练真正的无条件分支），
+让 CFG（classifier-free guidance）的 uncond 分支不再是分布外的字符串。
+
 这一步就是"生成一个新的图像函数 π_new"：不是生成 patch，而是生成一组基元，
 基元定义了整张图的颜色场。
 """
@@ -18,11 +27,14 @@ import os
 import sys
 import time
 
+import numpy as np
 import torch
 import torch.nn.functional as F
 
 sys.path.insert(0, r"D:\Pi")
-from pi.data.shapes3d import ShapesConfig, ShapesSubset, build_default_vocab
+from pi.data.shapes3d import (
+    ShapesConfig, ShapesSubset, build_default_vocab, factor_dict, render_text,
+)
 from pi.models.func_tokenizer import FuncConfig, FuncTokenizer
 from pi.models.dit import DiTConfig, MMDiTMicro
 from pi.models.text_encoder import TextEncoder
@@ -40,6 +52,23 @@ def unpack(z, feat_dim=16):
     return mu, sigma, h
 
 
+def render_batch(labels, vocab, omit_prob, text_drop, rng):
+    """按当前 omit_prob / text_drop 为一小批样本**现场**渲染文本并编码。
+
+    labels: (B,6) numpy int
+    """
+    ids, msks = [], []
+    for lab in labels:
+        if text_drop > 0 and rng.random() < text_drop:
+            text = "a shape"
+        else:
+            text = render_text(factor_dict(lab), omit_prob, rng)
+        i, m = vocab.encode(text)
+        ids.append(i)
+        msks.append(m)
+    return np.asarray(ids, dtype=np.int64), np.asarray(msks, dtype=bool)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=100)
@@ -53,18 +82,22 @@ def main():
     ap.add_argument("--tokenizer", type=str, default=r"D:\Pi\runs\tokenizer\tokenizer.pt")
     ap.add_argument("--out", type=str, default=r"D:\Pi\runs\gen")
     ap.add_argument("--eval_every", type=int, default=2000)
+    ap.add_argument("--omit_prob", type=float, default=0.0,
+                    help="每步为每个因子独立省略词的概率（部分条件训练）。0=全条件基线")
+    ap.add_argument("--text_drop", type=float, default=0.0,
+                    help="整条文本替换为 a shape 的概率（训练 CFG 无条件分支）")
+    ap.add_argument("--sample_text_every", type=int, default=1,
+                    help="每多少步重新采样一次文本（1=每步都重采样，推荐）")
     args = ap.parse_args()
 
     set_seed(args.seed)
     dev = device()
     cfg = ShapesConfig(subset_size=args.n, seed=args.seed)
-    ds = ShapesSubset(cfg, train=True)
-    val = ShapesSubset(cfg, train=False)
-    dl = torch.utils.data.DataLoader(ds, batch_size=args.batch, shuffle=True, drop_last=True,
-                                     num_workers=0)
-    print(f"train images = {len(ds)}  device = {dev}")
+    ds = ShapesSubset(cfg, train=True, split="train", omit_prob=args.omit_prob)
+    print(f"train images = {len(ds)}  device = {dev}  omit_prob = {args.omit_prob}  "
+          f"text_drop = {args.text_drop}")
 
-    # ---- 加载 tokenizer 并离线编码 -------------------------------------
+    # ---- 加载 tokenizer 并离线编码（只编码图像，文本在训练循环里现渲染） ----
     ck = torch.load(args.tokenizer, map_location="cpu", weights_only=False)
     fcfg = FuncConfig(**ck["cfg"])
     tok = FuncTokenizer(fcfg).to(dev)
@@ -74,18 +107,16 @@ def main():
         p.requires_grad_(False)
 
     def encode_all(dataset):
-        zs, texts, masks = [], [], []
+        zs, labs = [], []
         dl2 = torch.utils.data.DataLoader(dataset, batch_size=64, shuffle=False, num_workers=0)
         with torch.no_grad():
-            for x, ids, m, _ in dl2:
+            for x, _, _, lab in dl2:
                 mu, sigma, h, _ = tok.encode(x.to(dev))
                 zs.append(pack(mu, sigma, h).cpu())
-                texts.append(ids)
-                masks.append(m)
-        return torch.cat(zs), torch.cat(texts), torch.cat(masks)
+                labs.append(lab)
+        return torch.cat(zs), torch.cat(labs)
 
-    Z, IDS, MSK = encode_all(ds)
-    Zv, IDSv, MSKv = encode_all(val)
+    Z, LAB = encode_all(ds)
     print("latent", Z.shape, "mean", Z.mean().item(), "std", Z.std().item())
 
     mu_s = Z.mean(dim=(0, 1))                      # (20,)
@@ -109,13 +140,24 @@ def main():
     Zd = Z.to(dev)
     mu_s_d = mu_s.to(dev)
     sd_s_d = sd_s.to(dev)
+    LAB_np = LAB.numpy()
 
-    def sample_text(batch, idx_pool=None):
-        i = torch.randint(0, IDS.shape[0], (batch,), device="cpu")
-        return IDS[i].to(dev), MSK[i].to(dev)
+    # 文本重采样用的 RNG。固定种子，但每次运行序列不同 → 省略模式会变化
+    text_rng = np.random.default_rng(args.seed + 12345)
+
+    # 预先构建一批"训练用文本"，每 sample_text_every 步换一批（默认每步换）
+    def make_texts(idx):
+        return render_batch(LAB_np[idx.numpy()], vocab, args.omit_prob,
+                            args.text_drop, text_rng)
+
+    # 缓存当前批次的文本，避免每步都渲染（对 batch=64 其实无所谓，但省一点）
+    text_cache = {}
+    cache_step = -1
 
     step = 0
     t0 = time.time()
+    loss_acc = 0.0
+    loss_n = 0
     while step < args.steps:
         perm = torch.randperm(Z.shape[0])
         for b0 in range(0, Z.shape[0] - args.batch + 1, args.batch):
@@ -123,9 +165,22 @@ def main():
                 break
             idx = perm[b0:b0 + args.batch]
             z1 = ((Zd[idx] - mu_s_d) / sd_s_d).float()
-            ids = IDS[idx].to(dev)
-            msk = MSK[idx].to(dev)
             b = z1.shape[0]
+
+            if args.sample_text_every <= 1:
+                ids_np, msk_np = make_texts(idx)
+                ids = torch.from_numpy(ids_np).to(dev)
+                msk = torch.from_numpy(msk_np).to(dev)
+            else:
+                key = tuple(idx.tolist())
+                if (step // args.sample_text_every) != cache_step:
+                    cache_step = step // args.sample_text_every
+                    text_cache = {}
+                if key not in text_cache:
+                    text_cache[key] = make_texts(idx)
+                ids_np, msk_np = text_cache[key]
+                ids = torch.from_numpy(ids_np).to(dev)
+                msk = torch.from_numpy(msk_np).to(dev)
 
             z0 = torch.randn_like(z1)
             # logit-normal 时间步采样（扩散/流匹配的标准做法）
@@ -145,11 +200,15 @@ def main():
             ema.update(model)
             sched.step()
             step += 1
+            loss_acc += float(loss.item())
+            loss_n += 1
 
             if step % 200 == 0 or step == 1:
                 el = time.time() - t0
-                print(f"step {step:6d}/{args.steps}  loss {loss.item():.4f}  "
+                print(f"step {step:6d}/{args.steps}  loss {loss_acc/max(loss_n,1):.4f}  "
                       f"{el:.0f}s  ({step/el:.2f} it/s)  lr {sched.get_last_lr()[0]:.2e}")
+                loss_acc = 0.0
+                loss_n = 0
 
     os.makedirs(args.out, exist_ok=True)
     save_ckpt(os.path.join(args.out, "gen.pt"), model, ema=ema, step=step,

@@ -36,3 +36,7 @@ desktop.ini
 # ---- 编辑器 ----
 .vscode/
 .idea/
+
+# ---- v0.5: 训练/评测日志与临时探针（噪音大，不入库）----
+runs/**/*.txt
+runs/eval/_scratch/

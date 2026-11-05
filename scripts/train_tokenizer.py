@@ -86,12 +86,12 @@ def main():
     print(f"device = {dev}")
 
     cfg = ShapesConfig(subset_size=args.n, seed=args.seed)
-    ds = ShapesSubset(cfg, train=True)
+    ds = ShapesSubset(cfg, train=True, split="train")
     dl = torch.utils.data.DataLoader(ds, batch_size=args.batch, shuffle=True, drop_last=True,
                                      num_workers=0, persistent_workers=False)
-    val = torch.utils.data.DataLoader(ShapesSubset(cfg, train=False), batch_size=args.batch,
+    val = torch.utils.data.DataLoader(ShapesSubset(cfg, train=False, split="val"), batch_size=args.batch,
                                       shuffle=False, num_workers=0)
-    print(f"train images = {len(ds)}")
+    print(f"train images = {len(ds)}  val images = {len(val.dataset)}")
 
     fcfg = FuncConfig(image_size=cfg.image_size, n_slots=args.k_max,
                       width=args.width, feat_dim=16, k_min=args.k_min)

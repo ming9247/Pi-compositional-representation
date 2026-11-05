@@ -1,0 +1,235 @@
+{
+  "ckpt": "D:\\Pi\\runs\\gen_3000_full\\gen.pt",
+  "partial": {
+    "only_object_color": {
+      "text": "a red",
+      "keep": [
+        "obj_hue"
+      ],
+      "target": {
+        "object_hue": 0
+      },
+      "pixel_diversity": 6.5786943435668945,
+      "specified_color_accuracy": {
+        "object_hue": 0.6666666666666666
+      },
+      "specified_mean": 0.6666666666666666
+    },
+    "only_floor_color": {
+      "text": "on a blue floor",
+      "keep": [
+        "floor"
+      ],
+      "target": {
+        "floor_hue": 6
+      },
+      "pixel_diversity": 7.546609878540039,
+      "specified_color_accuracy": {
+        "floor_hue": 0.8333333333333334
+      },
+      "specified_mean": 0.8333333333333334
+    },
+    "only_wall_color": {
+      "text": "in front of a magenta wall",
+      "keep": [
+        "wall"
+      ],
+      "target": {
+        "wall_hue": 8
+      },
+      "pixel_diversity": 1.4127768278121948,
+      "specified_color_accuracy": {
+        "wall_hue": 1.0
+      },
+      "specified_mean": 1.0
+    },
+    "only_shape": {
+      "text": "a sphere",
+      "keep": [
+        "shape"
+      ],
+      "target": {
+        "shape": 2
+      },
+      "pixel_diversity": 73.73458862304688
+    },
+    "only_scale": {
+      "text": "a huge",
+      "keep": [
+        "size"
+      ],
+      "target": {
+        "scale": 7
+      },
+      "pixel_diversity": 77.18424987792969
+    },
+    "only_orientation": {
+      "text": "facing rot0",
+      "keep": [
+        "orient"
+      ],
+      "target": {
+        "orientation": 0
+      },
+      "pixel_diversity": 42.75437545776367
+    },
+    "obj_plus_shape": {
+      "text": "a red cube",
+      "keep": [
+        "obj_hue",
+        "shape"
+      ],
+      "target": {
+        "object_hue": 0,
+        "shape": 0
+      },
+      "pixel_diversity": 2.403541088104248,
+      "specified_color_accuracy": {
+        "object_hue": 0.0
+      },
+      "specified_mean": 0.0
+    },
+    "floor_plus_wall": {
+      "text": "on a yellow floor in front of a cyan wall",
+      "keep": [
+        "floor",
+        "wall"
+      ],
+      "target": {
+        "floor_hue": 2,
+        "wall_hue": 5
+      },
+      "pixel_diversity": 1.3486483097076416,
+      "specified_color_accuracy": {
+        "floor_hue": 0.0,
+        "wall_hue": 1.0
+      },
+      "specified_mean": 0.5
+    }
+  },
+  "diversity_control": {
+    "full": {
+      "text": "a medium yellow cylinder on a green floor in front of a cyan wall facing rot7",
+      "pixel_diversity": 0.3389837443828583
+    },
+    "partial": {
+      "text": "a yellow",
+      "pixel_diversity": 1.7478556632995605
+    },
+    "ratio_partial_over_full": 5.1561636575867205
+  },
+  "compose": {
+    "obj_red__floor_green": {
+      "c1": "a red",
+      "c2": "on a green floor",
+      "checks": [
+        [
+          "object_hue",
+          0
+        ],
+        [
+          "floor_hue",
+          3
+        ]
+      ],
+      "acc_c1_only": {
+        "object_hue": 0.8333333333333334,
+        "floor_hue": 0.0
+      },
+      "acc_c2_only": {
+        "object_hue": 0.0,
+        "floor_hue": 0.16666666666666666
+      },
+      "acc_intersection": {
+        "object_hue": 0.0,
+        "floor_hue": 0.0
+      },
+      "inter_mean": 0.0,
+      "inter_min": 0.0
+    },
+    "obj_blue__wall_yellow": {
+      "c1": "a cyan",
+      "c2": "in front of a yellow wall",
+      "checks": [
+        [
+          "object_hue",
+          5
+        ],
+        [
+          "wall_hue",
+          2
+        ]
+      ],
+      "acc_c1_only": {
+        "object_hue": 1.0,
+        "wall_hue": 0.0
+      },
+      "acc_c2_only": {
+        "object_hue": 0.16666666666666666,
+        "wall_hue": 1.0
+      },
+      "acc_intersection": {
+        "object_hue": 0.16666666666666666,
+        "wall_hue": 0.16666666666666666
+      },
+      "inter_mean": 0.16666666666666666,
+      "inter_min": 0.16666666666666666
+    },
+    "floor_cyan__wall_magenta": {
+      "c1": "on a cyan floor",
+      "c2": "in front of a magenta wall",
+      "checks": [
+        [
+          "floor_hue",
+          5
+        ],
+        [
+          "wall_hue",
+          8
+        ]
+      ],
+      "acc_c1_only": {
+        "floor_hue": 0.8333333333333334,
+        "wall_hue": 0.0
+      },
+      "acc_c2_only": {
+        "floor_hue": 0.0,
+        "wall_hue": 1.0
+      },
+      "acc_intersection": {
+        "floor_hue": 0.0,
+        "wall_hue": 1.0
+      },
+      "inter_mean": 0.5,
+      "inter_min": 0.0
+    },
+    "floor_orange__obj_red": {
+      "c1": "on a orange floor",
+      "c2": "a red",
+      "checks": [
+        [
+          "floor_hue",
+          1
+        ],
+        [
+          "object_hue",
+          0
+        ]
+      ],
+      "acc_c1_only": {
+        "floor_hue": 0.8333333333333334,
+        "object_hue": 0.3333333333333333
+      },
+      "acc_c2_only": {
+        "floor_hue": 0.0,
+        "object_hue": 0.8333333333333334
+      },
+      "acc_intersection": {
+        "floor_hue": 0.0,
+        "object_hue": 0.0
+      },
+      "inter_mean": 0.0,
+      "inter_min": 0.0
+    }
+  }
+}

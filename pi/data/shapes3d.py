@@ -19,15 +19,33 @@ except ImportError:          # 允许在没有 torch 的环境里预览渲染结
         pass
 
 HUE_NAMES = [
-    "red", "orange", "yellow", "green", "cyan",
-    "blue", "purple", "pink", "gray", "brown",
+    "red", "orange", "yellow", "green", "mint",
+    "cyan", "blue", "purple", "magenta", "pink",
 ]
-SHAPE_NAMES = ["cube", "sphere", "cylinder", "capsule"]
+# v0.5 修正：旧命名 hue8="gray"/hue9="brown" 与实际色（品红/粉）不符；
+# hue4 实际是 H≈146°（春绿），改叫 "mint"。下面 10 个名字按实测 HSV 色相顺序排列。
+SHAPE_NAMES = ["cube", "cylinder", "sphere", "capsule"]
+# ⚠️ v0.5 修正：数据集里 shape 下标实际是 0=cube, 1=cylinder, 2=sphere, 3=capsule。
+# v0.3/v0.4 写成 ["cube","sphere","cylinder","capsule"]，导致 sphere/cylinder 两个
+# 名字长期对调（文本说 "sphere" 实际渲染出圆柱）。已用真值图逐张核对。
+# 尺寸：必须用**单 token**名字。旧写法 "very small"/"medium small"/"medium large" 是
+# 多词，而词表按空格切 → "very" 不在词表里变成 <unk>，直接污染"尺寸"这个因子。
 SIZE_NAMES = [
-    "tiny", "very small", "small", "medium small",
-    "medium", "medium large", "large", "huge",
+    "tiny", "very_small", "small", "medium_small",
+    "medium", "medium_large", "large", "huge",
 ]
 ANGLE_DEG = [-30, -25.7, -21.4, -17.1, -12.9, -8.6, -4.3, 0, 4.3, 8.6, 12.9, 17.1, 21.4, 25.7, 30]
+
+# 朝向的**离散 token**。不要用角度数值：`-17.1` 这类小数会被 SimpleVocab 的
+# 数字归一化规则漏掉 → 变成 <unk> → 朝向信息**完全没有进入文本**。
+# v0.3/v0.4 就是这个状态：所有朝向不同的图共用同一个 <unk> token，
+# 所以"朝向可控"从来没有被真正测试过（模型只可能学到无条件分布）。
+ORIENT_NAMES = [f"rot{i}" for i in range(15)]
+
+
+def orientation_phrase(i: int) -> str:
+    """朝向 → 文本短语。用离散 token（rot0..rot14）而不是角度数值。"""
+    return f"facing {ORIENT_NAMES[int(i)]}"
 
 # 因子顺序（与 3dshapes.h5 的 label 一致）
 # label: [floor_hue, wall_hue, object_hue, scale, shape, orientation]
@@ -56,7 +74,38 @@ def render_text(factors, omit_prob: float = 0.0, rng: np.random.Generator | None
     if rng.random() >= omit_prob:
         parts.append(f"in front of a {HUE_NAMES[factors['wall_hue']]} wall")
     if rng.random() >= omit_prob:
-        parts.append(f"facing {ANGLE_DEG[factors['orientation']]} degrees")
+        parts.append(orientation_phrase(factors["orientation"]))
+    if not parts:
+        parts.append("a shape")
+    return " ".join(parts)
+
+
+def render_selective(factors: dict, keep: set[str] | None = None) -> str:
+    """按**显式指定**保留哪些因子来渲染文本（部分条件评估用，确定性）。
+
+    keep 取值：{"size","obj_hue","shape","floor","wall","orient"}。
+    None 或全集 = 完整描述；空集 = "a shape"。
+    与 `render_text(omit_prob=...)` 的区别：这里是"我要精确控制保留哪几个"，
+    评估时必须确定性，不能用随机省略。
+    """
+    if keep is None:
+        keep = {"size", "obj_hue", "shape", "floor", "wall", "orient"}
+    parts = []
+    obj = []
+    if "size" in keep:
+        obj.append(SIZE_NAMES[factors["scale"]])
+    if "obj_hue" in keep:
+        obj.append(HUE_NAMES[factors["object_hue"]])
+    if "shape" in keep:
+        obj.append(SHAPE_NAMES[factors["shape"]])
+    if obj:
+        parts.append("a " + " ".join(obj))
+    if "floor" in keep:
+        parts.append(f"on a {HUE_NAMES[factors['floor_hue']]} floor")
+    if "wall" in keep:
+        parts.append(f"in front of a {HUE_NAMES[factors['wall_hue']]} wall")
+    if "orient" in keep:
+        parts.append(orientation_phrase(factors["orientation"]))
     if not parts:
         parts.append("a shape")
     return " ".join(parts)
@@ -89,7 +138,7 @@ class SimpleVocab:
 
 def build_default_vocab(max_len: int = 24) -> SimpleVocab:
     words = ["a", "on", "in", "front", "of", "floor", "wall", "facing", "degrees", "shape"]
-    words += HUE_NAMES + SHAPE_NAMES + SIZE_NAMES
+    words += HUE_NAMES + SHAPE_NAMES + SIZE_NAMES + ORIENT_NAMES
     return SimpleVocab(words)
 
 
@@ -100,6 +149,11 @@ class ShapesConfig:
     subset_size: int = 100
     seed: int = 0
     image_size: int = 64
+    # 训练/验证从同一个池子里**不相交**地切分。
+    # 注意：v0.3/v0.4 的 `ShapesSubset(train=False)` 其实用的是训练集本身
+    # （prepare_subset 不看 train 标志），所以历史 PSNR 都是在训练图上报的，
+    # 偏乐观。v0.5 起改为真正留出。
+    val_frac: float = 0.02
 
 
 def prepare_subset(cfg: ShapesConfig):
@@ -126,32 +180,77 @@ def prepare_subset(cfg: ShapesConfig):
     return sub, lab_idx
 
 
-class ShapesSubset(Dataset):
-    """返回 (image_float, text_ids, text_mask, factors)"""
+def factor_dict(lab) -> dict:
+    """label 行（6 个因子下标）→ render_text 需要的 dict。"""
+    return {
+        "floor_hue": int(lab[0]),
+        "wall_hue": int(lab[1]),
+        "object_hue": int(lab[2]),
+        "scale": int(lab[3]),
+        "shape": int(lab[4]),
+        "orientation": int(lab[5]),
+    }
 
-    def __init__(self, cfg: ShapesConfig, omit_prob: float = 0.0, train: bool = True):
-        self.imgs, self.labels = prepare_subset(cfg)
+
+def pool_split(n: int, seed: int, val_frac: float):
+    """把池子 [0,n) 用固定种子切成不相交的 (train_idx, val_idx)。
+
+    排序后再切，保证结果与数据访问顺序无关、可复现。
+    """
+    rng = np.random.default_rng(seed + 777)
+    perm = rng.permutation(n)
+    n_val = max(1, int(round(n * val_frac))) if val_frac > 0 else 0
+    val_idx = np.sort(perm[:n_val]).astype(np.int64)
+    tr_idx = np.sort(perm[n_val:]).astype(np.int64)
+    return tr_idx, val_idx
+
+
+class ShapesSubset(Dataset):
+    """返回 (image_float, text_ids, text_mask, factors)。
+
+    split: "train" / "val"（不相交）。不给则按 train 标志决定。
+    omit_prob: 训练时随机省略因子词的概率（部分条件训练用）。
+    """
+
+    def __init__(self, cfg: ShapesConfig, omit_prob: float = 0.0, train: bool = True,
+                 split: str | None = None, seed_offset: int = 0):
+        self.imgs_all, self.labels_all = prepare_subset(cfg)
+        split = split or ("train" if train else "val")
+        tr_idx, val_idx = pool_split(len(self.imgs_all), cfg.seed, cfg.val_frac)
+        self.indices = tr_idx if split == "train" else val_idx
         self.vocab = build_default_vocab()
         self.omit_prob = omit_prob
-        self.train = train
-        self.rng = np.random.default_rng(cfg.seed + (0 if train else 999))
+        self.train = (split == "train")
+        self.rng = np.random.default_rng(cfg.seed + seed_offset + (0 if self.train else 999))
+        self.epoch = 0
+
+    def set_epoch(self, e: int):
+        """换 epoch 时重置文本 RNG，让同一张图在不同 epoch 拿到不同的省略模式。"""
+        self.epoch = e
+        self.rng = np.random.default_rng(1000 * (self.epoch + 1) + (0 if self.train else 999))
 
     def __len__(self):
-        return len(self.imgs)
+        return len(self.indices)
 
-    def __getitem__(self, i):
+    @property
+    def labels(self):
+        return self.labels_all[self.indices]
+
+    @property
+    def imgs(self):
+        return self.imgs_all[self.indices]
+
+    def __getitem__(self, j):
         import torch
-        img = self.imgs[i]                     # (64,64,3) uint8
-        lab = self.labels[i]
-        f = {
-            "floor_hue": int(lab[0]),
-            "wall_hue": int(lab[1]),
-            "object_hue": int(lab[2]),
-            "scale": int(lab[3]),
-            "shape": int(lab[4]),
-            "orientation": int(lab[5]),
-        }
-        text = render_text(f, self.omit_prob, self.rng if self.train else np.random.default_rng(i))
+        i = int(self.indices[j])
+        img = self.imgs_all[i]                 # (64,64,3) uint8
+        lab = self.labels_all[i]
+        f = factor_dict(lab)
+        if self.train:
+            text = render_text(f, self.omit_prob, self.rng)
+        else:
+            # 验证集永远用**完整**文本，保证评估可复现
+            text = render_text(f, 0.0, None)
         ids, mask = self.vocab.encode(text)
         x = torch.from_numpy(img).permute(2, 0, 1).float() / 255.0
         return (
@@ -213,16 +312,12 @@ def _modal_color(pixels: np.ndarray, bins: int = 8) -> np.ndarray:
 
 
 def extract_colors(img: np.ndarray):
-    """从一张 3D Shapes 图里提取 (物体色, 地面色, 墙面色)。
+    """⚠️ 已废弃（v0.5）：本实现有两个 bug，实测颜色还原准确率 wall=0.20 / object=0.20。
 
-    真实布局（见 runs/realshapes_preview.png）：
-      · 墙在画面上方，并且延伸到画面左右两侧
-      · 地面是中间偏下的梯形
-      · 物体是中心的一个紧致色块
-    所以不能用"下条带=地面"的朴素假设。改用：
-      · 逐行众数 = 该行的背景（墙或地面），因为物体只占很小面积
-      · 中心竖条的上端众数 → 墙色；下端众数 → 地面色
-      · 与所在行背景差异大的像素 → 物体
+    · 墙色取了 `row_mode[:0.18*h]`（那 11 行是天空，恒定色）→ 墙色调色板退化成常数；
+    · 物体掩码用 `d > 40.0`，但输入是 [0,1] 浮点（norm 最大 ~1.7）→ 永远不触发。
+    请改用 `pi.eval.metrics.classify_colors`（固定相机区域掩码 + hue 方向判级，
+    真实图 floor/wall=1.00、object=0.85）。保留此函数仅为兼容历史脚本。
     """
     h, w, _ = img.shape
     cx0, cx1 = int(0.30 * w), int(0.70 * w)
