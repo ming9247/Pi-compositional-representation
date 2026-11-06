@@ -1,0 +1,320 @@
+{
+  "description": "多物体属性绑定任务（2 物体，各带 hue×shape）。留出若干 (hue,shape) 组合，任意物体都不出现留出组合。train/val/test_seen 零泄漏。",
+  "seed": 0,
+  "res": 64,
+  "factor_names": [
+    "left_hue",
+    "left_shape",
+    "right_hue",
+    "right_shape",
+    "scale",
+    "orientation"
+  ],
+  "factor_sizes": [
+    10,
+    4,
+    10,
+    4,
+    1,
+    1
+  ],
+  "geometry": {
+    "mo_scale": 7,
+    "mo_orient": 7,
+    "bg_grad_amp": 0.1,
+    "box_half_y": 21,
+    "note": "scale/orientation 为固定单值；scale 已从初版 4 放大到 7 (约覆盖 20-23% 面积)，背景加共享垂直灰渐变，用于避免 tokenizer 坍塌到均值。"
+  },
+  "hue_names": [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "mint",
+    "cyan",
+    "blue",
+    "purple",
+    "magenta",
+    "pink"
+  ],
+  "shape_names": [
+    "cube",
+    "cylinder",
+    "sphere",
+    "capsule"
+  ],
+  "heldout_pairs": [
+    {
+      "hue": 0,
+      "shape": 0,
+      "color": "red",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 3,
+      "shape": 1,
+      "color": "green",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 6,
+      "shape": 2,
+      "color": "blue",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 9,
+      "shape": 3,
+      "color": "pink",
+      "shape_name": "capsule"
+    }
+  ],
+  "allowed_combos": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      9,
+      2
+    ]
+  ],
+  "n_scenes_unique": 1296,
+  "sizes": {
+    "train": 1024,
+    "val": 256,
+    "test_seen": 40,
+    "test_heldout": 40
+  },
+  "factor_counts": {
+    "train": {
+      "left_hue": [
+        86,
+        108,
+        114,
+        87,
+        116,
+        109,
+        84,
+        119,
+        112,
+        89
+      ],
+      "left_shape": [
+        260,
+        238,
+        270,
+        256
+      ],
+      "right_hue": [
+        84,
+        113,
+        108,
+        93,
+        114,
+        118,
+        85,
+        116,
+        113,
+        80
+      ],
+      "right_shape": [
+        248,
+        256,
+        255,
+        265
+      ]
+    },
+    "val": {
+      "left_hue": [
+        19,
+        34,
+        27,
+        20,
+        24,
+        35,
+        23,
+        24,
+        31,
+        19
+      ],
+      "left_shape": [
+        64,
+        81,
+        49,
+        62
+      ],
+      "right_hue": [
+        24,
+        28,
+        35,
+        15,
+        28,
+        24,
+        22,
+        25,
+        27,
+        28
+      ],
+      "right_shape": [
+        72,
+        66,
+        63,
+        55
+      ]
+    }
+  },
+  "coverage": {
+    "left_hue_covered": 10,
+    "left_shape_covered": 4,
+    "right_hue_covered": 10,
+    "right_shape_covered": 4
+  },
+  "zero_leak": true,
+  "files": {
+    "train_imgs": "mo_train_imgs.npy",
+    "train_labels": "mo_train_labels.npy",
+    "val_imgs": "mo_val_imgs.npy",
+    "val_labels": "mo_val_labels.npy",
+    "test_seen_imgs": "mo_test_seen_imgs.npy",
+    "test_seen_labels": "mo_test_seen_labels.npy",
+    "test_heldout_imgs": "mo_test_heldout_imgs.npy",
+    "test_heldout_labels": "mo_test_heldout_labels.npy"
+  }
+}
