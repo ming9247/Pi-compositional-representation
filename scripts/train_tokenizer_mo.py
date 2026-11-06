@@ -70,11 +70,11 @@ def evaluate(model, loader, device, ks=(4, 8, 16, 24, 32)):
     return out
 
 
-def load_split(prep):
-    tr_i = np.load(os.path.join(prep, "mo_train_imgs.npy"))
-    tr_l = np.load(os.path.join(prep, "mo_train_labels.npy"))
-    va_i = np.load(os.path.join(prep, "mo_val_imgs.npy"))
-    va_l = np.load(os.path.join(prep, "mo_val_labels.npy"))
+def load_split(prep, prefix="mo"):
+    tr_i = np.load(os.path.join(prep, f"{prefix}_train_imgs.npy"))
+    tr_l = np.load(os.path.join(prep, f"{prefix}_train_labels.npy"))
+    va_i = np.load(os.path.join(prep, f"{prefix}_val_imgs.npy"))
+    va_l = np.load(os.path.join(prep, f"{prefix}_val_labels.npy"))
     return tr_i, tr_l, va_i, va_l
 
 
@@ -101,6 +101,7 @@ def main():
                     help="硬门槛：PSNR(K32) − PSNR(K4) 下限（须随 K 明确提升）")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--prep", type=str, default=PREP)
+    ap.add_argument("--prefix", type=str, default="mo", help="数据文件名前缀（mo / mo2）")
     ap.add_argument("--out", type=str, default=r"D:\Pi\runs\tokenizer_mo")
     args = ap.parse_args()
 
@@ -108,7 +109,7 @@ def main():
     dev = device()
     print(f"device = {dev}  seed = {args.seed}  mode = {args.mode}  obj_weight = {args.obj_weight}")
 
-    tr_i, tr_l, va_i, va_l = load_split(args.prep)
+    tr_i, tr_l, va_i, va_l = load_split(args.prep, args.prefix)
     vocab = build_mo_vocab()
     ds = MultiObjectDataset(tr_i, tr_l, vocab, omit_prob=0.0, train=True, seed=args.seed)
     va = MultiObjectDataset(va_i, va_l, vocab, omit_prob=0.0, train=False, seed=args.seed)

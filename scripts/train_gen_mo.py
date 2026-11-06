@@ -74,12 +74,13 @@ def main():
     ap.add_argument("--text_drop", type=float, default=0.1)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--prep", type=str, default=PREP)
+    ap.add_argument("--prefix", type=str, default="mo", help="数据文件名前缀（mo / mo2）")
     args = ap.parse_args()
 
     set_seed(args.seed)
     dev = device()
-    tr_i = np.load(os.path.join(args.prep, "mo_train_imgs.npy"))
-    tr_l = np.load(os.path.join(args.prep, "mo_train_labels.npy"))
+    tr_i = np.load(os.path.join(args.prep, f"{args.prefix}_train_imgs.npy"))
+    tr_l = np.load(os.path.join(args.prep, f"{args.prefix}_train_labels.npy"))
     vocab = build_mo_vocab()
     ds = MultiObjectDataset(tr_i, tr_l, vocab, omit_prob=args.omit_prob, train=True, seed=args.seed)
     print(f"train images = {len(ds)}  device = {dev}  vocab = {len(vocab)}  "
