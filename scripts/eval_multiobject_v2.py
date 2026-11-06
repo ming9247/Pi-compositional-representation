@@ -43,6 +43,10 @@ def main():
     ap.add_argument("--prefix", type=str, default="mo2")
     ap.add_argument("--outdir", type=str, default=r"D:\Pi\runs\multiobject_v2\eval")
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
+    ap.add_argument("--seeds_g1", nargs="+", type=int, default=None,
+                    help="G1 生成种子（默认用 --seeds）")
+    ap.add_argument("--seeds_g2", nargs="+", type=int, default=None,
+                    help="G2 生成种子（默认用 --seeds）")
     ap.add_argument("--steps", type=int, default=60)
     ap.add_argument("--cfg", type=float, default=3.0)
     ap.add_argument("--bootstrap", type=int, default=10000)
@@ -65,7 +69,9 @@ def main():
     ho_imgs = _load(args.prep, f"{p}_test_heldout_imgs.npy")
     ho_lab = _load(args.prep, f"{p}_test_heldout_labels.npy")
     which = _load(args.prep, f"{p}_test_heldout_which.npy")   # 0=左是counter, 1=右是counter
-    print(f"G1(已见) {len(seen_lab)}  G2(留出) {len(ho_lab)} seeds={args.seeds}")
+    seeds_g1 = args.seeds_g1 if args.seeds_g1 else args.seeds
+    seeds_g2 = args.seeds_g2 if args.seeds_g2 else args.seeds
+    print(f"G1(已见) {len(seen_lab)}  G2(留出) {len(ho_lab)}  seeds_g1={seeds_g1}  seeds_g2={seeds_g2}")
 
     # judge 校准
     judge = SceneJudge(res=64)
@@ -75,22 +81,23 @@ def main():
     calibrated_ok = bool(cal["both_acc"] >= 0.99)
 
     print("生成 G1 ...")
-    g1 = gen_all(tok, model, vocab, mu_s, sd_s, dev, seen_lab, args.seeds, args.steps, args.cfg)
+    g1 = gen_all(tok, model, vocab, mu_s, sd_s, dev, seen_lab, seeds_g1, args.steps, args.cfg)
     print("生成 G2 ...")
-    g2 = gen_all(tok, model, vocab, mu_s, sd_s, dev, ho_lab, args.seeds, args.steps, args.cfg)
+    g2 = gen_all(tok, model, vocab, mu_s, sd_s, dev, ho_lab, seeds_g2, args.steps, args.cfg)
 
-    def eval_basic(imgs_by_seed, labels):
+    def eval_basic(imgs_by_seed, labels, seeds):
         S, n = imgs_by_seed.shape[:2]
         both = np.zeros((S, n), bool); left = np.zeros((S, n), bool); right = np.zeros((S, n), bool)
         per_seed = []
         for s in range(S):
             sc = judge.score(imgs_by_seed[s], labels)
             both[s] = sc["both_ok"]; left[s] = sc["left_ok"]; right[s] = sc["right_ok"]
+            sc["seed"] = int(seeds[s])
             per_seed.append(sc)
         return both, left, right, per_seed
 
-    b1, l1, r1, ps1 = eval_basic(g1, seen_lab)
-    b2, l2, r2, ps2 = eval_basic(g2, ho_lab)
+    b1, l1, r1, ps1 = eval_basic(g1, seen_lab, seeds_g1)
+    b2, l2, r2, ps2 = eval_basic(g2, ho_lab, seeds_g2)
 
     g1_acc = float(b1.mean()); g2_acc = float(b2.mean())
     obs, lo, hi = paired_bootstrap(b1.reshape(-1), b2.reshape(-1), B=args.bootstrap, seed=args.seed)
@@ -217,7 +224,8 @@ def main():
 
     payload = {
         "meta": {"ckpt": args.ckpt, "tokenizer": args.tokenizer, "steps": args.steps,
-                 "cfg_scale": args.cfg, "seeds": args.seeds, "prefix": p,
+                 "cfg_scale": args.cfg, "seeds": args.seeds,
+                 "seeds_g1": seeds_g1, "seeds_g2": seeds_g2, "prefix": p,
                  "metric": "both_objects_correct; G2 附加 counter 物体 hue/shape 分解"},
         "calibration": {"both_acc": cal["both_acc"], "left_acc": cal["left_acc"],
                         "right_acc": cal["right_acc"], "calibrated_ok": calibrated_ok},
@@ -228,11 +236,11 @@ def main():
                     "diff_G1_minus_G2": obs, "ci95": [lo, hi], "bootstrap_B": args.bootstrap},
         "g2_decomposition": g2_decomp,
         "per_seed": {"seen": [
-            {"seed": int(args.seeds[s]),
+            {"seed": int(ps1[s]["seed"]),
              "preds": {k: np.asarray(v).tolist() for k, v in ps1[s]["preds"].items()},
              "both_acc": ps1[s]["both_acc"]} for s in range(len(ps1))],
             "heldout": [
-            {"seed": int(args.seeds[s]),
+            {"seed": int(ps2[s]["seed"]),
              "preds": {k: np.asarray(v).tolist() for k, v in ps2[s]["preds"].items()},
              "both_acc": ps2[s]["both_acc"]} for s in range(len(ps2))]},
     }

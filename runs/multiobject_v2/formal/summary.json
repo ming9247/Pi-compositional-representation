@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "task": "Workstream D formal v1 (mo2 systematicity)",
+    "cfg": 3.0,
+    "steps": 60,
+    "b0_dirs": [
+      "D:\\Pi\\runs\\multiobject_v2\\formal\\b0_s0",
+      "D:\\Pi\\runs\\multiobject_v2\\formal\\b0_s1"
+    ],
+    "ours_dirs": [
+      "D:\\Pi\\runs\\multiobject_v2\\formal\\ours_s0",
+      "D:\\Pi\\runs\\multiobject_v2\\formal\\ours_s1"
+    ],
+    "g1_gen_seeds": "5",
+    "g2_gen_seeds": "10",
+    "metric": "G2 both = two-objects hue&shape both correct",
+    "note": "Welch t n=2 仅参考；配对 bootstrap 按 (scene, gen_seed) 槽位"
+  },
+  "runs": [
+    {
+      "name": "B0_s0",
+      "arm": "B0",
+      "seed": 0,
+      "G1_both": 1.0,
+      "G2_both": 0.475,
+      "G2_left": 0.775,
+      "G2_right": 0.7,
+      "decomp": {
+        "n": 400,
+        "hue_acc": 0.95,
+        "shape_acc": 0.525,
+        "paired_acc": 0.475,
+        "cat_both_ok": 0.475,
+        "cat_hue_ok_shape_bad": 0.475,
+        "cat_shape_ok_hue_bad": 0.05,
+        "cat_both_bad": 0.0,
+        "snap_rate": 1.0,
+        "partner_paired_acc": 1.0
+      }
+    },
+    {
+      "name": "B0_s1",
+      "arm": "B0",
+      "seed": 1,
+      "G1_both": 1.0,
+      "G2_both": 0.6225,
+      "G2_left": 0.875,
+      "G2_right": 0.7475,
+      "decomp": {
+        "n": 400,
+        "hue_acc": 0.95,
+        "shape_acc": 0.6225,
+        "paired_acc": 0.6225,
+        "cat_both_ok": 0.6225,
+        "cat_hue_ok_shape_bad": 0.3275,
+        "cat_shape_ok_hue_bad": 0.0,
+        "cat_both_bad": 0.05,
+        "snap_rate": 1.0,
+        "partner_paired_acc": 1.0
+      }
+    },
+    {
+      "name": "Ours_s0",
+      "arm": "Ours",
+      "seed": 0,
+      "G1_both": 1.0,
+      "G2_both": 0.0,
+      "G2_left": 0.5,
+      "G2_right": 0.5,
+      "decomp": {
+        "n": 400,
+        "hue_acc": 0.9275,
+        "shape_acc": 0.0725,
+        "paired_acc": 0.0,
+        "cat_both_ok": 0.0,
+        "cat_hue_ok_shape_bad": 0.9275,
+        "cat_shape_ok_hue_bad": 0.0725,
+        "cat_both_bad": 0.0,
+        "snap_rate": 1.0,
+        "partner_paired_acc": 1.0
+      }
+    },
+    {
+      "name": "Ours_s1",
+      "arm": "Ours",
+      "seed": 1,
+      "G1_both": 1.0,
+      "G2_both": 0.0,
+      "G2_left": 0.5,
+      "G2_right": 0.5,
+      "decomp": {
+        "n": 400,
+        "hue_acc": 0.9175,
+        "shape_acc": 0.0825,
+        "paired_acc": 0.0,
+        "cat_both_ok": 0.0,
+        "cat_hue_ok_shape_bad": 0.9175,
+        "cat_shape_ok_hue_bad": 0.0825,
+        "cat_both_bad": 0.0,
+        "snap_rate": 1.0,
+        "partner_paired_acc": 1.0
+      }
+    }
+  ],
+  "arms": {
+    "B0": {
+      "G1_mean": 1.0,
+      "G1_range": [
+        1.0,
+        1.0
+      ],
+      "G2_mean": 0.5487500000000001,
+      "G2_range": [
+        0.475,
+        0.6225
+      ],
+      "G2_per_seed": [
+        0.475,
+        0.6225
+      ]
+    },
+    "Ours": {
+      "G1_mean": 1.0,
+      "G1_range": [
+        1.0,
+        1.0
+      ],
+      "G2_mean": 0.0,
+      "G2_range": [
+        0.0,
+        0.0
+      ],
+      "G2_per_seed": [
+        0.0,
+        0.0
+      ]
+    },
+    "delta_mean_G2": -0.5487500000000001
+  },
+  "paired_bootstrap": {
+    "same_seed0": {
+      "obs": -0.475,
+      "ci95": [
+        -0.525,
+        -0.4275
+      ],
+      "n_units": 400
+    },
+    "same_seed1": {
+      "obs": -0.6225,
+      "ci95": [
+        -0.6675,
+        -0.575
+      ],
+      "n_units": 400
+    },
+    "b0_s0_vs_o_s0": {
+      "obs": -0.475,
+      "ci95": [
+        -0.5225,
+        -0.4275
+      ],
+      "n_units": 400
+    },
+    "b0_s0_vs_o_s1": {
+      "obs": -0.475,
+      "ci95": [
+        -0.525,
+        -0.425
+      ],
+      "n_units": 400
+    },
+    "b0_s1_vs_o_s0": {
+      "obs": -0.6225,
+      "ci95": [
+        -0.67,
+        -0.575
+      ],
+      "n_units": 400
+    },
+    "b0_s1_vs_o_s1": {
+      "obs": -0.6225,
+      "ci95": [
+        -0.67,
+        -0.575
+      ],
+      "n_units": 400
+    }
+  },
+  "merged_bootstrap": {
+    "obs": -0.54875,
+    "lo": -0.5875,
+    "hi": -0.50875,
+    "n_units": 400
+  },
+  "welch_t": {
+    "t": -7.440677966101692,
+    "p": 0.017587287052626462,
+    "n_per_arm": 2
+  }
+}
