@@ -1,0 +1,694 @@
+{
+  "meta": {
+    "ckpt": "runs\\gen_ho_full\\gen.pt",
+    "tokenizer": "runs\\tokenizer_ho\\tokenizer.pt",
+    "base_cfg": [
+      3,
+      6,
+      0,
+      4,
+      0,
+      7
+    ],
+    "steps": 60,
+    "cfg_scale": 3.0,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "judge_mode": "nn",
+    "manifest": "D:\\Pi\\runs\\heldout\\heldout_manifest.json",
+    "gate_G1_accuracy_gt_09": {
+      "seen_acc": 1.0,
+      "pass": true
+    },
+    "gate_G2_acc_in_10_50": {
+      "heldout_acc": 1.0,
+      "pass": false,
+      "range": [
+        0.1,
+        0.5
+      ]
+    },
+    "diff_heldout_minus_seen": {
+      "obs": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "bootstrap_B": 10000
+    }
+  },
+  "results": {
+    "heldout": [
+      {
+        "object_hue": 4,
+        "color": "mint",
+        "shape": 0,
+        "shape_name": "cube",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "pred_shape": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "object_hue": 6,
+        "color": "blue",
+        "shape": 1,
+        "shape_name": "cylinder",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "pred_shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "object_hue": 2,
+        "color": "yellow",
+        "shape": 2,
+        "shape_name": "sphere",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pred_shape": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "object_hue": 7,
+        "color": "purple",
+        "shape": 3,
+        "shape_name": "capsule",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "pred_shape": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "object_hue": 3,
+        "color": "green",
+        "shape": 0,
+        "shape_name": "cube",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "pred_shape": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "object_hue": 5,
+        "color": "cyan",
+        "shape": 1,
+        "shape_name": "cylinder",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "pred_shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "object_hue": 9,
+        "color": "pink",
+        "shape": 2,
+        "shape_name": "sphere",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "pred_shape": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "object_hue": 0,
+        "color": "red",
+        "shape": 3,
+        "shape_name": "capsule",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pred_shape": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "object_hue": 8,
+        "color": "magenta",
+        "shape": 0,
+        "shape_name": "cube",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "pred_shape": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "object_hue": 1,
+        "color": "orange",
+        "shape": 1,
+        "shape_name": "cylinder",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pred_shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "seen": [
+      {
+        "object_hue": 0,
+        "color": "red",
+        "shape": 0,
+        "shape_name": "cube",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pred_shape": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "object_hue": 0,
+        "color": "red",
+        "shape": 1,
+        "shape_name": "cylinder",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pred_shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "object_hue": 0,
+        "color": "red",
+        "shape": 2,
+        "shape_name": "sphere",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pred_shape": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "object_hue": 1,
+        "color": "orange",
+        "shape": 0,
+        "shape_name": "cube",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pred_shape": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "object_hue": 1,
+        "color": "orange",
+        "shape": 2,
+        "shape_name": "sphere",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pred_shape": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "object_hue": 1,
+        "color": "orange",
+        "shape": 3,
+        "shape_name": "capsule",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pred_shape": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "object_hue": 2,
+        "color": "yellow",
+        "shape": 0,
+        "shape_name": "cube",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pred_shape": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "object_hue": 2,
+        "color": "yellow",
+        "shape": 1,
+        "shape_name": "cylinder",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pred_shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "object_hue": 2,
+        "color": "yellow",
+        "shape": 3,
+        "shape_name": "capsule",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pred_shape": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "object_hue": 3,
+        "color": "green",
+        "shape": 1,
+        "shape_name": "cylinder",
+        "n": 10,
+        "accuracy": 1.0,
+        "pred_oh": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "pred_shape": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  }
+}

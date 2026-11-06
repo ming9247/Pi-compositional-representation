@@ -1,0 +1,122 @@
+{
+  "combos": [
+    [
+      4,
+      0
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "full": {
+    "heldout": 1.0,
+    "seen": 1.0
+  },
+  "partial": {
+    "heldout": 1.0,
+    "seen": 1.0
+  },
+  "H3_delta_heldout": {
+    "obs": 0.0,
+    "ci95_low": 0.0,
+    "ci95_high": 0.0,
+    "bootstrap_B": 10000,
+    "n_pairs": 100,
+    "significant": false
+  },
+  "per_combo": [
+    {
+      "object_hue": 4,
+      "shape": 0,
+      "full_acc": 1.0,
+      "partial_acc": 1.0
+    },
+    {
+      "object_hue": 6,
+      "shape": 1,
+      "full_acc": 1.0,
+      "partial_acc": 1.0
+    },
+    {
+      "object_hue": 2,
+      "shape": 2,
+      "full_acc": 1.0,
+      "partial_acc": 1.0
+    },
+    {
+      "object_hue": 7,
+      "shape": 3,
+      "full_acc": 1.0,
+      "partial_acc": 1.0
+    },
+    {
+      "object_hue": 3,
+      "shape": 0,
+      "full_acc": 1.0,
+      "partial_acc": 1.0
+    },
+    {
+      "object_hue": 5,
+      "shape": 1,
+      "full_acc": 1.0,
+      "partial_acc": 1.0
+    },
+    {
+      "object_hue": 9,
+      "shape": 2,
+      "full_acc": 1.0,
+      "partial_acc": 1.0
+    },
+    {
+      "object_hue": 0,
+      "shape": 3,
+      "full_acc": 1.0,
+      "partial_acc": 1.0
+    },
+    {
+      "object_hue": 8,
+      "shape": 0,
+      "full_acc": 1.0,
+      "partial_acc": 1.0
+    },
+    {
+      "object_hue": 1,
+      "shape": 1,
+      "full_acc": 1.0,
+      "partial_acc": 1.0
+    }
+  ]
+}

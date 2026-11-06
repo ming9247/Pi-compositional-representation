@@ -149,6 +149,10 @@ class ShapesConfig:
     subset_size: int = 100
     seed: int = 0
     image_size: int = 64
+    # 外部预置下标池（A 类留出实验用）。若给定，ShapesSubset 用这批 h5 行号作为
+    # 数据池来源，而不是 prepare_subset 的随机抽取；train/val 仍从该池里
+    # 用 pool_split 不相交切分。None = 保持旧行为完全不变。
+    preset_indices: np.ndarray | None = None
     # 训练/验证从同一个池子里**不相交**地切分。
     # 注意：v0.3/v0.4 的 `ShapesSubset(train=False)` 其实用的是训练集本身
     # （prepare_subset 不看 train 标志），所以历史 PSNR 都是在训练图上报的，
@@ -178,6 +182,84 @@ def prepare_subset(cfg: ShapesConfig):
     np.save(img_path, sub)
     np.save(lab_path, lab_idx)
     return sub, lab_idx
+
+
+def load_subset_rows(h5_path: str, indices: np.ndarray,
+                     cache_dir: str | None = None, cache_key: str | None = None,
+                     max_span: int = 8192, verbose: bool = False) -> tuple:
+    """从 h5 读取**指定的行号**作为子集。返回 (images uint8, labels 解码下标)。
+
+    ⚠️ 内存安全版（v0.6 修 bug）
+    ----------------------------
+    旧实现 `f["images"][srt]` 是**散点花式索引**。3dshapes.h5 的 images 是
+    gzip 压缩 + 分块 (15000,4,4,1)（共 24,576 chunk）。对压缩分块数据集做散点
+    索引会触发 h5py 反复解压大量 chunk 并分配巨大内部缓冲：38,400 个离散行
+    （真实数据仅 471 MB）实测把**虚拟内存顶到 26.6 GiB**，在 16 GB 机器上直接
+    触发 Windows 资源耗尽、拖垮 DWM / Explorer / webview → 整机白屏 / 重启。
+
+    新做法：把目标行号**升序排好**，按「span 上限」切成若干段，每段用
+    ``ds[lo:hi]`` **连续切片**读取（h5py 对流式连续切片高效且内存有界），
+    再从该段里按相对下标取出需要的那几行。峰值内存 ≈ max_span×64×64×3 字节
+    （默认 8192 行 ≈ 100 MB），与目标总数无关。
+
+    indices : 一维 int，h5 行号（任意顺序；输出保持与输入相同的顺序）。
+    cache_dir / cache_key : 若给定，结果缓存成 ``data/prepared/img_<key>.npy`` +
+        ``lab_<key>.npy``，重复构造 dataset（train+val）时不再读 h5；先写 .tmp
+        再原子 os.replace，避免中断留下半截缓存文件。
+    max_span : 单次连续切片的行数上限（控制峰值内存）。
+    """
+    import h5py
+
+    idx = np.asarray(indices, dtype=np.int64).reshape(-1)
+    n = len(idx)
+    cache_ip = cache_lp = None
+    if cache_dir and cache_key:
+        os.makedirs(cache_dir, exist_ok=True)
+        cache_ip = os.path.join(cache_dir, f"img_{cache_key}.npy")
+        cache_lp = os.path.join(cache_dir, f"lab_{cache_key}.npy")
+        if os.path.exists(cache_ip) and os.path.exists(cache_lp):
+            if verbose:
+                print(f"[load_subset_rows] cache hit {cache_key}")
+            return np.load(cache_ip), np.load(cache_lp)
+
+    order = np.argsort(idx, kind="stable")
+    srt = idx[order]
+    imgs = np.empty((n, 64, 64, 3), dtype=np.uint8)
+
+    with h5py.File(h5_path, "r") as f:
+        ds = f["images"]
+        raw_labels = np.asarray(f["labels"][:])        # 480000×6 float64 ≈ 23 MB
+        i = 0
+        n_batches = 0
+        while i < n:
+            lo = int(srt[i])
+            j = i
+            while j < n and (int(srt[j]) - lo) < max_span:   # 在 span 上限内尽量多装
+                j += 1
+            hi = int(srt[j - 1]) + 1
+            span = np.asarray(ds[lo:hi], dtype=np.uint8)     # 连续切片：内存有界
+            sel = srt[i:j] - lo
+            imgs[order[i:j]] = span[sel]
+            del span
+            n_batches += 1
+            i = j
+        if verbose:
+            print(f"[load_subset_rows] {n} rows in {n_batches} spans "
+                  f"(max_span={max_span}, peak≈{max_span*64*64*3/1e6:.0f} MB)")
+
+    lab_idx = decode_labels(np.asarray(raw_labels[idx], dtype=np.float64))
+    del raw_labels
+
+    if cache_dir and cache_key:
+        for path, arr in ((cache_ip, imgs), (cache_lp, lab_idx)):
+            tmp = path + ".tmp"
+            # 用文件句柄写，避免 np.save 给非 .npy 结尾的路径自动再补一个 .npy
+            with open(tmp, "wb") as fh:
+                np.save(fh, arr)
+            os.replace(tmp, path)
+        if verbose:
+            print(f"[load_subset_rows] cached -> {cache_ip}")
+    return imgs, lab_idx
 
 
 def factor_dict(lab) -> dict:
@@ -214,7 +296,18 @@ class ShapesSubset(Dataset):
 
     def __init__(self, cfg: ShapesConfig, omit_prob: float = 0.0, train: bool = True,
                  split: str | None = None, seed_offset: int = 0):
-        self.imgs_all, self.labels_all = prepare_subset(cfg)
+        # 外部预置下标池：直接读指定 h5 行号，跳过 prepare_subset 的随机抽取。
+        # 结果缓存到 data/prepared（key 由下标内容哈希得到），这样 train/val 两个
+        # dataset 复用同一份缓存，不会各自再从 h5 读一遍。
+        if cfg.preset_indices is not None:
+            import hashlib
+            _arr = np.asarray(cfg.preset_indices, dtype=np.int64).reshape(-1)
+            _key = (f"preset_{len(_arr)}_"
+                    f"{hashlib.sha1(np.sort(_arr).tobytes()).hexdigest()[:12]}")
+            self.imgs_all, self.labels_all = load_subset_rows(
+                cfg.h5_path, _arr, cache_dir=cfg.cache_dir, cache_key=_key)
+        else:
+            self.imgs_all, self.labels_all = prepare_subset(cfg)
         split = split or ("train" if train else "val")
         tr_idx, val_idx = pool_split(len(self.imgs_all), cfg.seed, cfg.val_frac)
         self.indices = tr_idx if split == "train" else val_idx

@@ -73,6 +73,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--pool_seed", type=int, default=-1,
+                    help="数据池代号（= ShapesConfig.seed）。默认与 --seed 相同。"
+                         "归因实验用：--seed 固定模型初始化，--pool_seed 选数据池。")
+    ap.add_argument("--preset", type=str, default="",
+                    help="A 类留出实验：预置 h5 行号池的 .npy 路径（如 runs/heldout/"
+                         "train_idx_38400_holdout.npy）。给定后跳过随机抽取，直接用该池训练。")
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--batch", type=int, default=128)
     ap.add_argument("--lr", type=float, default=2e-4)
@@ -92,9 +98,15 @@ def main():
 
     set_seed(args.seed)
     dev = device()
-    cfg = ShapesConfig(subset_size=args.n, seed=args.seed)
+    pool_seed = args.seed if args.pool_seed < 0 else args.pool_seed
+    cfg = ShapesConfig(subset_size=args.n, seed=pool_seed)
+    if args.preset:
+        import numpy as _np
+        cfg.preset_indices = _np.load(args.preset)
+        print(f"[preset] 使用预置数据池 {args.preset}（{len(cfg.preset_indices)} 行）")
     ds = ShapesSubset(cfg, train=True, split="train", omit_prob=args.omit_prob)
-    print(f"train images = {len(ds)}  device = {dev}  omit_prob = {args.omit_prob}  "
+    print(f"train images = {len(ds)}  device = {dev}  init_seed = {args.seed}  "
+          f"pool_seed = {pool_seed}  omit_prob = {args.omit_prob}  "
           f"text_drop = {args.text_drop}")
 
     # ---- 加载 tokenizer 并离线编码（只编码图像，文本在训练循环里现渲染） ----

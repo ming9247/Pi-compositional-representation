@@ -1,0 +1,345 @@
+{
+  "parent": {
+    "n": 3000,
+    "seed": 0,
+    "file": "lab_3000_0.npy"
+  },
+  "nested": {
+    "n": 800,
+    "seed": 7000,
+    "file": "lab_800_7000.npy",
+    "draw_rng": "default_rng(7000) ⊂ parent"
+  },
+  "nested_assertion": "all rows present in parent pool",
+  "coverage": {
+    "nested_800": {
+      "floor_hue": {
+        "min": 67,
+        "max": 99,
+        "n_levels_seen": 10,
+        "n_levels": 10,
+        "counts": [
+          85,
+          87,
+          67,
+          78,
+          70,
+          99,
+          75,
+          76,
+          87,
+          76
+        ]
+      },
+      "wall_hue": {
+        "min": 68,
+        "max": 96,
+        "n_levels_seen": 10,
+        "n_levels": 10,
+        "counts": [
+          68,
+          83,
+          96,
+          68,
+          80,
+          81,
+          77,
+          89,
+          74,
+          84
+        ]
+      },
+      "object_hue": {
+        "min": 70,
+        "max": 90,
+        "n_levels_seen": 10,
+        "n_levels": 10,
+        "counts": [
+          86,
+          80,
+          84,
+          70,
+          76,
+          90,
+          84,
+          76,
+          82,
+          72
+        ]
+      },
+      "scale": {
+        "min": 93,
+        "max": 112,
+        "n_levels_seen": 8,
+        "n_levels": 8,
+        "counts": [
+          97,
+          109,
+          93,
+          102,
+          94,
+          112,
+          96,
+          97
+        ]
+      },
+      "shape": {
+        "min": 184,
+        "max": 227,
+        "n_levels_seen": 4,
+        "n_levels": 4,
+        "counts": [
+          185,
+          184,
+          227,
+          204
+        ]
+      },
+      "orientation": {
+        "min": 40,
+        "max": 63,
+        "n_levels_seen": 15,
+        "n_levels": 15,
+        "counts": [
+          43,
+          42,
+          45,
+          62,
+          60,
+          56,
+          59,
+          63,
+          62,
+          48,
+          46,
+          57,
+          54,
+          40,
+          63
+        ]
+      }
+    },
+    "parent_3000": {
+      "floor_hue": {
+        "min": 276,
+        "max": 335,
+        "n_levels_seen": 10,
+        "n_levels": 10,
+        "counts": [
+          293,
+          297,
+          279,
+          289,
+          276,
+          321,
+          294,
+          302,
+          314,
+          335
+        ]
+      },
+      "wall_hue": {
+        "min": 274,
+        "max": 325,
+        "n_levels_seen": 10,
+        "n_levels": 10,
+        "counts": [
+          293,
+          289,
+          321,
+          274,
+          293,
+          295,
+          325,
+          300,
+          293,
+          317
+        ]
+      },
+      "object_hue": {
+        "min": 266,
+        "max": 328,
+        "n_levels_seen": 10,
+        "n_levels": 10,
+        "counts": [
+          306,
+          266,
+          296,
+          281,
+          320,
+          305,
+          316,
+          291,
+          328,
+          291
+        ]
+      },
+      "scale": {
+        "min": 359,
+        "max": 398,
+        "n_levels_seen": 8,
+        "n_levels": 8,
+        "counts": [
+          370,
+          398,
+          378,
+          388,
+          375,
+          366,
+          366,
+          359
+        ]
+      },
+      "shape": {
+        "min": 703,
+        "max": 784,
+        "n_levels_seen": 4,
+        "n_levels": 4,
+        "counts": [
+          772,
+          703,
+          784,
+          741
+        ]
+      },
+      "orientation": {
+        "min": 174,
+        "max": 227,
+        "n_levels_seen": 15,
+        "n_levels": 15,
+        "counts": [
+          198,
+          189,
+          196,
+          183,
+          227,
+          191,
+          213,
+          215,
+          217,
+          196,
+          188,
+          202,
+          207,
+          174,
+          204
+        ]
+      }
+    }
+  },
+  "text_health": {
+    "nested_800": {
+      "n_unk": 0,
+      "n_unique_texts": 800,
+      "n": 800,
+      "single_factor_prompts": {
+        "floor_hue": {
+          "distinct": 10,
+          "levels": 10,
+          "collapsed": false
+        },
+        "wall_hue": {
+          "distinct": 10,
+          "levels": 10,
+          "collapsed": false
+        },
+        "object_hue": {
+          "distinct": 10,
+          "levels": 10,
+          "collapsed": false
+        },
+        "scale": {
+          "distinct": 8,
+          "levels": 8,
+          "collapsed": false
+        },
+        "shape": {
+          "distinct": 4,
+          "levels": 4,
+          "collapsed": false
+        },
+        "orientation": {
+          "distinct": 15,
+          "levels": 15,
+          "collapsed": false
+        }
+      }
+    },
+    "parent_3000": {
+      "n_unk": 0,
+      "n_unique_texts": 3000,
+      "n": 3000,
+      "single_factor_prompts": {
+        "floor_hue": {
+          "distinct": 10,
+          "levels": 10,
+          "collapsed": false
+        },
+        "wall_hue": {
+          "distinct": 10,
+          "levels": 10,
+          "collapsed": false
+        },
+        "object_hue": {
+          "distinct": 10,
+          "levels": 10,
+          "collapsed": false
+        },
+        "scale": {
+          "distinct": 8,
+          "levels": 8,
+          "collapsed": false
+        },
+        "shape": {
+          "distinct": 4,
+          "levels": 4,
+          "collapsed": false
+        },
+        "orientation": {
+          "distinct": 15,
+          "levels": 15,
+          "collapsed": false
+        }
+      }
+    }
+  },
+  "vocab": {
+    "size": 50,
+    "has_rot0": true,
+    "has_very_small": true,
+    "shape_names": [
+      "cube",
+      "cylinder",
+      "sphere",
+      "capsule"
+    ],
+    "size_names": [
+      "tiny",
+      "very_small",
+      "small",
+      "medium_small",
+      "medium",
+      "medium_large",
+      "large",
+      "huge"
+    ],
+    "hue_names": [
+      "red",
+      "orange",
+      "yellow",
+      "green",
+      "mint",
+      "cyan",
+      "blue",
+      "purple",
+      "magenta",
+      "pink"
+    ],
+    "orient_names": [
+      "rot0",
+      "rot1",
+      "rot2",
+      "..."
+    ]
+  }
+}

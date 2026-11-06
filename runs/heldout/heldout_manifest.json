@@ -1,0 +1,158 @@
+{
+  "description": "A 类留出 + 38,400 张平衡子集（MVP §5.1）。训练不包含任何留出组合。",
+  "seed": 0,
+  "n_train": 38400,
+  "n_total_combs": 480000,
+  "n_heldout_rows": 120000,
+  "upper_scale": 1.6,
+  "factor_sizes": [
+    10,
+    10,
+    10,
+    8,
+    4,
+    15
+  ],
+  "factor_names": [
+    "floor_hue",
+    "wall_hue",
+    "object_hue",
+    "scale",
+    "shape",
+    "orientation"
+  ],
+  "heldout_object_shape": [
+    {
+      "object_hue": 4,
+      "shape": 0,
+      "color": "mint",
+      "shape_name": "cube"
+    },
+    {
+      "object_hue": 6,
+      "shape": 1,
+      "color": "blue",
+      "shape_name": "cylinder"
+    },
+    {
+      "object_hue": 2,
+      "shape": 2,
+      "color": "yellow",
+      "shape_name": "sphere"
+    },
+    {
+      "object_hue": 7,
+      "shape": 3,
+      "color": "purple",
+      "shape_name": "capsule"
+    },
+    {
+      "object_hue": 3,
+      "shape": 0,
+      "color": "green",
+      "shape_name": "cube"
+    },
+    {
+      "object_hue": 5,
+      "shape": 1,
+      "color": "cyan",
+      "shape_name": "cylinder"
+    },
+    {
+      "object_hue": 9,
+      "shape": 2,
+      "color": "pink",
+      "shape_name": "sphere"
+    },
+    {
+      "object_hue": 0,
+      "shape": 3,
+      "color": "red",
+      "shape_name": "capsule"
+    },
+    {
+      "object_hue": 8,
+      "shape": 0,
+      "color": "magenta",
+      "shape_name": "cube"
+    },
+    {
+      "object_hue": 1,
+      "shape": 1,
+      "color": "orange",
+      "shape_name": "cylinder"
+    }
+  ],
+  "factor_counts": {
+    "floor_hue": [
+      3837,
+      3898,
+      3809,
+      3790,
+      3825,
+      3829,
+      3923,
+      3841,
+      3865,
+      3783
+    ],
+    "wall_hue": [
+      3817,
+      3899,
+      3862,
+      3770,
+      3835,
+      3880,
+      3842,
+      3820,
+      3870,
+      3805
+    ],
+    "object_hue": [
+      3811,
+      3818,
+      3793,
+      3900,
+      3899,
+      3789,
+      3862,
+      3814,
+      3892,
+      3822
+    ],
+    "scale": [
+      4797,
+      4847,
+      4724,
+      4830,
+      4822,
+      4824,
+      4742,
+      4814
+    ],
+    "shape": [
+      8852,
+      9075,
+      10272,
+      10201
+    ],
+    "orientation": [
+      2596,
+      2547,
+      2495,
+      2549,
+      2581,
+      2549,
+      2570,
+      2564,
+      2534,
+      2491,
+      2534,
+      2558,
+      2635,
+      2655,
+      2542
+    ]
+  },
+  "train_idx_npy": "train_idx_38400_holdout.npy"
+}

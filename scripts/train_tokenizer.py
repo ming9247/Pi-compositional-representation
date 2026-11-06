@@ -65,6 +65,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--pool_seed", type=int, default=-1,
+                    help="数据池代号（= ShapesConfig.seed）。默认与 --seed 相同。"
+                         "做数据量归因时把 --seed 固定成初始化种子、只用 --pool_seed 换池子，"
+                         "这样两臂的模型初始化/随机流完全一致，唯一差别是数据。")
+    ap.add_argument("--preset", type=str, default="",
+                    help="A 类留出实验：预置 h5 行号池的 .npy 路径（如 runs/heldout/"
+                         "train_idx_38400_holdout.npy）。给定后跳过随机抽取，直接用该池训练。")
     ap.add_argument("--steps", type=int, default=6000)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=3e-4)
@@ -83,9 +90,14 @@ def main():
 
     set_seed(args.seed)
     dev = device()
-    print(f"device = {dev}")
+    pool_seed = args.seed if args.pool_seed < 0 else args.pool_seed
+    print(f"device = {dev}  init_seed = {args.seed}  pool_seed = {pool_seed}")
 
-    cfg = ShapesConfig(subset_size=args.n, seed=args.seed)
+    cfg = ShapesConfig(subset_size=args.n, seed=pool_seed)
+    if args.preset:
+        import numpy as _np
+        cfg.preset_indices = _np.load(args.preset)
+        print(f"[preset] 使用预置数据池 {args.preset}（{len(cfg.preset_indices)} 行）")
     ds = ShapesSubset(cfg, train=True, split="train")
     dl = torch.utils.data.DataLoader(ds, batch_size=args.batch, shuffle=True, drop_last=True,
                                      num_workers=0, persistent_workers=False)

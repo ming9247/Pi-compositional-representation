@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "note": "严格 2×2 凑不齐：历史只在 800 张训过旧 buggy 文本。两条独立干净对比见下。",
+    "A_text_fix_axis": "gen_800_old -> gen_800f  (同 800 张，换文本修复+tokenizer重训)",
+    "B_data_axis": "gen_800f -> gen_3000_full  (同修复文本，800 -> 3000)"
+  },
+  "frames": {
+    "gen_800_old": {
+      "orientation/0": {
+        "nn_acc": 0.13333333333333333,
+        "prompt_distinct": 2,
+        "collapse": true
+      },
+      "orientation/1": {
+        "nn_acc": 0.13333333333333333,
+        "prompt_distinct": 2,
+        "collapse": true
+      },
+      "orientation/2": {
+        "nn_acc": 0.13333333333333333,
+        "prompt_distinct": 2,
+        "collapse": true
+      },
+      "orientation/3": {
+        "nn_acc": 0.13333333333333333,
+        "prompt_distinct": 2,
+        "collapse": true
+      },
+      "scale/0": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "scale/1": {
+        "nn_acc": 0.6875,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "scale/2": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "scale/3": {
+        "nn_acc": 0.5,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "shape": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 4,
+        "collapse": false
+      },
+      "floor_hue": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 10,
+        "collapse": false
+      },
+      "wall_hue": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 10,
+        "collapse": false
+      },
+      "object_hue": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 10,
+        "collapse": false
+      }
+    },
+    "gen_3000_full": {
+      "orientation/0": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 15,
+        "collapse": false
+      },
+      "orientation/1": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 15,
+        "collapse": false
+      },
+      "orientation/2": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 15,
+        "collapse": false
+      },
+      "orientation/3": {
+        "nn_acc": 0.9333333333333333,
+        "prompt_distinct": 15,
+        "collapse": false
+      },
+      "scale/0": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "scale/1": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "scale/2": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "scale/3": {
+        "nn_acc": 0.875,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "shape": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 4,
+        "collapse": false
+      },
+      "floor_hue": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 10,
+        "collapse": false
+      },
+      "wall_hue": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 10,
+        "collapse": false
+      },
+      "object_hue": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 10,
+        "collapse": false
+      }
+    },
+    "gen_800f": {
+      "orientation/0": {
+        "nn_acc": 0.9333333333333333,
+        "prompt_distinct": 15,
+        "collapse": false
+      },
+      "orientation/1": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 15,
+        "collapse": false
+      },
+      "orientation/2": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 15,
+        "collapse": false
+      },
+      "orientation/3": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 15,
+        "collapse": false
+      },
+      "scale/0": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "scale/1": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "scale/2": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "scale/3": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 8,
+        "collapse": false
+      },
+      "shape": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 4,
+        "collapse": false
+      },
+      "floor_hue": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 10,
+        "collapse": false
+      },
+      "wall_hue": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 10,
+        "collapse": false
+      },
+      "object_hue": {
+        "nn_acc": 1.0,
+        "prompt_distinct": 10,
+        "collapse": false
+      }
+    }
+  }
+}
