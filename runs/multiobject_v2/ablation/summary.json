@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "task": "Workstream E quick ablation (mo2, seed0)",
+    "cfg": 3.0,
+    "steps": 60,
+    "g1_gen_seeds": "0-4(5)",
+    "g2_gen_seeds": "0-9(10)",
+    "note": "单训练种子 seed0；配对 bootstrap 按 (scene, gen_seed) 对齐；baseline=B0_s0"
+  },
+  "runs": [
+    {
+      "name": "B0_s0",
+      "G1_both": 1.0,
+      "G2_both": 0.475,
+      "G2_left": 0.775,
+      "G2_right": 0.7,
+      "decomp": {
+        "n": 400,
+        "hue_acc": 0.95,
+        "shape_acc": 0.525,
+        "paired_acc": 0.475,
+        "cat_both_ok": 0.475,
+        "cat_hue_ok_shape_bad": 0.475,
+        "cat_shape_ok_hue_bad": 0.05,
+        "cat_both_bad": 0.0,
+        "snap_rate": 1.0,
+        "partner_paired_acc": 1.0
+      }
+    },
+    {
+      "name": "ours_s0",
+      "G1_both": 1.0,
+      "G2_both": 0.0,
+      "G2_left": 0.5,
+      "G2_right": 0.5,
+      "decomp": {
+        "n": 400,
+        "hue_acc": 0.9275,
+        "shape_acc": 0.0725,
+        "paired_acc": 0.0,
+        "cat_both_ok": 0.0,
+        "cat_hue_ok_shape_bad": 0.9275,
+        "cat_shape_ok_hue_bad": 0.0725,
+        "cat_both_bad": 0.0,
+        "snap_rate": 1.0,
+        "partner_paired_acc": 1.0
+      }
+    },
+    {
+      "name": "omit01",
+      "G1_both": 1.0,
+      "G2_both": 0.05,
+      "G2_left": 0.55,
+      "G2_right": 0.5,
+      "decomp": {
+        "n": 400,
+        "hue_acc": 1.0,
+        "shape_acc": 0.05,
+        "paired_acc": 0.05,
+        "cat_both_ok": 0.05,
+        "cat_hue_ok_shape_bad": 0.95,
+        "cat_shape_ok_hue_bad": 0.0,
+        "cat_both_bad": 0.0,
+        "snap_rate": 1.0,
+        "partner_paired_acc": 1.0
+      }
+    },
+    {
+      "name": "omit02",
+      "G1_both": 1.0,
+      "G2_both": 0.01,
+      "G2_left": 0.51,
+      "G2_right": 0.5,
+      "decomp": {
+        "n": 400,
+        "hue_acc": 0.955,
+        "shape_acc": 0.055,
+        "paired_acc": 0.01,
+        "cat_both_ok": 0.01,
+        "cat_hue_ok_shape_bad": 0.945,
+        "cat_shape_ok_hue_bad": 0.045,
+        "cat_both_bad": 0.0,
+        "snap_rate": 1.0,
+        "partner_paired_acc": 1.0
+      }
+    },
+    {
+      "name": "sep_keepshape",
+      "G1_both": 1.0,
+      "G2_both": 0.085,
+      "G2_left": 0.575,
+      "G2_right": 0.51,
+      "decomp": {
+        "n": 400,
+        "hue_acc": 0.2925,
+        "shape_acc": 0.7925,
+        "paired_acc": 0.085,
+        "cat_both_ok": 0.085,
+        "cat_hue_ok_shape_bad": 0.2075,
+        "cat_shape_ok_hue_bad": 0.7075,
+        "cat_both_bad": 0.0,
+        "snap_rate": 1.0,
+        "partner_paired_acc": 1.0
+      }
+    }
+  ],
+  "vs_B0_s0": {
+    "ours_s0": {
+      "obs": -0.475,
+      "ci95": [
+        -0.525,
+        -0.4275
+      ]
+    },
+    "omit01": {
+      "obs": -0.425,
+      "ci95": [
+        -0.47250000000000003,
+        -0.3775
+      ]
+    },
+    "omit02": {
+      "obs": -0.46499999999999997,
+      "ci95": [
+        -0.5125000000000001,
+        -0.4175
+      ]
+    },
+    "sep_keepshape": {
+      "obs": -0.38999999999999996,
+      "ci95": [
+        -0.4475,
+        -0.3325
+      ]
+    }
+  }
+}

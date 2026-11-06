@@ -30,6 +30,7 @@ sys.path.insert(0, r"D:\Pi")
 from pi.data.multiobject import (  # noqa: E402
     MultiObjectDataset, build_mo_vocab, render_text_mo,
 )
+from pi.data.shapes3d import HUE_NAMES, SHAPE_NAMES  # noqa: E402
 from pi.models.dit import DiTConfig, MMDiTMicro  # noqa: E402
 from pi.models.func_tokenizer import FuncConfig, FuncTokenizer  # noqa: E402
 from pi.models.text_encoder import TextEncoder  # noqa: E402
@@ -42,12 +43,30 @@ def pack(mu, sigma, h):
     return torch.cat([mu, sigma, h], dim=-1)
 
 
-def render_batch(labels, vocab, omit_prob, text_drop, rng):
-    """按当前 omit_prob / text_drop 为一小批样本现场渲染文本并编码。labels: (B,6) numpy。"""
+def _phrase_keepshape(h, s, omit_prob, rng):
+    """只对颜色词可省略；**形状词永不省略**。"""
+    words = []
+    if rng.random() >= omit_prob:
+        words.append(HUE_NAMES[int(h)])
+    words.append(SHAPE_NAMES[int(s)])          # 形状词恒定出现
+    return "a " + " ".join(words)
+
+
+def render_text_keepshape(lab, omit_prob, rng):
+    """条件分离文本：a [hue?] shape and a [hue?] shape（形状词永不省略）。"""
+    lab = np.asarray(lab).ravel()
+    return (_phrase_keepshape(lab[0], lab[1], omit_prob, rng) + " and "
+            + _phrase_keepshape(lab[2], lab[3], omit_prob, rng))
+
+
+def render_batch(labels, vocab, omit_prob, text_drop, rng, omit_mode="all"):
+    """按当前 omit_prob / text_drop / omit_mode 为一小批样本现场渲染文本并编码。labels: (B,6)。"""
     ids, msks = [], []
     for lab in labels:
         if text_drop > 0 and rng.random() < text_drop:
             text = "a shape"
+        elif omit_mode == "keep_shape":
+            text = render_text_keepshape(lab, omit_prob, rng)
         else:
             text = render_text_mo(lab, omit_prob, rng)
         i, m = vocab.encode(text)
@@ -71,6 +90,8 @@ def main():
     ap.add_argument("--tokenizer", type=str, default=r"D:\Pi\runs\tokenizer_mo\tokenizer.pt")
     ap.add_argument("--out", type=str, default=r"D:\Pi\runs\gen_mo_b0")
     ap.add_argument("--omit_prob", type=float, default=0.0)
+    ap.add_argument("--omit_mode", type=str, default="all", choices=["all", "keep_shape"],
+                    help="all=每个属性词独立省略；keep_shape=只省略颜色词、形状词永不省略")
     ap.add_argument("--text_drop", type=float, default=0.1)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--prep", type=str, default=PREP)
@@ -84,7 +105,7 @@ def main():
     vocab = build_mo_vocab()
     ds = MultiObjectDataset(tr_i, tr_l, vocab, omit_prob=args.omit_prob, train=True, seed=args.seed)
     print(f"train images = {len(ds)}  device = {dev}  vocab = {len(vocab)}  "
-          f"omit_prob = {args.omit_prob}  text_drop = {args.text_drop}")
+          f"omit_prob = {args.omit_prob}  omit_mode = {args.omit_mode}  text_drop = {args.text_drop}")
 
     # ---- 加载 tokenizer 并离线编码 ----
     ck = torch.load(args.tokenizer, map_location="cpu", weights_only=False)
@@ -132,7 +153,8 @@ def main():
     text_rng = np.random.default_rng(args.seed + 12345)
 
     def make_texts(idx):
-        return render_batch(LAB_np[idx.numpy()], vocab, args.omit_prob, args.text_drop, text_rng)
+        return render_batch(LAB_np[idx.numpy()], vocab, args.omit_prob, args.text_drop,
+                            text_rng, omit_mode=args.omit_mode)
 
     step = 0
     t0 = time.time()
