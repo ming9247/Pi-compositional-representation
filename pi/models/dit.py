@@ -28,6 +28,9 @@ class DiTConfig:
     text_width: int = 192
     text_depth: int = 3
     vocab_size: int = 256
+    # 可选 dropout（仅作用于 Block 内 attn / mlp 的输出）。
+    # 默认 0.0 → F.dropout(p=0) 原样返回，**严格等价旧行为**，旧 ckpt 仍可加载。
+    dropout: float = 0.0
 
 
 def modulate(x, shift, scale):
@@ -88,11 +91,17 @@ class Block(nn.Module):
         self.ada = nn.Sequential(nn.SiLU(), nn.Linear(w, 6 * w))
         nn.init.zeros_(self.ada[1].weight)
         nn.init.zeros_(self.ada[1].bias)
+        # getattr 兜底：兼容任何缺 dropout 字段的旧 cfg 对象（默认 0.0）
+        self.dropout = float(getattr(cfg, "dropout", 0.0))
 
     def forward(self, x, c):
         s1, sc1, g1, s2, sc2, g2 = self.ada(c).chunk(6, dim=-1)
-        x = x + g1[:, None] * self.attn(modulate(self.n1(x), s1, sc1))
-        x = x + g2[:, None] * self.mlp(modulate(self.n2(x), s2, sc2))
+        a = self.attn(modulate(self.n1(x), s1, sc1))
+        a = F.dropout(a, p=self.dropout, training=self.training)
+        x = x + g1[:, None] * a
+        m = self.mlp(modulate(self.n2(x), s2, sc2))
+        m = F.dropout(m, p=self.dropout, training=self.training)
+        x = x + g2[:, None] * m
         return x
 
 

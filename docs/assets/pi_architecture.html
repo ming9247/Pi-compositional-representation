@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#ffffff;}
+  svg{display:block;}
+  .title{font:700 30px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#0f172a;}
+  .subtitle{font:400 14px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#64748b;}
+  .lane{font:700 13px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#475569;}
+  .bt{font:700 14.5px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#1f2937;}
+  .bs{font:400 11px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#374151;}
+  .br{font:400 10px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#6b7280;}
+  .bo{font:700 10.5px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#c2410c;}
+  .alab{font:400 9.5px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#64748b;}
+  .alab2{font:400 9px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#c2410c;}
+  .legt{font:400 12px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#334155;}
+  .ph{font:700 13.5px 'Microsoft YaHei','Segoe UI',sans-serif;}
+  .pi{font:400 11.5px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#374151;}
+  .pig{font:400 11px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#64748b;}
+  .note{font:700 13px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#0f172a;}
+  .note2{font:400 12px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#475569;}
+</style>
+</head>
+<body>
+<svg width="1780" height="770" viewBox="0 0 1780 770" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#475569"/>
+    </marker>
+    <marker id="arwo" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#c2410c"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text class="title" x="40" y="50">π-架构流程图：模块组成 · 借鉴来源 · 必须自主设计的部分</text>
+  <text class="subtitle" x="40" y="80">把每张图看成连续图像函数 π_i，把文本看成函数空间上的算子（选择 / 求交 / 变换）</text>
+
+  <!-- Legend -->
+  <rect x="40" y="100" width="200" height="28" rx="6" fill="#E8F1FB" stroke="#4A90D9"/>
+  <text class="legt" x="70" y="119">直接借用现有架构</text>
+  <rect x="252" y="100" width="210" height="28" rx="6" fill="#E6F6F4" stroke="#2AA198"/>
+  <text class="legt" x="278" y="119">借鉴但需改造（自主化）</text>
+  <rect x="474" y="100" width="230" height="28" rx="6" fill="#FDEEE3" stroke="#E8703A" stroke-width="2.5"/>
+  <text class="legt" x="500" y="119">必须自主设计（架构优势所在）</text>
+
+  <!-- ===================== LANE A ===================== -->
+  <text class="lane" x="40" y="164">① 主生成路径（图像函数 → 生成 → 解码）</text>
+
+  <!-- A1 IMG -->
+  <rect x="40" y="176" width="150" height="132" rx="12" fill="#EEF2F7" stroke="#94A3B8" stroke-width="1.4"/>
+  <text class="bt" x="115" y="204" text-anchor="middle">图像 π_i（输入）</text>
+  <text class="bs" x="115" y="230" text-anchor="middle">每张图 = 一个</text>
+  <text class="bs" x="115" y="248" text-anchor="middle">连续图像函数 π_i</text>
+  <text class="bs" x="115" y="272" text-anchor="middle">64×64 RGB → 坐标场</text>
+
+  <!-- A2 F tokenizer -->
+  <rect x="230" y="176" width="200" height="132" rx="12" fill="#E6F6F4" stroke="#2AA198" stroke-width="1.8"/>
+  <text class="bt" x="330" y="202" text-anchor="middle">F｜函数基元 Tokenizer</text>
+  <text class="bs" x="330" y="224" text-anchor="middle">卷积stem+ViT+Perceiver</text>
+  <text class="bs" x="330" y="241" text-anchor="middle">→ K 个基元 z_k=(μ,logσ,h)</text>
+  <text class="bs" x="330" y="258" text-anchor="middle">坐标解码读出任意分辨率</text>
+  <text class="br" x="330" y="280" text-anchor="middle">借鉴：ViT/Perceiver/Functa/FlexTok</text>
+  <text class="bo" x="330" y="297" text-anchor="middle">自主：集合有序化+halting+σ约束</text>
+
+  <!-- A3 Generator -->
+  <rect x="470" y="176" width="270" height="132" rx="12" fill="#FDEEE3" stroke="#E8703A" stroke-width="2.6"/>
+  <text class="bt" x="605" y="202" text-anchor="middle">生成骨干：几何感知集合 Transformer</text>
+  <text class="bs" x="605" y="224" text-anchor="middle">adaLN-DiT 块 · 置换不变集合生成</text>
+  <text class="bs" x="605" y="241" text-anchor="middle">几何感知注意力（μ,σ 调制）</text>
+  <text class="br" x="605" y="263" text-anchor="middle">借鉴：DiT / MMDiT（结构 + 训练）</text>
+  <text class="bo" x="605" y="283" text-anchor="middle">自主：集合生成 + 几何注意力</text>
+  <text class="bs" x="605" y="300" text-anchor="middle">（主流 DiT 只能固定网格 token）</text>
+
+  <!-- A4 Decoder -->
+  <rect x="780" y="176" width="220" height="132" rx="12" fill="#E6F6F4" stroke="#2AA198" stroke-width="1.8"/>
+  <text class="bt" x="890" y="202" text-anchor="middle">坐标解码器（任意坐标采样）</text>
+  <text class="bs" x="890" y="224" text-anchor="middle">交叉注意力 + 高斯局部性偏置</text>
+  <text class="bs" x="890" y="241" text-anchor="middle">−‖x−μ_k‖²/(2σ_k²)</text>
+  <text class="br" x="890" y="263" text-anchor="middle">借鉴：NeRF / Gaussian splatting</text>
+  <text class="bo" x="890" y="283" text-anchor="middle">自主：σ 约束 / 分辨率一致性</text>
+
+  <!-- A5 Out -->
+  <rect x="1040" y="176" width="190" height="132" rx="12" fill="#EEF2F7" stroke="#94A3B8" stroke-width="1.4"/>
+  <text class="bt" x="1135" y="204" text-anchor="middle">输出图像</text>
+  <text class="bs" x="1135" y="232" text-anchor="middle">任意分辨率采样</text>
+  <text class="bs" x="1135" y="250" text-anchor="middle">（训练 64 → 采样 128+）</text>
+
+  <!-- Row A arrows -->
+  <line x1="190" y1="242" x2="228" y2="242" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="430" y1="242" x2="468" y2="242" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="740" y1="242" x2="778" y2="242" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+  <text class="alab" x="759" y="232" text-anchor="middle">速度场 v</text>
+  <line x1="1000" y1="242" x2="1038" y2="242" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- ===================== LANE B ===================== -->
+  <text class="lane" x="40" y="350">② 文本与算子路径（文本 = 作用于 π 的算子）</text>
+
+  <!-- B1 Text -->
+  <rect x="40" y="362" width="150" height="132" rx="12" fill="#EEF2F7" stroke="#94A3B8" stroke-width="1.4"/>
+  <text class="bt" x="115" y="390" text-anchor="middle">文本 c</text>
+  <text class="bs" x="115" y="416" text-anchor="middle">因子化模板</text>
+  <text class="bs" x="115" y="434" text-anchor="middle">（可省略/打乱因子）</text>
+
+  <!-- B2 Text encoder -->
+  <rect x="230" y="362" width="200" height="132" rx="12" fill="#E8F1FB" stroke="#4A90D9" stroke-width="1.6"/>
+  <text class="bt" x="330" y="388" text-anchor="middle">文本编码器</text>
+  <text class="bs" x="330" y="414" text-anchor="middle">3 层 Transformer</text>
+  <text class="bs" x="330" y="432" text-anchor="middle">（从零训练，各组共用）</text>
+  <text class="br" x="330" y="458" text-anchor="middle">借鉴：标准 Transformer</text>
+
+  <!-- B3 X operator head -->
+  <rect x="470" y="362" width="300" height="132" rx="12" fill="#FDEEE3" stroke="#E8703A" stroke-width="2.6"/>
+  <text class="bt" x="620" y="388" text-anchor="middle">X｜文本→算子头（选/交/变）</text>
+  <text class="bs" x="620" y="410" text-anchor="middle">把文本变成作用于 π 的算子，而非条件向量</text>
+  <text class="bs" x="620" y="427" text-anchor="middle">困难负样本对比(SigLIP) + 可训练求交 ∏g_c</text>
+  <text class="br" x="620" y="449" text-anchor="middle">借鉴：Composable/Concept Algebra/SigLIP</text>
+  <text class="bo" x="620" y="469" text-anchor="middle">自主：text-as-operator + 训练期求交</text>
+
+  <!-- B4 X flow -->
+  <rect x="810" y="362" width="290" height="132" rx="12" fill="#E6F6F4" stroke="#2AA198" stroke-width="1.8"/>
+  <text class="bt" x="955" y="388" text-anchor="middle">变换算子（成对 flow）</text>
+  <text class="bs" x="955" y="410" text-anchor="middle">配对样本 z_a→z_b，目标速度 z_b−z_a</text>
+  <text class="bs" x="955" y="427" text-anchor="middle">编辑指令：change one factor</text>
+  <text class="br" x="955" y="449" text-anchor="middle">借鉴：InstructPix2Pix / 成对 flow</text>
+  <text class="bo" x="955" y="469" text-anchor="middle">自主：沿子流形法向的连续算子</text>
+
+  <!-- Row B arrows -->
+  <line x1="190" y1="428" x2="228" y2="428" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="430" y1="428" x2="468" y2="428" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="770" y1="428" x2="808" y2="428" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- vertical B3 -> A3 -->
+  <line x1="620" y1="362" x2="620" y2="312" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+  <text class="alab" x="628" y="342">条件 / 算子作用于 π</text>
+
+  <!-- vertical B4 -> A3 (polyline) -->
+  <path d="M955,362 L955,332 L712,332 L712,312" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+  <text class="alab" x="812" y="326">目标速度 z_b−z_a</text>
+
+  <!-- ===================== LANE C ===================== -->
+  <text class="lane" x="40" y="536">③ 课程与统一对象（训练如何选样 / 三组件如何共读同一子流形）</text>
+
+  <!-- C1 Data -->
+  <rect x="40" y="548" width="150" height="132" rx="12" fill="#EEF2F7" stroke="#94A3B8" stroke-width="1.4"/>
+  <text class="bt" x="115" y="574" text-anchor="middle">数据与样本池</text>
+  <text class="bs" x="115" y="600" text-anchor="middle">3D Shapes 平衡子集</text>
+  <text class="bs" x="115" y="618" text-anchor="middle">3.84 万张</text>
+  <text class="bs" x="115" y="642" text-anchor="middle">含真值噪声/遮挡/长尾标记</text>
+
+  <!-- C2 Curriculum -->
+  <rect x="230" y="548" width="250" height="132" rx="12" fill="#E6F6F4" stroke="#2AA198" stroke-width="1.8"/>
+  <text class="bt" x="355" y="574" text-anchor="middle">C｜概念级课程引擎</text>
+  <text class="bs" x="355" y="596" text-anchor="middle">外部打分 + 同伴评审</text>
+  <text class="bs" x="355" y="613" text-anchor="middle">（故意不用主模型自身 loss）</text>
+  <text class="bs" x="355" y="630" text-anchor="middle">迭代放回 · 多样性守护</text>
+  <text class="br" x="355" y="650" text-anchor="middle">借鉴：Self-paced/Cartography/Co-teaching</text>
+  <text class="bo" x="355" y="668" text-anchor="middle">自主：函数空间课程 + 真值可度量放回</text>
+
+  <!-- C3 Sampling -->
+  <rect x="520" y="548" width="230" height="132" rx="12" fill="#E8F1FB" stroke="#4A90D9" stroke-width="1.6"/>
+  <text class="bt" x="635" y="574" text-anchor="middle">训练采样 / 放回</text>
+  <text class="bs" x="635" y="600" text-anchor="middle">按样本权重 w_i</text>
+  <text class="bs" x="635" y="618" text-anchor="middle">组成每个 batch</text>
+  <text class="br" x="635" y="644" text-anchor="middle">借鉴：加权采样</text>
+
+  <!-- C4 Concept head -->
+  <rect x="790" y="548" width="330" height="132" rx="12" fill="#FDEEE3" stroke="#E8703A" stroke-width="2.6"/>
+  <text class="bt" x="955" y="574" text-anchor="middle">共享概念隶属头 g_c(π)</text>
+  <text class="bs" x="955" y="596" text-anchor="middle">C 用它加权、X 用它对比、求交 = ∏_c g_c</text>
+  <text class="bs" x="955" y="613" text-anchor="middle">把 F/C/X 读到同一个"概念子流形"对象上</text>
+  <text class="bo" x="955" y="637" text-anchor="middle">自主：统一对象</text>
+  <text class="bs" x="955" y="655" text-anchor="middle">（消除"三个独立 trick 拼接"的关键）</text>
+
+  <!-- Row C arrows -->
+  <line x1="190" y1="614" x2="228" y2="614" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="480" y1="614" x2="518" y2="614" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="750" y1="614" x2="788" y2="614" stroke="#475569" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- dashed unification link C4 -> B3 -->
+  <path d="M955,548 L955,520 L620,520 L620,498" fill="none" stroke="#E8703A" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arwo)"/>
+  <text class="alab2" x="790" y="513">统一对象 C ↔ X（同一 g_c）</text>
+
+  <!-- Bottom principle note -->
+  <line x1="40" y1="698" x2="1360" y2="698" stroke="#e2e8f0" stroke-width="1"/>
+  <text class="note" x="40" y="722">设计原则：先造出比当下主流更优的架构，再用论文解释它为什么更优——不是为创新点拼积木。</text>
+  <text class="note2" x="40" y="744">橙色＝必须自主设计的关键；蓝色＝直接借用；青色＝借用但需改造。拼装只保留"零件"，架构优势只来自橙色块。</text>
+
+  <!-- ===================== RIGHT PANEL ===================== -->
+  <rect x="1400" y="96" width="340" height="586" rx="14" fill="#FBFBF8" stroke="#d1d5db" stroke-width="1.2"/>
+
+  <text class="ph" x="1420" y="126" fill="#c2410c">必须自主设计（架构优势所在）</text>
+  <text class="pi" x="1420" y="152">① 集合式生成骨干：置换不变 + 几何感知注意力</text>
+  <text class="pi" x="1420" y="176">② 文本 = 算子头：选择/求交/变换做成可训练模块</text>
+  <text class="pi" x="1420" y="200">③ 可训练求交 ∏g_c（而非推理期 CFG 技巧）</text>
+  <text class="pi" x="1420" y="224">④ 共享概念隶属头 g_c(π)：C 与 X 同源</text>
+  <text class="pi" x="1420" y="248">⑤ 函数空间课程：按 K / 组合复杂度 coarse→fine</text>
+  <text class="pi" x="1420" y="272">⑥ 任意坐标采样 + 分辨率一致性训练</text>
+
+  <text class="ph" x="1420" y="308" fill="#1d5fa8">可借用的现成零件（不必重造）</text>
+  <text class="pig" x="1420" y="332">DiT / adaLN · MMDiT 联合注意力 · Flow Matching</text>
+  <text class="pig" x="1420" y="354">SigLIP 对比 · PCGrad · Perceiver / ViT</text>
+  <text class="pig" x="1420" y="376">NeRF 坐标 MLP · Gaussian splatting</text>
+  <text class="pig" x="1420" y="398">Self-paced / Dataset Cartography / Co-teaching</text>
+  <text class="pig" x="1420" y="420">InstructPix2Pix 配对监督</text>
+
+  <text class="ph" x="1420" y="456" fill="#2f7d43">架构要证明"确实更优"的地方</text>
+  <text class="pi" x="1420" y="480">• 同 token 预算：率失真 / 重建更优</text>
+  <text class="pi" x="1420" y="502">• 原生任意分辨率</text>
+  <text class="pi" x="1420" y="524">• 未见组合的求交准确率</text>
+  <text class="pi" x="1420" y="546">• 编辑解耦度</text>
+  <text class="pi" x="1420" y="568">• 训练抗噪 + 早期收敛</text>
+
+  <text class="pig" x="1420" y="606">判据：以上每条都要能在"同等算力/参数"下</text>
+  <text class="pig" x="1420" y="624">打赢主流做法（DiT/MMDiT + VAE），否则该橙色块</text>
+  <text class="pig" x="1420" y="642">只是装饰，应回到零件层重新设计。</text>
+
+</svg>
+</body>
+</html>

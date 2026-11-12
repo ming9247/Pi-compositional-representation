@@ -1,0 +1,62 @@
+{
+  "plan": "final",
+  "maxw": 2,
+  "elapsed_min": 185.0,
+  "results": {
+    "patch32ap_s0": {
+      "rc": 0,
+      "sec": 2452.3,
+      "log": "D:\\Pi\\runs\\_logs\\patch32ap_s0.log"
+    },
+    "tvae_s0": {
+      "rc": 0,
+      "sec": 2651.0,
+      "log": "D:\\Pi\\runs\\_logs\\tvae_s0.log"
+    },
+    "patch32ap_s1": {
+      "rc": 0,
+      "sec": 2135.6,
+      "log": "D:\\Pi\\runs\\_logs\\patch32ap_s1.log"
+    },
+    "t1d_s0": {
+      "rc": 0,
+      "sec": 2415.5,
+      "log": "D:\\Pi\\runs\\_logs\\t1d_s0.log"
+    },
+    "patch32ap_s2": {
+      "rc": 0,
+      "sec": 1823.5,
+      "log": "D:\\Pi\\runs\\_logs\\patch32ap_s2.log"
+    },
+    "tvae_s1": {
+      "rc": 0,
+      "sec": 2005.5,
+      "log": "D:\\Pi\\runs\\_logs\\tvae_s1.log"
+    },
+    "patch32ap_s3": {
+      "rc": 0,
+      "sec": 1498.5,
+      "log": "D:\\Pi\\runs\\_logs\\patch32ap_s3.log"
+    },
+    "t1d_s1": {
+      "rc": 0,
+      "sec": 1613.4,
+      "log": "D:\\Pi\\runs\\_logs\\t1d_s1.log"
+    },
+    "patch32ap_s4": {
+      "rc": 0,
+      "sec": 1497.2,
+      "log": "D:\\Pi\\runs\\_logs\\patch32ap_s4.log"
+    },
+    "tvae_s2": {
+      "rc": 0,
+      "sec": 1621.5,
+      "log": "D:\\Pi\\runs\\_logs\\tvae_s2.log"
+    },
+    "t1d_s2": {
+      "rc": 0,
+      "sec": 1309.3,
+      "log": "D:\\Pi\\runs\\_logs\\t1d_s2.log"
+    }
+  }
+}

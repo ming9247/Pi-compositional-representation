@@ -1,0 +1,44 @@
+{
+  "pi": {
+    "n": 2,
+    "G1_mean": 1.0,
+    "G2_mean": 0.5487500000000001,
+    "G2_per_run": [
+      0.475,
+      0.6225
+    ],
+    "shape_mean": 0.57375
+  },
+  "B2_64tok": {
+    "n": 3,
+    "G1_mean": 1.0,
+    "G2_mean": 0.155,
+    "G2_per_run": [
+      0.0975,
+      0.2,
+      0.1675
+    ],
+    "shape_mean": 0.155
+  },
+  "B2_32tok": {
+    "n": 3,
+    "G1_mean": 1.0,
+    "G2_mean": 0.0,
+    "G2_per_run": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shape_mean": 0.0
+  },
+  "ae_ceiling": {
+    "B2_64_roundtrip_counter_shape": 0.95,
+    "B2_32_roundtrip_counter_shape": 0.3
+  },
+  "note": "π=32tok×20d(640); B2-64=64tok×10d(640); B2-32=32tok×20d(640，同 π token 数/维)",
+  "delta_B2_32_minus_64": -0.155,
+  "delta_pi_minus_B2_32": 0.5487500000000001,
+  "ae32_ceiling_caps_G2": false,
+  "verdict": "pi_advantage_robust_token_not_cause",
+  "branch": "与 π 对齐 token 数（32×20）后，T-Patch G2=0.000（反而比 64tok 的 0.155 更差 Δ=-0.155），而 π 在 32 token 下 G2=0.549（同 token 数领先 +0.549）→ **token 数不是 π 优势的成因；π 函数基元表征在组合生成上更优**。但 32-token patch AE 的 counter 形状 roundtrip 仅 0.30（64-token 为 0.95）——该对照本身被'粗网格表征上限'混淆，属表征问题而非 token 数问题。"
+}

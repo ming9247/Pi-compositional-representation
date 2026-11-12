@@ -28,12 +28,17 @@ from pi.data.multiobject import (  # 复用现有渲染器/常量/judge/Dataset
 )
 
 
-def canonical_pairs() -> list[tuple[int, int]]:
-    """规范配对：每色只与 (h%4) 与 ((h+1)%4) 两个形状共现。"""
+def canonical_pairs(shapes_per_hue: int = 2) -> list[tuple[int, int]]:
+    """规范配对：每色与 `shapes_per_hue` 个形状共现。
+
+    shapes_per_hue=2（默认，docs/17 原设定）：每色与 (h%4) 与 ((h+1)%4) 两个形状共现 → 20 对。
+    shapes_per_hue=3（验证1「更大 canonical 集」）：每色与 3 个形状共现 → 30 对，counter 只剩 10 对。
+    """
+    assert 1 <= shapes_per_hue <= MO_SHAPE_N, f"shapes_per_hue 须在 1..{MO_SHAPE_N}"
     pairs = []
     for h in range(MO_HUE_N):
-        pairs.append((h, h % MO_SHAPE_N))
-        pairs.append((h, (h + 1) % MO_SHAPE_N))
+        for d in range(shapes_per_hue):
+            pairs.append((h, (h + d) % MO_SHAPE_N))
     # 去重并保持顺序
     seen, out = set(), []
     for p in pairs:
@@ -47,8 +52,8 @@ def all_pairs() -> list[tuple[int, int]]:
     return [(h, s) for h in range(MO_HUE_N) for s in range(MO_SHAPE_N)]
 
 
-def counter_pairs() -> list[tuple[int, int]]:
-    can = set(canonical_pairs())
+def counter_pairs(shapes_per_hue: int = 2) -> list[tuple[int, int]]:
+    can = set(canonical_pairs(shapes_per_hue))
     return [p for p in all_pairs() if p not in can]
 
 
@@ -66,19 +71,24 @@ def _to_label(rows4) -> np.ndarray:
 
 def build_systematicity_split(n_train: int = 600, n_val: int = 80,
                               n_test_seen: int = 40, n_test_heldout: int = 40,
-                              res: int = 64, seed: int = 0, render_seed: int = 22345):
+                              res: int = 64, seed: int = 0, render_seed: int = 22345,
+                              shapes_per_hue: int = 2):
     """构造 train/val/test_seen（全 canonical）+ test_heldout（一物体 counter）。
 
     返回 dict：train/val/test_seen/test_heldout 的 imgs(uint8) 与 labels(int64[6])，
     test_heldout 额外返回 which（0=左物体是 counter，1=右物体是 counter），
     以及 canonical_pairs / counter_pairs / 覆盖率 / 零泄漏标记。
+
+    shapes_per_hue：每色共现的形状数（2=docs/17 原设定；3=更大 canonical 集）。
     """
-    can = canonical_pairs()
-    cnt = counter_pairs()
+    can = canonical_pairs(shapes_per_hue)
+    cnt = counter_pairs(shapes_per_hue)
     can_set = set(can)
     cnt_set = set(cnt)
-    A = len(can)                          # 20
-    assert len(cnt) == 20, f"counter 应 20 对，实际 {len(cnt)}"
+    A = len(can)                          # 20 或 30
+    assert len(cnt) == MO_HUE_N * MO_SHAPE_N - len(can), \
+        f"counter 数不对：{len(cnt)}（应为 {MO_HUE_N * MO_SHAPE_N - len(can)}）"
+    assert len(cnt) >= 4, "counter 太少，无法构造多样的 test_heldout"
 
     rng = np.random.default_rng(seed)
 

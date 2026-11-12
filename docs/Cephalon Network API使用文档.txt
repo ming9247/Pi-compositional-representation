@@ -1,0 +1,1049 @@
+1. 基础知识
+端脑云（Cephalon Cloud）是一个算力平台，通过端脑网络（Cephalon Network）为人工智能行业提供充沛的算力资源。端脑网络由大量的端脑节点（Cephalon Node）构成，他们的关系如下：
+暂时无法在飞书文档外展示此内容
+其中，CA（Central Authentication）节点主要提供用户系统的相关功能，调度节点主要提供算力调度的相关功能。
+2. 开发准备
+开发者首先需要在端脑平台上创建一个用户，用户会在平台密钥中有一个密钥对（Key Pair）供开发者使用 API 调用算力资源。
+[图片]
+获取密钥对请点击这里：https://cephalon.cloud/api
+使用 API 调度算力和使用端脑云平台调度算力没有本质的区别，当算力应用开启后，都会扣除该用户对应的账户的脑力值（CEP），请在使用前保证账户的脑力值余额充足。
+充值请点击这里：https://cephalon.cloud/account
+端脑网络的 API 使用 HMAC 加密，HMAC 请详见：https://www.geeksforgeeks.org/what-is-hmachash-based-message-authentication-code/
+以下是一个 Go 的例子：
+func GenerateHMAC(requestURI, key string, body []byte) (string, error) {
+    emptyBody := []byte("{}")
+    if bytes.Compare(emptyBody, body) == 0 {
+       body = []byte{}
+    }
+    var newBody []byte
+    var err error
+    if body != nil && len(body) != 0 {
+       var tempStruct map[string]interface{}
+       if err := json.Unmarshal(body, &tempStruct); err != nil {
+          return "", errors.New("invalid body data")
+       }
+       newBody, err = json.Marshal(tempStruct)
+       if err != nil {
+          return "", errors.New(fmt.Sprintf("marshal body data failed, err: %v", err))
+       }
+    }
+    strData := requestURI
+    if newBody != nil && len(body) != 0 {
+       strData += string(newBody)
+    }
+    byteData, err := json.Marshal(strData)
+    if err != nil {
+       return "", errors.New(fmt.Sprintf("marshal str data failed, err: %v", err))
+    }
+    return CalculateHMAC(byteData, key), nil
+}
+
+func CalculateHMAC(data []byte, key string) string {
+    h := hmac.New(sha256.New, []byte(key))
+    h.Write(data)
+    return hex.EncodeToString(h.Sum(nil))
+}
+3. 开发指引
+3.1 业务流程
+一个完整的 AI 应用调度流程如下：
+暂时无法在飞书文档外展示此内容
+⚠ 请注意：
+- 应用启动时可能启动失败（有可能是因为缺少对应算力资源或故障引起），此时需要用户再次尝试创建应用
+- 应用关闭不会关闭失败，超时之后会默认为关闭完毕
+3.2 名词解释
+- 密钥对（Key Pair）
+调度节点认可的身份凭证，调用 API 时需要使用密钥对来表明身份。格式：Key 为 32 个字符的 16 进制随机数，Value 为 64 个字符的 16 进制随机数，Key 值唯一。
+- 应用（Mission）
+指 AI 应用（也称任务，包括 SSH 等「基础应用」），通过调度节点完成分配。创建应用时需要指定应用类型和相关参数（例如 GPU 型号）等，任务类型包括：
+任务类型
+参数值
+说明
+WebUI v1.10 版
+sd_branch_cmd_time
+按时计费
+WebUI v1.6 版
+sd_time
+按时计费
+WebUI 基础版
+sd_branch_base_time
+按时计费
+ComfyUI 高级版
+comfyui_advance_time
+按时计费
+ComfyUI 兼容版
+comfyui_compat_time
+按时计费
+ComfyUI 基础版
+comfyui_time
+按时计费
+ComfyUI Pilot 版
+comfyui_pilot_time
+按时计费，Jupyter 应用内置 Conda
+ComfyUI H3 视频版
+comfyui_advance_video_new_time
+按时计费
+OpenClaw
+molt_bot_time
+按时计费
+Hermes Agent
+hermes_time_
+按时计费
+Index TTS2
+index_tts_time
+按时计费
+HeyGem
+heygem
+按时计费
+SD-WebUI Forge
+sd_webui_forge
+按时计费
+InvokeAI
+invokeai
+按时计费
+SSH
+ssh
+按时计费
+Jupyter 普通版
+jp
+按时计费
+Jupyter Conda 版
+jp_conda
+按时计费
+DeepSeek-OCR
+deepseek_ocr
+按时计费
+FramePack
+framepack
+按时计费
+IOPaint
+io_paint
+按时计费
+F5-TTS
+f5_tts
+按时计费
+ChatTTS
+chat_tts
+按时计费
+Fooocus
+fooocus
+按时计费
+Chatchat 大语言模型
+chatchat
+按时计费
+Tabby
+tabby
+按时计费
+Web SSH
+wt
+按时计费
+VCPToolBox
+vcp_bot
+按时计费
+ComfyUI 系列教程学习版
+comfyui_nenly
+按时计费
+ComfyUI CG 迷版
+comfyui_li
+按时计费
+吴杨峰 最新版 v260923
+comfyui_wyf_new
+按时计费
+ComfyUI 吴杨峰 v260921
+comfyui_wu_new
+按时计费
+MOSS R3
+moss_r3
+按时计费
+Stable Diffusion 上语 AI 学院
+sd_wu_shan
+按时计费
+Stable Diffusion 上进 AI
+sd_shang_jin
+按时计费
+AiToolKit 汉化版
+ai_toolkit_easy2use
+按时计费
+秋葉 LoRA 训练器
+lora_flux
+按时计费
+Runner ComfyUI
+comfyui_run
+按时计费
+青龙训练包 V23
+jp_qinglong
+按时计费
+ComfyUI 全系列商业化实战合集
+comfyui_hengchuangyi
+按时计费
+OUY 定制教学镜像
+comfyui_ou
+按时计费
+Temu 工作流合集
+comfyui_taojin_temu
+按时计费
+漫剧制作
+comfyui_san_shi
+按时计费
+筑乐讲堂 toolkit
+sd_forge_dxh
+按时计费
+K.ComfyUI 基础版本
+k_comfyui_ssh
+按时计费
+Comfyui 系列商业化教程
+comfyui_commercial_course
+按时计费
+凡人学社
+comfyui_fan_ren
+按时计费
+弑迁士 - 模型整合包 EncryptPack - 1.0
+comfyui_xqs
+按时计费
+ComfyUI 上进 AI 高级实操版
+comfyui_shang_jin
+按时计费
+ComfyUI 上语 AI 学院
+comfyui_shangyu
+按时计费
+ComfyUI 氪学家版 0102
+comfyui_ke
+按时计费
+ComfyUI 氪学家 3D+ 视频版
+comfyui_ke_video
+按时计费
+ComfyUI 淘金之路学员版
+comfyui_taojin
+按时计费
+ComfyUI 沙雕动画素材教学
+comfyui_ssdk
+按时计费
+ComfyUI 光溯科技
+comfyui_zhenkaixin
+按时计费
+CtrlboxAI 跨境电商版本
+comfyui_huangxiaohui
+按时计费
+Ctrlbox Linux 训练器
+hxh_ssh
+按时计费
+ComfyUI 全能镜像
+comfyui_llysm
+按时计费
+ComfyUI 本来生活版
+comfyui_original_life
+按时计费
+ComfyUI 系统课程
+comfyui_xuejie
+按时计费
+鲸宝 Ai 专属定制工作流
+comfyui_jinglingchuang
+按时计费
+ComfyUI 设计师学 Ai
+comfyui_felix
+按时计费
+Fooocus 兰雀中文版
+fooocus_lan_que
+按时计费
+万象 ComfyUI 人像摄影专业版
+comfyui_wanxiangai
+按时计费
+ComfyUI 电商 AI 模特 / 饰品 / 眼镜
+comfyui_meiyan
+按时计费
+WAN2.1-VACE 专属 AI 视频教学
+comfyui_kai
+按时计费
+ComfyUI AICG 阿洋
+comfyui_yang
+按时计费
+ComfyUI TEMU 跑图版
+comfyui_temu
+按时计费
+ComfyUI 电商批量跑图
+comfyui_feng
+按时计费
+青咖汇 AIGC
+sd_qkk
+按时计费
+deepagent
+deepagent
+按时计费
+小说漫推
+comic
+按时计费
+ComfyUI James 版
+comfyui_james
+按时计费
+Fooocus 刹那云剪定制版
+fooocus_sha_api
+按时计费
+- 应用状态（State）
+指 AI 应用的状态，包括：
+状态值
+意义
+说明
+waiting
+等待中
+任务还没有被算力机器承接，不计费
+doing
+进行中
+任务已经被算力机器承接，但仍未开始运行
+suppyling
+供应中
+表示链接服务供应中，这时才开始计费
+succeed
+已成功
+任务成功结束，链接服务关闭，计费
+failed
+已失败
+任务失败结束，链接服务关闭，不计费
+canceled
+已取消
+任务取消，当任务在 waiting 状态就被用户关闭时转入，不计费
+- 订单（Order）
+创建任务时会创建对应的订单，订单用于记录用户的消费记录并影响余额变动。
+4. 调度节点 API 文档
+4.1 批量创建应用
+- 接口说明
+  - 接口功能：创建多个内容一致的 AIGC 任务，这些任务会被内部完成后将结果返回给用户或记录到任务信息中
+  - 前提条件：密钥对所对应的用户具备足够的账户余额
+  - 请求方式：POST
+  - 请求路径：https://prod.unicorn.org.cn/cephalon/user-center/v1/user/missions/batch
+- 请求参数
+参数名
+变量
+位置
+类型
+必填
+描述
+密钥对的键
+Hmac-Key
+header
+string
+是
+示例值：f7b711563ac4a4011d8eaa41aa7795a3
+Hmac 加密结果
+Hmac
+header
+string
+是
+示例值：5d471a98e9af9dcc7f11d111278ce4cae554d637eb3ffd9bfcfdd3e69ec779dc
+任务数量
+batch_size
+body
+int
+是
+该批次的任务数量
+任务类型
+type
+body
+string
+是
+可选项参考名词解释部分
+显卡型号要求
+gpu_version
+body
+string
+是
+
+显卡数量
+gpu_num
+body
+int
+是
+显卡个数
+- 请求示例
+参数名
+变量
+参数值
+Hmac-Key 
+Hmac-Key 
+547592d83fdfh89r3hn83
+Hmac
+Hmac
+dsa4fr4ty5g34534df4t45
+任务数量
+batch_size
+1
+任务类型
+type
+comfyui_advance_time
+显卡型号要求
+gpu_version
+RTX4090
+显卡数量
+gpu_num
+1
+- 返回参数
+参数名
+变量
+类型
+必填
+描述
+任务 ID 标识列表
+data
+array[varchar(19)]
+是
+任务雪花 ID 列表
+- 返回示例
+{
+    "code": 20000,
+    "msg": "成功",
+    "data": [
+        "1701438568234278912",
+        "1701438568234278913",
+        "1701438568234278914"
+    ]
+}
+- 额外说明
+  创建后只返回任务 id，因为多任务的其他信息数据量可能过大
+4.2 查询应用信息
+- 接口说明：
+  - 接口功能：查看自己创建的任务的状态信息
+  - 前提条件：具备自己创建的任务 ID，具备创建任务时使用的密钥对
+  - 请求方式：GET
+  - 请求路径：https://prod.unicorn.org.cn/cephalon/user-center/v1/user/missions/{id}
+- 请求参数
+参数名
+变量
+位置
+类型
+必填
+描述
+密钥对的键
+Hmac-Key
+header
+string
+是
+示例值：f7b711563ac4a4011d8eaa41aa7795a3
+Hmac 加密结果
+Hmac
+header
+string
+是
+示例值：5d471a98e9af9dcc7f11d111278ce4cae554d637eb3ffd9bfcfdd3e69ec779dc
+任务 ID
+id
+path
+string
+是
+指定的任务 ID，置于路径参数
+Token 
+Authorization
+header
+string
+是
+示例值：Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJbmZvIjoiMTg1MDg2MDYyOTY5MTY1NDE0NCIsImV4cCI6MTc1MTI2OTY5MH0.RQk427J1D4GwsHqV9sPrgFmxlSb8h8B7nrdsA
+- 请求示例
+参数名
+变量
+参数值
+任务 ID
+id
+1698956049139597312
+Token 
+Authorization
+示例值：Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJbmZvIjoiMTg1MDg2MDYyOTY5MTY1NDE0NCIsImV4cCI6MTc1MTI2OTY5MH0.RQk427J1D4GwsHqV9sPrgFmxlSb8h8B7nrdsA
+- 返回参数
+参数名
+变量
+类型
+必填
+描述
+请求参数
+body
+string
+是
+任务的请求体
+任务 ID 标识
+id
+varchar(19)
+是
+任务雪花 ID
+任务状态
+state
+string
+是
+任务状态枚举值
+任务类型
+type
+string
+是
+任务的类型枚举值
+- 返回示例
+{
+    "code": 20000,
+    "msg": "成功",
+    "data": {
+                "id": "1937894635979198464",
+                "created_by": "0",
+                "updated_by": "0",
+                "created_at": "2025-06-25T23:24:20.226365+08:00",
+                "updated_at": "2025-06-25T23:28:48.952846+08:00",
+                "deleted_at": "0001-01-01T08:00:00+08:00",
+                "type": "sglang_gemma_time",
+                "mission_kind_id": "1692071867340988181",
+                "body": "",
+                "call_back_url": "",
+                "call_back_info": null,
+                "status": "supplying",
+                "result": "pending",
+                "state": "supplying",
+                "urls": "[\"http://119.45.10.97:19564\",\"http://119.45.10.97:19564/fb\"]",
+                "key_pair_id": 0,
+                "user_id": "1850860629691654144",
+                "mission_batch_id": "1921769499745193984",
+                "mission_batch_number": "BN1921769499743526912",
+                "gpu_version": "RTX4090",
+                "unit_cep": 64,
+                "resp_status_code": 0,
+                "resp_body": "",
+                "inner_uri": "",
+                "inner_method": "",
+                "temp_hmac_key": "",
+                "temp_hmac_secret": "",
+                "second_hmac_key": "",
+                "username": "admin",
+                "password": "cephalon",
+                "white_device_ids": null,
+                "black_device_ids": null,
+                "started_at": "2025-06-25T23:28:48.952841+08:00",
+                "finished_at": "0001-01-01T08:00:00+08:00",
+                "expired_at": "0001-01-01T08:00:00+08:00",
+                "free_at": "0001-01-01T08:00:00+08:00",
+                "create_way": "load_balance",
+                "close_way": "unknown",
+                "closed_at": "0001-01-01T08:00:00+08:00",
+                "warning_times": 0,
+                "remark": "",
+                "use_auth": false,
+                "old_mission_id": "0",
+                "timed_shutdown": "0001-01-01T08:00:00+08:00",
+                "gpu_num": 2,
+                "cluster_type": "single",
+                "edges": {
+                    "mission_orders": [
+                        {
+                            "id": "1937894635997954048",
+                            "created_by": "0",
+                            "updated_by": "0",
+                            "created_at": "2025-06-25T23:24:20.225182+08:00",
+                            "updated_at": "2025-06-27T16:31:48.251856+08:00",
+                            "deleted_at": "0001-01-01T08:00:00+08:00",
+                            "mission_id": "1937894635979198464",
+                            "status": "supplying",
+                            "symbol_id": "1",
+                            "gift_symbol_id": "4",
+                            "cep_amount": 75776,
+                            "gift_amount": 17856,
+                            "consume_user_id": "1850860629691654144",
+                            "consume_amount": 63744,
+                            "produce_user_id": "1838938940201033728",
+                            "produce_amount": 70224,
+                            "gas_amount": 23408,
+                            "mission_type": "sglang_gemma_time",
+                            "mission_billing_type": "time",
+                            "call_way": "api",
+                            "serial_number": "MOFHzIP1750865060220",
+                            "started_at": "2025-06-25T23:28:48.952842+08:00",
+                            "finished_at": "0001-01-01T08:00:00+08:00",
+                            "buy_duration": 0,
+                            "plan_started_at": "0001-01-01T08:00:00+08:00",
+                            "plan_finished_at": "0001-01-01T08:00:00+08:00",
+                            "expired_warning_time": "0001-01-01T08:00:00+08:00",
+                            "mission_batch_id": "1921769499745193984",
+                            "mission_batch_number": "BN1921769499743526912",
+                            "device_id": "1853273767092236288",
+                            "total_amount": 157376,
+                            "settled_amount": 93632,
+                            "settled_count": 2,
+                            "total_settle_count": 0,
+                            "lately_settled_at": "2025-06-26T23:55:00.002483+08:00",
+                            "lately_settled_amount": 92096,
+                            "is_liquidated": false,
+                            "edges": {}
+                        }
+                    ]
+                },
+                "paused_time": "0001-01-01T00:00:00Z",
+                "mission_category": "SGLANG_GEMMA",
+                "billing_type": "time",
+                "buy_duration": 0,
+                "mission_way": "app",
+                "total_consume": 157376,
+                "is_free_white": false,
+                "extra_service_list": null
+            },
+4.3 批量关闭或取消应用
+- 接口说明
+  - 接口功能：批量关闭正在进行中或供应中的计时任务，取消正在等待中的各类任务
+  - 前提条件：具备密钥对，任务 id
+  - 请求方式：PUT
+  - 请求路径：https://prod.unicorn.org.cn/cephalon/user-center/v1/user/missions/close/batch
+- 请求参数
+参数名
+变量
+位置
+类型
+必填
+描述
+密钥对的键
+Hmac-Key
+header
+string
+是
+示例值：f7b711563ac4a4011d8eaa41aa7795a3
+Hmac 加密结果
+Hmac
+header
+string
+是
+示例值：5d471a98e9af9dcc7f11d111278ce4cae554d637eb3ffd9bfcfdd3e69ec779dc
+任务 ID
+ids
+body
+array[string]
+是
+指定关闭的所有任务 ID
+Token 
+Authorization
+示例值：Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJbmZvIjoiMTg1MDg2MDYyOTY5MTY1NDE0NCIsImV4cCI6MTc1MTI2OTY5MH0.RQk427J1D4GwsHqV9sPrgFmxlSb8h8B7nrdsA
+string
+是
+示例值：5d471a98e9af9dcc7f11d111278ce4cae554d637eb3ffd9bfcfdd3e69ec779dc
+- 请求示例
+参数名
+变量
+参数值
+任务 ID
+id
+    "ids": [
+        "1701438568234278912",
+        "1701438568234278913"
+    ]
+Token 
+Authorization
+示例值：Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJbmZvIjoiMTg1MDg2MDYyOTY5MTY1NDE0NCIsImV4cCI6MTc1MTI2OTY5MH0.RQk427J1D4GwsHqV9sPrgFmxlSb8h8B7nrdsA
+- 返回参数
+参数名
+变量
+类型
+必填
+描述
+任务 ID 标识列表
+data
+array[varchar(19)]
+是
+任务雪花 ID 列表
+- 返回示例
+{
+    "code": 20000,
+    "msg": "成功",
+    "data": [
+        "1701438568234278912",
+        "1701438568234278913",
+        "1701438568234278914"
+    ]
+}
+5. 负载均衡 API 文档
+5.1 创建负载均衡服务
+- 接口说明
+  - 接口功能：创建一个 AIGC 任务的负载均衡服务，该服务自动对所进行的AIGC任务进行负载均衡的调度
+  - 前提条件：具备密钥对，密钥对所对应的用户具备足够的账户余额
+  - 请求方式：POST
+  - 请求路径：https://cephalon.cloud/user-center/v1/load-balance
+- 请求参数
+参数名
+变量
+位置
+类型
+必填
+描述
+密钥对的键
+Hmac-Key
+header
+string
+是
+示例值：f7b711563ac4a4011d8eaa41aa7795a3
+Hmac 加密结果
+Hmac
+header
+string
+是
+示例值：5d471a98e9af9dcc7f11d111278ce4cae554d637eb3ffd9bfcfdd3e69ec779dc
+任务类型
+type
+body
+string
+是
+要启动的 AIGC 任务类型
+显卡型号
+gpu_version
+body
+string
+是
+要启动的 AIGC 的显卡类型
+显卡个数
+gpu_num
+body
+int
+是
+要启动的 AIGC 任务的 GPU 个数
+最大任务个数
+max_mission_count
+body
+int
+是
+负载均衡服务可启动的最大 AIGC 任务个数
+最小任务个数
+min_mission_count
+body
+int
+是
+负载均衡服务要维持的最小 AIGC 任务个数
+最大并发负载数
+concurrency
+body
+int
+是
+单个 AIGC 应用的最大并发数
+请求最大存活时间
+concurrency_max_live
+body
+int
+是
+单个请求 AIGC 应用的最大存活时间
+收缩检查时间
+contract_check_interval
+body
+int
+是
+负载均衡服务对 AIGC 任务收缩的检测时间
+扩容检测时间
+expand_check_interval
+body
+int
+是
+负载均衡服务对 AIGC 任务扩展的检测时间
+- 请求示例
+参数名
+变量
+位置
+类型
+参数值
+密钥对的键
+Hmac-Key
+header
+string
+99372d8f98d1f7ba609ca6c1915e33bb
+Hmac 加密结果
+Hmac
+header
+string
+7015625929acd3cb237b221be18db38xxxxxxxxxxx6fe999f84223bc1a1e8836
+任务类型
+type
+body
+string
+sglang_deep_seek_70b_time
+显卡型号
+gpu_version
+body
+string
+RTX4090
+显卡个数
+gpu_num
+body
+int
+5
+最大任务个数
+max_mission_count
+body
+int
+1
+最小任务个数
+min_mission_count
+body
+int
+1
+最大并发负载数
+concurrency
+body
+int
+6
+请求最大存活时间
+concurrency_max_live
+body
+int
+300
+收缩检查时间
+contract_check_interval
+body
+int
+1200
+扩容检测时间
+expand_check_interval
+body
+int
+300
+- 返回参数
+参数名
+变量
+类型
+描述
+服务ID
+id
+string
+负载均衡服务ID
+服务任务类型
+type
+string
+服务的 AIGC 应用
+用户ID
+user_id
+string
+用户ID
+服务启动状态
+state
+string
+“waiting" : 正在启动 AIGC 任务
+“doing”：负载均衡服务就绪
+“finished”：负载均衡服务结束
+任务状态
+state
+string
+任务状态枚举值
+任务类型
+type
+string
+任务的类型枚举值
+内部返回内容体
+resp_body
+string
+当任务是 sd_api 时
+内部返回状态码
+resp_statu_code
+int
+当任务是 sd_api 时
+- 返回示例
+{
+    "code": 20000,
+    "msg": "成功",
+    "data": {
+        "id": "1901571800624234496",
+        "created_by": "0",
+        "updated_by": "0",
+        "created_at": "2025-03-17T17:50:21.421866627+08:00",
+        "updated_at": "2025-03-17T17:50:21.421866839+08:00",
+        "deleted_at": "0001-01-01T00:00:00Z",
+        "type": "sglang_deep_seek_70b_time",
+        "user_id": "1862247176453038080",
+        "state": "waiting",
+        "started_at": "2025-03-17T17:50:21.42132498+08:00",
+        "finished_at": "0001-01-01T00:00:00Z",
+        "gpu_version": "RTX4090",
+        "gpu_num": 2,
+        "max_mission_count": 5,
+        "min_mission_count": 1,
+        "current_mission_count": 3,
+        "mission_batch_id": "1901571800615845888",
+        "mission_batch_number": "BN1901571800616787968",
+        "close_way": "unknown",
+        "concurrency": 6,
+        "concurrency_max_live": 300,
+        "contract_check_interval": 1200,
+        "expand_check_interval": 300
+    }
+}
+5.2 获取访问地址
+- 接口说明
+  - 接口功能：访问一个 AIGC 任务的负载均衡服务，获取一个可访问链接。
+  - 前提条件：具备密钥对
+  - 请求方式：GET
+  - 请求路径：https://cephalon.cloud/user-center/v1/load-balance/access-address/:id
+- 请求参数
+参数名
+变量
+位置
+类型
+必填
+描述
+密钥对的键
+Hmac-Key
+header
+string
+是
+示例值：f7b711563ac4a4011d8eaa41aa7795a3
+Hmac 加密结果
+Hmac
+header
+string
+是
+示例值：5d471a98e9af9dcc7f11d111278ce4cae554d637eb3ffd9bfcfdd3e69ec779dc
+负载均衡ID
+id
+path
+string
+是
+示例值：1849712842614996993
+- 返回参数
+参数名
+变量
+类型
+描述
+服务地址
+frpc_address
+string
+AIGC 的应用访问地址
+文件管理服务地址
+fb_address
+string
+文件管理访问地址
+用户名
+user_name
+string
+用户名
+密码
+password
+string
+密码
+- 返回示例
+{
+  "code": 20000,
+  "msg": "Success",
+  "data": {
+    "frpc_address": "http://120.232.132.20:19960/wetty",
+    "fb_address": "",
+    "user_name": "admin",
+    "password": "cephalon"
+  }
+}
+5.3 关闭负载均衡服务
+- 接口说明
+  - 接口功能：关闭一个 AIGC 任务的负载均衡服务
+  - 前提条件：具备密钥对
+  - 请求方式：DELETE
+  - 请求路径：https://cephalon.cloud/user-center/v1/load-balance/:id
+- 请求参数
+参数名
+变量
+位置
+类型
+必填
+描述
+密钥对的键
+Hmac-Key
+header
+string
+是
+示例值：f7b711563ac4a4011d8eaa41aa7795a3
+Hmac 加密结果
+Hmac
+header
+string
+是
+示例值：5d471a98e9af9dcc7f11d111278ce4cae554d637eb3ffd9bfcfdd3e69ec779dc
+负载均衡ID
+id
+path
+string
+是
+示例值：1849712842614996993
+- 返回示例
+{
+  "code": 20000,
+  "msg": "Success",
+  "data": null
+}
+5.4 获取所有负载均衡服务
+- 接口说明
+  - 接口功能：获取用户所有负载均衡服务
+  - 前提条件：具备密钥对
+  - 请求方式：GET
+  - 请求路径：https://cephalon.cloud/user-center/v1/load-balance
+- 请求参数
+参数名
+变量
+位置
+类型
+必填
+描述
+密钥对的键
+Hmac-Key
+header
+string
+是
+示例值：f7b711563ac4a4011d8eaa41aa7795a3
+Hmac 加密结果
+Hmac
+header
+string
+是
+示例值：5d471a98e9af9dcc7f11d111278ce4cae554d637eb3ffd9bfcfdd3e69ec779dc
+负载均衡 ids
+ids
+body
+[]string
+否
+指定查询的id，为空查全部
+服务状态
+states
+body
+[]string
+否
+指定查询的状态，为空查全部
+AIGC 任务类型
+types
+body
+[]string
+否
+指定查询的任务类型，为空查全部
+- 返回示例
+{
+  "code": 20000,
+  "msg": "Success",
+  "data": [
+    {
+      "id": "1843921725132607488",
+      "created_by": "0",
+      "updated_by": "0",
+      "created_at": "2024-10-09T15:49:32.339652+08:00",
+      "updated_at": "2024-10-09T16:35:23.528456+08:00",
+      "deleted_at": "0001-01-01T08:05:43+08:05",
+      "type": "unknown",
+      "user_id": "1833387266091778048",
+      "state": "closing",
+      "started_at": "2024-10-09T15:49:32.33901+08:00",
+      "finished_at": "2024-10-09T16:35:23.409211+08:00",
+      "gpu_version": "RTX4090D",
+      "gpu_num": 1,
+      "max_mission_count": 2,
+      "min_mission_count": 1,
+      "current_mission_count": 1,
+      "mission_batch_id": "1843921725006778368",
+      "mission_batch_number": "BN1843921725005709312",
+      "close_way": "unknown"
+    },
+    {
+      "id": "1843936393329082368",
+      "created_by": "0",
+      "updated_by": "0",
+      "created_at": "2024-10-09T16:47:49.503526+08:00",
+      "updated_at": "2024-10-09T16:50:57.715828+08:00",
+      "deleted_at": "0001-01-01T08:05:43+08:05",
+      "type": "ssh_time",
+      "user_id": "1833387266091778048",
+      "state": "closing",
+      "started_at": "2024-10-09T16:47:49.502698+08:00",
+      "finished_at": "2024-10-09T16:50:57.594901+08:00",
+      "gpu_version": "RTX4090D",
+      "gpu_num": 1,
+      "max_mission_count": 2,
+      "min_mission_count": 1,
+      "current_mission_count": 1,
+      "mission_batch_id": "1843936393203253248",
+      "mission_batch_number": "BN1843936393203625984",
+      "close_way": "unknown"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "a0": {
+    "heldout_roundtrip_both": 0.05,
+    "seen_roundtrip_both": 1.0,
+    "literal_verdict": "severe",
+    "counter_shape_acc": 0.075,
+    "counter_hue_acc": 1.0,
+    "encoder_attribution": {
+      "real_enc_dec_counter_shape": 0.075,
+      "b0_generated_decoder_only_counter_shape": 0.525,
+      "b0_generated_then_enc_dec_counter_shape": 0.075
+    }
+  },
+  "r1": {
+    "partial_over_full_ratio": 81.09602596369236,
+    "ratio_ge_50x": true,
+    "gen_over_recon_sharpness": 0.8615470074007872,
+    "sharpness_gen_over_recon_ge_0.95": false,
+    "collapse_retracted": true,
+    "blur_attributed_to": "generator/other"
+  },
+  "a1a": {
+    "per_cfg": {
+      "1.0": {
+        "in_bounds": true,
+        "b0_best_G2": 0.3,
+        "best_partial_arm": "sep_keepshape",
+        "best_partial_G2": 0.03,
+        "partial_arms_ge_B0": []
+      },
+      "3.0": {
+        "in_bounds": true,
+        "b0_best_G2": 0.6225,
+        "best_partial_arm": "sep_keepshape",
+        "best_partial_G2": 0.085,
+        "partial_arms_ge_B0": []
+      },
+      "5.0": {
+        "in_bounds": false,
+        "b0_best_G2": 0.7475,
+        "best_partial_arm": "sep_keepshape",
+        "best_partial_G2": 0.1475,
+        "partial_arms_ge_B0": []
+      },
+      "7.0": {
+        "in_bounds": false,
+        "b0_best_G2": 0.7725,
+        "best_partial_arm": "sep_keepshape",
+        "best_partial_G2": 0.2375,
+        "partial_arms_ge_B0": []
+      }
+    },
+    "s4_needs_narrowing_in_bounds": false,
+    "note": "cfg>=5 越界，不作改进证据"
+  },
+  "a1b": {
+    "b0_best_single_prompt_G2": 0.6225,
+    "arms": {
+      "B0_s0": {
+        "kind": "B0",
+        "G1_compose": 0.67,
+        "G2_compose": 0.2525,
+        "weight": 1,
+        "weight2": 1
+      },
+      "B0_s1": {
+        "kind": "B0",
+        "G1_compose": 0.485,
+        "G2_compose": 0.2675,
+        "weight": 2,
+        "weight2": 1
+      },
+      "Ours_s0": {
+        "kind": "partial",
+        "G1_compose": 1.0,
+        "G2_compose": 0.005,
+        "weight": 1,
+        "weight2": 1
+      },
+      "Ours_s1": {
+        "kind": "partial",
+        "G1_compose": 1.0,
+        "G2_compose": 0.0,
+        "weight": 2,
+        "weight2": 1
+      },
+      "omit01": {
+        "kind": "partial",
+        "G1_compose": 1.0,
+        "G2_compose": 0.0025,
+        "weight": 1,
+        "weight2": 1
+      },
+      "omit02": {
+        "kind": "partial",
+        "G1_compose": 1.0,
+        "G2_compose": 0.0075,
+        "weight": 1,
+        "weight2": 1
+      },
+      "sep_keepshape": {
+        "kind": "partial",
+        "G1_compose": 0.96,
+        "G2_compose": 0.115,
+        "weight": 1,
+        "weight2": 2
+      }
+    },
+    "effective_partial_arms": [],
+    "any_effective": false
+  },
+  "decision": {
+    "A0_interpretation": "LITERAL severe (<0.75) BUT encoder-side: decoder-only generation counter_shape=0.525, re-encode collapses to 0.075 => tokenizer/decoder 不封顶 G2；不上调为“暂停架构分流”",
+    "tokenizer_caps_G2": false,
+    "A1b_pass": false,
+    "B2_T_Patch": "未跑（docs/24 §4 P2，并行不 gate；本轮 P0 未含）",
+    "branch": "A0 无 decoder 天花板 + A1b 不达标 → docs/24 §5 需要 B2（T-Patch）来在中/高/低于 π 之间分流；B2 未跑，故本轮不定架构方向，下一步是 P2 B2 基线。"
+  },
+  "missing": []
+}

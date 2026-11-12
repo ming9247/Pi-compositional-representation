@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "ckpt": "D:\\Pi\\runs\\div_arms\\data12k\\gen.pt",
+    "tokenizer": "D:\\Pi\\runs\\tokenizer_3000\\tokenizer.pt",
+    "device": "cuda",
+    "preset": "D:\\Pi\\runs\\div_arms\\pool_idx_12000.npy",
+    "n_pool": 12000,
+    "seed": 0,
+    "n_train": 11760,
+    "n_val": 240,
+    "val_frac": 0.02,
+    "prompt_cfgs": [
+      [
+        5,
+        8,
+        0,
+        4,
+        0,
+        7
+      ],
+      [
+        5,
+        8,
+        3,
+        4,
+        1,
+        10
+      ],
+      [
+        2,
+        0,
+        4,
+        0,
+        2,
+        4
+      ],
+      [
+        3,
+        1,
+        6,
+        7,
+        3,
+        12
+      ],
+      [
+        0,
+        5,
+        2,
+        2,
+        0,
+        7
+      ],
+      [
+        8,
+        9,
+        5,
+        4,
+        1,
+        0
+      ],
+      [
+        4,
+        2,
+        9,
+        6,
+        2,
+        14
+      ],
+      [
+        7,
+        6,
+        1,
+        3,
+        3,
+        2
+      ]
+    ],
+    "prompt_texts": [
+      "a medium red cube on a cyan floor in front of a magenta wall facing rot7",
+      "a medium green cylinder on a cyan floor in front of a magenta wall facing rot10",
+      "a tiny mint sphere on a yellow floor in front of a red wall facing rot4",
+      "a huge blue capsule on a green floor in front of a orange wall facing rot12",
+      "a small yellow cube on a red floor in front of a cyan wall facing rot7",
+      "a medium cyan cylinder on a magenta floor in front of a pink wall facing rot0",
+      "a large pink sphere on a mint floor in front of a yellow wall facing rot14",
+      "a medium_small orange capsule on a purple floor in front of a blue wall facing rot2"
+    ],
+    "sweep": {
+      "cfg": 3.0,
+      "steps": 60,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "timestamp": "2026-11-07 17:43:28",
+    "elapsed_sec": 115.4,
+    "feature_proxy": "8x8 avgpool RGB + grad mag(16) + grad ori(8) hist; ORACLE 代理特征，绝对数不跨数据集比",
+    "pool_note": "val = ShapesSubset(train=False) 的 pool_split；与训练同口径需 同一 --preset / --n / --seed"
+  },
+  "overfit": {
+    "n_train": 11760,
+    "n_val": 240,
+    "t_grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "train_mse": [
+      0.0028573514348795626,
+      0.0030878944826774855,
+      0.003556936658969542,
+      0.004369939330483781,
+      0.005753912978431805,
+      0.008261461209277718,
+      0.013401883143146023,
+      0.026613252714377682,
+      0.08105560698476778
+    ],
+    "val_mse": [
+      0.0035129634539286295,
+      0.0038939132293065387,
+      0.004638346532980601,
+      0.00579881618420283,
+      0.007695546348889669,
+      0.011090179284413656,
+      0.017790531317392985,
+      0.03414280970891317,
+      0.09560299078623453
+    ],
+    "gap": [
+      0.0006556120190490669,
+      0.0008060187466290532,
+      0.0010814098740110595,
+      0.0014288768537190494,
+      0.001941633370457864,
+      0.0028287180751359383,
+      0.0043886481742469625,
+      0.007529556994535485,
+      0.014547383801466751
+    ],
+    "train_mse_mean": 0.016550915437445708,
+    "val_mse_mean": 0.020462899649584736,
+    "gap_mean": 0.003911984212139025,
+    "gap_rel": 0.23636059448943444,
+    "val_over_train_ratio": 1.2363605944894347,
+    "text_protocol": "统一完整文本 render_text(omit_prob=0)",
+    "n_z0_draws": 4,
+    "z_dim": "K=32, prim_dim=20"
+  },
+  "diversity": {
+    "row": {
+      "cfg": 3.0,
+      "steps": 60,
+      "n_images": 48,
+      "n_seeds": 6,
+      "n_prompts": 8,
+      "pixel_diversity_mean": 0.6717881800765058,
+      "pixel_diversity_std": 0.15877391868565643,
+      "vendi_intra_mean": 1.000608084852031,
+      "vendi_intra_std": 0.00017714024680274645,
+      "vendi_pooled": 3.492994997387644,
+      "sharpness_mean": 4.283054828643799,
+      "recall": 0.0,
+      "precision": 0.75,
+      "recall_k": 3,
+      "cond_object_hue": 0.8958333333333334,
+      "cond_floor_hue": 1.0,
+      "cond_wall_hue": 1.0,
+      "cond_shape": 1.0,
+      "object_fallback_rate": 0.0
+    },
+    "vendi_sigma2": 42.03184960316917,
+    "real_val_reference": {
+      "sharpness": 5.545156002044678,
+      "pixel_diversity": 84.56593714552794,
+      "vendi": 5.9156298545288415,
+      "n_val": 240
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "experiment": "R1' diversity protocol recompute",
+    "full_ckpt": "D:\\Pi\\runs\\gen_3000_full\\gen.pt",
+    "partial_ckpt": "D:\\Pi\\runs\\gen_3000_partial\\gen.pt",
+    "tokenizer": "D:\\Pi\\runs\\tokenizer_3000\\tokenizer.pt",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "steps": 60,
+    "cfg_scale": 3.0,
+    "protocol": "partial-condition prompt (only object color) vs full-condition prompt; same-prompt 6-seed pixel L1 x255; real val pix_div is cross-prompt reference only"
+  },
+  "arms": {
+    "gen_3000_partial": {
+      "ckpt": "D:\\Pi\\runs\\gen_3000_partial\\gen.pt",
+      "full_prompt": "a medium yellow cylinder on a green floor in front of a cyan wall facing rot7",
+      "partial_prompt": "a yellow",
+      "pix_div_full_prompt": 0.9044390620416303,
+      "pix_div_partial_prompt": 73.34641365790561,
+      "ratio_partial_over_full": 81.09602596369236,
+      "sharpness_full_prompt": 3.488621711730957,
+      "sharpness_partial_prompt": 4.008863925933838
+    },
+    "gen_3000_full": {
+      "ckpt": "D:\\Pi\\runs\\gen_3000_full\\gen.pt",
+      "full_prompt": "a medium yellow cylinder on a green floor in front of a cyan wall facing rot7",
+      "partial_prompt": "a yellow",
+      "pix_div_full_prompt": 0.3259629298392202,
+      "pix_div_partial_prompt": 2.0187266571029463,
+      "ratio_partial_over_full": 6.193117291278105,
+      "sharpness_full_prompt": 3.5044567584991455,
+      "sharpness_partial_prompt": 3.779313325881958
+    }
+  },
+  "real_val_reference": {
+    "n": 60,
+    "sharpness": 5.484421730041504,
+    "pix_div_cross_prompt": 83.85780403997767,
+    "note": "同 prompt 无真实图；真实 val pix_div 是跨 prompt 算的，仅作量级参考，不能当同 prompt 上界。"
+  },
+  "tokenizer_recon_reference": {
+    "sharpness": 4.067632675170898
+  },
+  "sharpness_threeway": {
+    "generated_full_prompt": 3.5044567584991455,
+    "tokenizer_recon": 4.067632675170898,
+    "real_val": 5.484421730041504,
+    "gen_over_recon": 0.8615470074007872,
+    "recon_over_real": 0.7416702936774551,
+    "gen_over_real": 0.6389838219958743
+  },
+  "criteria": {
+    "pix_div_ratio_ge_50x": true,
+    "pix_div_ratio": 81.09602596369236,
+    "sharpness_gen_over_recon_ge_0.95": false
+  },
+  "verdict": {
+    "collapse_retracted": true,
+    "blur_attributed_to": "generator/other",
+    "summary": "partial/full pix_div = 81.1x (>=50x → 撤回坍塌判读); 生成/重建 sharpness = 0.862 (<0.95 → 生成侧也糊)"
+  },
+  "published_baseline_from_partial_compose_json": {
+    "full": {
+      "text": "a medium yellow cylinder on a green floor in front of a cyan wall facing rot7",
+      "pixel_diversity": 0.7650706171989441
+    },
+    "partial": {
+      "text": "a yellow",
+      "pixel_diversity": 67.0283432006836
+    },
+    "ratio_partial_over_full": 87.61066193613075
+  }
+}

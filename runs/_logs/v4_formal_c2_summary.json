@@ -1,0 +1,41 @@
+{
+  "stage": "formal_c2",
+  "elapsed_min": 68.6,
+  "results": {
+    "patchae_c2": {
+      "rc": 0,
+      "min": 3.5,
+      "log": "D:\\Pi\\runs\\_logs\\patchae_c2.log"
+    },
+    "gen_c2_pi_s1": {
+      "rc": 0,
+      "min": 12.0,
+      "log": "D:\\Pi\\runs\\_logs\\gen_c2_pi_s1.log"
+    },
+    "gen_c2_pi_s2": {
+      "rc": 0,
+      "min": 11.9,
+      "log": "D:\\Pi\\runs\\_logs\\gen_c2_pi_s2.log"
+    },
+    "gen_c2_b2_s0": {
+      "rc": 0,
+      "min": 12.9,
+      "log": "D:\\Pi\\runs\\_logs\\gen_c2_b2_s0.log"
+    },
+    "gen_c2_b2_s1": {
+      "rc": 0,
+      "min": 13.8,
+      "log": "D:\\Pi\\runs\\_logs\\gen_c2_b2_s1.log"
+    },
+    "gen_c2_b2_s2": {
+      "rc": 0,
+      "min": 12.8,
+      "log": "D:\\Pi\\runs\\_logs\\gen_c2_b2_s2.log"
+    },
+    "eval_c2_eval_c2_formal": {
+      "rc": 0,
+      "min": 1.6,
+      "log": "D:\\Pi\\runs\\_logs\\eval_c2_eval_c2_formal.log"
+    }
+  }
+}

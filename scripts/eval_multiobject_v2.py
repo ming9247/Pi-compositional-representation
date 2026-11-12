@@ -49,6 +49,8 @@ def main():
                     help="G2 生成种子（默认用 --seeds）")
     ap.add_argument("--steps", type=int, default=60)
     ap.add_argument("--cfg", type=float, default=3.0)
+    ap.add_argument("--shapes-per-hue", type=int, default=2,
+                    help="与 make_multiobject_v2_split 一致：2=原设定；3=更大canonical集（用于 snap 分析）")
     ap.add_argument("--bootstrap", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
@@ -104,7 +106,7 @@ def main():
 
     # ---- G2 逐物体 + counter 物体分解 ----
     can_shapes = {}
-    for h, s in canonical_pairs():
+    for h, s in canonical_pairs(args.shapes_per_hue):
         can_shapes.setdefault(h, set()).add(s)
 
     # 聚合容器

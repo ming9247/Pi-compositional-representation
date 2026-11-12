@@ -94,6 +94,15 @@ def main():
                     help="整条文本替换为 a shape 的概率（训练 CFG 无条件分支）")
     ap.add_argument("--sample_text_every", type=int, default=1,
                     help="每多少步重新采样一次文本（1=每步都重采样，推荐）")
+    ap.add_argument("--weight_decay", type=float, default=0.01,
+                    help="AdamW weight_decay（默认 0.01 = 旧硬编码值，行为不变）")
+    ap.add_argument("--dropout", type=float, default=0.0,
+                    help="DiT Block 内 attn/mlp 输出 dropout 概率（0=旧行为，严格等价）")
+    ap.add_argument("--ema_decay", type=float, default=0.9995,
+                    help="EMA 衰减（默认 0.9995 = 旧硬编码值）")
+    ap.add_argument("--save_every", type=int, default=0,
+                    help=">0 时每 N 步额外存 gen_step{N}.pt（含同一 EMA/extra 结构）；"
+                         "0=只存最终 gen.pt（旧行为）")
     args = ap.parse_args()
 
     set_seed(args.seed)
@@ -139,14 +148,14 @@ def main():
     vocab = build_default_vocab()
     dcfg = DiTConfig(width=args.width, depth=args.depth, n_slots=args.k_max,
                      prim_dim=Z.shape[-1], text_len=24, text_width=192, text_depth=3,
-                     vocab_size=len(vocab))
+                     vocab_size=len(vocab), dropout=args.dropout)
     tenc = TextEncoder(len(vocab), max_len=24, width=192, depth=3, heads=4)
     model = MMDiTMicro(dcfg, tenc).to(dev)
     print(f"generator params = {sum(p.numel() for p in model.parameters())/1e6:.2f}M")
 
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01,
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay,
                             fused=(dev.type == "cuda"))
-    ema = EMA(model, decay=0.9995)
+    ema = EMA(model, decay=args.ema_decay)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.steps)
 
     Zd = Z.to(dev)
@@ -165,6 +174,15 @@ def main():
     # 缓存当前批次的文本，避免每步都渲染（对 batch=64 其实无所谓，但省一点）
     text_cache = {}
     cache_step = -1
+
+    # ---- checkpoint 保存（最终 + 可选中途）：同一 EMA/extra 结构 ----
+    os.makedirs(args.out, exist_ok=True)
+    ckpt_extra = {"dcfg": dcfg.__dict__, "vocab": vocab.itos, "stats": (mu_s, sd_s),
+                  "fcfg": fcfg.__dict__, "args": vars(args)}
+
+    def save_at(path, step_now):
+        save_ckpt(path, model, ema=ema, step=step_now, extra=ckpt_extra)
+        print("saved", path)
 
     step = 0
     t0 = time.time()
@@ -222,11 +240,11 @@ def main():
                 loss_acc = 0.0
                 loss_n = 0
 
-    os.makedirs(args.out, exist_ok=True)
-    save_ckpt(os.path.join(args.out, "gen.pt"), model, ema=ema, step=step,
-              extra={"dcfg": dcfg.__dict__, "vocab": vocab.itos, "stats": (mu_s, sd_s),
-                     "fcfg": fcfg.__dict__, "args": vars(args)})
-    print("saved", os.path.join(args.out, "gen.pt"))
+            # 每 N 步额外存一个中间 ckpt（含同一 EMA/extra 结构）；末步由最终 gen.pt 覆盖，不重复存
+            if args.save_every > 0 and step % args.save_every == 0 and step < args.steps:
+                save_at(os.path.join(args.out, f"gen_step{step}.pt"), step)
+
+    save_at(os.path.join(args.out, "gen.pt"), step)
 
 
 if __name__ == "__main__":

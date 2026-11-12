@@ -1,0 +1,9 @@
+{
+  "ae": "runs\\tokenizer_patch_mo2_t32\\patch_ae.pt",
+  "kind": "patch",
+  "seen_both": 1.0,
+  "heldout_both": 0.3,
+  "heldout_counter_shape": 0.3,
+  "heldout_counter_hue": 1.0,
+  "heldout_psnr": 28.366358280181885
+}

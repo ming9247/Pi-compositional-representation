@@ -1,0 +1,119 @@
+{
+  "description": "关系/比较（relative size）任务：2 物体一大一小，big_side 随机；文本为 'the bigger object on the {side} is a {c} {s} and the smaller ...'。systematicity：训练里 BIG 槽颜色只取 canonical，G2 用 heldout 色（从没当过 bigger）。",
+  "seed": 0,
+  "res": 64,
+  "factor_names": [
+    "left_hue",
+    "left_shape",
+    "right_hue",
+    "right_shape",
+    "left_size",
+    "right_size",
+    "big_side"
+  ],
+  "factor_sizes": [
+    10,
+    4,
+    10,
+    4,
+    2,
+    2,
+    2
+  ],
+  "hue_names": [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "mint",
+    "cyan",
+    "blue",
+    "purple",
+    "magenta",
+    "pink"
+  ],
+  "shape_names": [
+    "cube",
+    "cylinder",
+    "sphere",
+    "capsule"
+  ],
+  "geometry": {
+    "cy": 0.6,
+    "left_cx": 0.28,
+    "right_cx": 0.72,
+    "bg_grad_amp": 0.1,
+    "big_size": 7,
+    "small_size": 4,
+    "box_half_y": 24
+  },
+  "big_canonical_colors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "big_heldout_colors": [
+    7,
+    8,
+    9
+  ],
+  "big_canonical_color_names": [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "mint",
+    "cyan",
+    "blue"
+  ],
+  "big_heldout_color_names": [
+    "purple",
+    "magenta",
+    "pink"
+  ],
+  "n_scenes_unique_train_space": 2240,
+  "sizes": {
+    "train": 1024,
+    "val": 256,
+    "test_seen": 40,
+    "test_heldout": 40
+  },
+  "big_side_balance": {
+    "train": {
+      "left": 505,
+      "right": 519
+    },
+    "test_heldout": {
+      "left": 20,
+      "right": 20
+    }
+  },
+  "coverage": {
+    "big_hue_covered": 7,
+    "big_hue_set": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "big_only_canonical": true,
+    "small_hue_covered": 10,
+    "big_shape_covered": 4,
+    "small_shape_covered": 4
+  },
+  "files": {
+    "train": "rel_train",
+    "val": "rel_val",
+    "test_seen": "rel_test_seen",
+    "test_heldout": "rel_test_heldout"
+  },
+  "label_layout": "[left_hue, left_shape, right_hue, right_shape, left_size, right_size, big_side]",
+  "text_format": "the bigger object on the {left|right} is a {color_big} {shape_big} and the smaller object on the {other side} is a {color_small} {shape_small}"
+}

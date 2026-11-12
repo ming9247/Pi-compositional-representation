@@ -1,0 +1,971 @@
+{
+  "arms": {
+    "B0_s0": {
+      "kind": "B0",
+      "ckpt": "D:\\Pi\\runs\\gen_mo2_b0\\gen.pt",
+      "per_cfg": {
+        "1.0": {
+          "arm": "B0_s0",
+          "kind": "B0",
+          "cfg": 1.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.3,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.95,
+            "shape_acc": 0.35,
+            "paired_acc": 0.3,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "3.0": {
+          "arm": "B0_s0",
+          "kind": "B0",
+          "cfg": 3.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.475,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.95,
+            "shape_acc": 0.525,
+            "paired_acc": 0.475,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "5.0": {
+          "arm": "B0_s0",
+          "kind": "B0",
+          "cfg": 5.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.6275,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.95,
+            "shape_acc": 0.6775,
+            "paired_acc": 0.6275,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        },
+        "7.0": {
+          "arm": "B0_s0",
+          "kind": "B0",
+          "cfg": 7.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.65,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.9475,
+            "shape_acc": 0.7,
+            "paired_acc": 0.65,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        }
+      }
+    },
+    "B0_s1": {
+      "kind": "B0",
+      "ckpt": "D:\\Pi\\runs\\gen_mo2_b0_s1\\gen.pt",
+      "per_cfg": {
+        "1.0": {
+          "arm": "B0_s1",
+          "kind": "B0",
+          "cfg": 1.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.2875,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.95,
+            "shape_acc": 0.2875,
+            "paired_acc": 0.2875,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "3.0": {
+          "arm": "B0_s1",
+          "kind": "B0",
+          "cfg": 3.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.6225,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.95,
+            "shape_acc": 0.6225,
+            "paired_acc": 0.6225,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "5.0": {
+          "arm": "B0_s1",
+          "kind": "B0",
+          "cfg": 5.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.7475,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.95,
+            "shape_acc": 0.7725,
+            "paired_acc": 0.7475,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        },
+        "7.0": {
+          "arm": "B0_s1",
+          "kind": "B0",
+          "cfg": 7.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.7725,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.95,
+            "shape_acc": 0.7975,
+            "paired_acc": 0.7725,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        }
+      }
+    },
+    "Ours_s0": {
+      "kind": "partial",
+      "ckpt": "D:\\Pi\\runs\\gen_mo2_ours_s0\\gen.pt",
+      "per_cfg": {
+        "1.0": {
+          "arm": "Ours_s0",
+          "kind": "partial",
+          "cfg": 1.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.0,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.72,
+            "shape_acc": 0.28,
+            "paired_acc": 0.0,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "3.0": {
+          "arm": "Ours_s0",
+          "kind": "partial",
+          "cfg": 3.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.0,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.9275,
+            "shape_acc": 0.0725,
+            "paired_acc": 0.0,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "5.0": {
+          "arm": "Ours_s0",
+          "kind": "partial",
+          "cfg": 5.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.0,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.965,
+            "shape_acc": 0.035,
+            "paired_acc": 0.0,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        },
+        "7.0": {
+          "arm": "Ours_s0",
+          "kind": "partial",
+          "cfg": 7.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.0025,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.9875,
+            "shape_acc": 0.015,
+            "paired_acc": 0.0025,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        }
+      }
+    },
+    "Ours_s1": {
+      "kind": "partial",
+      "ckpt": "D:\\Pi\\runs\\gen_mo2_ours_s1\\gen.pt",
+      "per_cfg": {
+        "1.0": {
+          "arm": "Ours_s1",
+          "kind": "partial",
+          "cfg": 1.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.0,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.7775,
+            "shape_acc": 0.22,
+            "paired_acc": 0.0,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "3.0": {
+          "arm": "Ours_s1",
+          "kind": "partial",
+          "cfg": 3.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.0,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.9175,
+            "shape_acc": 0.0825,
+            "paired_acc": 0.0,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "5.0": {
+          "arm": "Ours_s1",
+          "kind": "partial",
+          "cfg": 5.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.015,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.9575,
+            "shape_acc": 0.0575,
+            "paired_acc": 0.015,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        },
+        "7.0": {
+          "arm": "Ours_s1",
+          "kind": "partial",
+          "cfg": 7.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.045,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.97,
+            "shape_acc": 0.075,
+            "paired_acc": 0.045,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        }
+      }
+    },
+    "omit01": {
+      "kind": "partial",
+      "ckpt": "D:\\Pi\\runs\\gen_mo2_omit01\\gen.pt",
+      "per_cfg": {
+        "1.0": {
+          "arm": "omit01",
+          "kind": "partial",
+          "cfg": 1.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.0275,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.85,
+            "shape_acc": 0.1775,
+            "paired_acc": 0.0275,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "3.0": {
+          "arm": "omit01",
+          "kind": "partial",
+          "cfg": 3.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.05,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 1.0,
+            "shape_acc": 0.05,
+            "paired_acc": 0.05,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "5.0": {
+          "arm": "omit01",
+          "kind": "partial",
+          "cfg": 5.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.07,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 1.0,
+            "shape_acc": 0.07,
+            "paired_acc": 0.07,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        },
+        "7.0": {
+          "arm": "omit01",
+          "kind": "partial",
+          "cfg": 7.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.1075,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.985,
+            "shape_acc": 0.1225,
+            "paired_acc": 0.1075,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        }
+      }
+    },
+    "omit02": {
+      "kind": "partial",
+      "ckpt": "D:\\Pi\\runs\\gen_mo2_omit02\\gen.pt",
+      "per_cfg": {
+        "1.0": {
+          "arm": "omit02",
+          "kind": "partial",
+          "cfg": 1.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.0,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.79,
+            "shape_acc": 0.21,
+            "paired_acc": 0.0,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "3.0": {
+          "arm": "omit02",
+          "kind": "partial",
+          "cfg": 3.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.01,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.955,
+            "shape_acc": 0.055,
+            "paired_acc": 0.01,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "5.0": {
+          "arm": "omit02",
+          "kind": "partial",
+          "cfg": 5.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.065,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 1.0,
+            "shape_acc": 0.065,
+            "paired_acc": 0.065,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        },
+        "7.0": {
+          "arm": "omit02",
+          "kind": "partial",
+          "cfg": 7.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.0875,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 1.0,
+            "shape_acc": 0.0875,
+            "paired_acc": 0.0875,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        }
+      }
+    },
+    "sep_keepshape": {
+      "kind": "partial",
+      "ckpt": "D:\\Pi\\runs\\gen_mo2_sep_keepshape\\gen.pt",
+      "per_cfg": {
+        "1.0": {
+          "arm": "sep_keepshape",
+          "kind": "partial",
+          "cfg": 1.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.03,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.3625,
+            "shape_acc": 0.665,
+            "paired_acc": 0.03,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "3.0": {
+          "arm": "sep_keepshape",
+          "kind": "partial",
+          "cfg": 3.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.085,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.2925,
+            "shape_acc": 0.7925,
+            "paired_acc": 0.085,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": false
+        },
+        "5.0": {
+          "arm": "sep_keepshape",
+          "kind": "partial",
+          "cfg": 5.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.1475,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.3475,
+            "shape_acc": 0.8,
+            "paired_acc": 0.1475,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        },
+        "7.0": {
+          "arm": "sep_keepshape",
+          "kind": "partial",
+          "cfg": 7.0,
+          "steps": 60,
+          "G1_both": 1.0,
+          "G2_both": 0.2375,
+          "G2_decomp": {
+            "n": 400,
+            "hue_acc": 0.4,
+            "shape_acc": 0.8125,
+            "paired_acc": 0.2375,
+            "snap_to_canonical_shape_rate": 1.0
+          },
+          "cfg_out_of_bounds": true
+        }
+      }
+    }
+  },
+  "cfgs": [
+    1.0,
+    3.0,
+    5.0,
+    7.0
+  ],
+  "steps": 60,
+  "seeds_g1": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds_g2": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "judge_calibration_both": 1.0,
+  "rows": [
+    {
+      "arm": "B0_s0",
+      "kind": "B0",
+      "cfg": 1.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.3,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.95,
+        "shape_acc": 0.35,
+        "paired_acc": 0.3,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "B0_s0",
+      "kind": "B0",
+      "cfg": 3.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.475,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.95,
+        "shape_acc": 0.525,
+        "paired_acc": 0.475,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "B0_s0",
+      "kind": "B0",
+      "cfg": 5.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.6275,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.95,
+        "shape_acc": 0.6775,
+        "paired_acc": 0.6275,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "B0_s0",
+      "kind": "B0",
+      "cfg": 7.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.65,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.9475,
+        "shape_acc": 0.7,
+        "paired_acc": 0.65,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "B0_s1",
+      "kind": "B0",
+      "cfg": 1.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.2875,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.95,
+        "shape_acc": 0.2875,
+        "paired_acc": 0.2875,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "B0_s1",
+      "kind": "B0",
+      "cfg": 3.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.6225,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.95,
+        "shape_acc": 0.6225,
+        "paired_acc": 0.6225,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "B0_s1",
+      "kind": "B0",
+      "cfg": 5.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.7475,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.95,
+        "shape_acc": 0.7725,
+        "paired_acc": 0.7475,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "B0_s1",
+      "kind": "B0",
+      "cfg": 7.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.7725,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.95,
+        "shape_acc": 0.7975,
+        "paired_acc": 0.7725,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "Ours_s0",
+      "kind": "partial",
+      "cfg": 1.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.0,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.72,
+        "shape_acc": 0.28,
+        "paired_acc": 0.0,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "Ours_s0",
+      "kind": "partial",
+      "cfg": 3.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.0,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.9275,
+        "shape_acc": 0.0725,
+        "paired_acc": 0.0,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "Ours_s0",
+      "kind": "partial",
+      "cfg": 5.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.0,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.965,
+        "shape_acc": 0.035,
+        "paired_acc": 0.0,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "Ours_s0",
+      "kind": "partial",
+      "cfg": 7.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.0025,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.9875,
+        "shape_acc": 0.015,
+        "paired_acc": 0.0025,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "Ours_s1",
+      "kind": "partial",
+      "cfg": 1.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.0,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.7775,
+        "shape_acc": 0.22,
+        "paired_acc": 0.0,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "Ours_s1",
+      "kind": "partial",
+      "cfg": 3.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.0,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.9175,
+        "shape_acc": 0.0825,
+        "paired_acc": 0.0,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "Ours_s1",
+      "kind": "partial",
+      "cfg": 5.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.015,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.9575,
+        "shape_acc": 0.0575,
+        "paired_acc": 0.015,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "Ours_s1",
+      "kind": "partial",
+      "cfg": 7.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.045,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.97,
+        "shape_acc": 0.075,
+        "paired_acc": 0.045,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "omit01",
+      "kind": "partial",
+      "cfg": 1.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.0275,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.85,
+        "shape_acc": 0.1775,
+        "paired_acc": 0.0275,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "omit01",
+      "kind": "partial",
+      "cfg": 3.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.05,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 1.0,
+        "shape_acc": 0.05,
+        "paired_acc": 0.05,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "omit01",
+      "kind": "partial",
+      "cfg": 5.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.07,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 1.0,
+        "shape_acc": 0.07,
+        "paired_acc": 0.07,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "omit01",
+      "kind": "partial",
+      "cfg": 7.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.1075,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.985,
+        "shape_acc": 0.1225,
+        "paired_acc": 0.1075,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "omit02",
+      "kind": "partial",
+      "cfg": 1.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.0,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.79,
+        "shape_acc": 0.21,
+        "paired_acc": 0.0,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "omit02",
+      "kind": "partial",
+      "cfg": 3.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.01,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.955,
+        "shape_acc": 0.055,
+        "paired_acc": 0.01,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "omit02",
+      "kind": "partial",
+      "cfg": 5.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.065,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 1.0,
+        "shape_acc": 0.065,
+        "paired_acc": 0.065,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "omit02",
+      "kind": "partial",
+      "cfg": 7.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.0875,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 1.0,
+        "shape_acc": 0.0875,
+        "paired_acc": 0.0875,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "sep_keepshape",
+      "kind": "partial",
+      "cfg": 1.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.03,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.3625,
+        "shape_acc": 0.665,
+        "paired_acc": 0.03,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "sep_keepshape",
+      "kind": "partial",
+      "cfg": 3.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.085,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.2925,
+        "shape_acc": 0.7925,
+        "paired_acc": 0.085,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    {
+      "arm": "sep_keepshape",
+      "kind": "partial",
+      "cfg": 5.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.1475,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.3475,
+        "shape_acc": 0.8,
+        "paired_acc": 0.1475,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    {
+      "arm": "sep_keepshape",
+      "kind": "partial",
+      "cfg": 7.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.2375,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.4,
+        "shape_acc": 0.8125,
+        "paired_acc": 0.2375,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    }
+  ]
+}

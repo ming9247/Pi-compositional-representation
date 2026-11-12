@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "purpose": "A0 roundtrip 的编码器 vs 解码器归因（决定性交叉检验）",
+    "tokenizer": "D:\\Pi\\runs\\tokenizer_mo2\\tokenizer.pt",
+    "gen_ckpt": "D:\\Pi\\runs\\gen_mo2_b0\\gen.pt",
+    "seeds": [
+      0
+    ],
+    "steps": 60,
+    "cfg": 3.0,
+    "note": "生成链路 = text -> generator latent -> decoder -> judge（不含 encoder）。若 decoder 是天花板，生成 counter_shape 不可能 0.525 > roundtrip 0.075。"
+  },
+  "real_heldout_enc_dec": {
+    "both": 0.05,
+    "counter_shape": 0.075
+  },
+  "b0_generated_decoder_only": {
+    "both": 0.475,
+    "counter_shape": 0.525
+  },
+  "b0_generated_then_enc_dec": {
+    "both": 0.025,
+    "counter_shape": 0.075
+  },
+  "psnr": {
+    "real_vs_encdec": 25.69690240142751,
+    "gen_vs_encdec_gen": 29.73599803106049
+  },
+  "conclusion": "decoder-only 生成 counter_shape≈0.525，但把同样的生成图再 encode->decode 会塌回≈0.075；故 A0 roundtrip 严重是 **encoder** 在 OOD counter 图上把形状掰回 canonical，decoder 本身能渲染 counter 形状。encoder 不进入 G2 生成->解码->判级链路 ⇒ tokenizer 并不能封顶 G2；'错形掰回' 不是 decoder 伪影。"
+}

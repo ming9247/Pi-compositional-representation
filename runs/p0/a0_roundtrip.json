@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "experiment": "A0 tokenizer roundtrip ceiling",
+    "tokenizer": "D:\\Pi\\runs\\tokenizer_mo2\\tokenizer.pt",
+    "prefix": "mo2",
+    "n_seen": 40,
+    "n_heldout": 40,
+    "judge_calibration": {
+      "both": 1.0,
+      "left": 1.0,
+      "right": 1.0,
+      "calibrated_ok": true
+    },
+    "protocol": "tok.encode -> decode(mu,sigma,h,64) -> SceneJudge; same renderer candidates"
+  },
+  "test_seen_roundtrip": {
+    "both": 1.0,
+    "left": 1.0,
+    "right": 1.0,
+    "left_hue": 1.0,
+    "left_shape": 1.0,
+    "right_hue": 1.0,
+    "right_shape": 1.0
+  },
+  "test_heldout_roundtrip": {
+    "both": 0.05,
+    "left": 0.475,
+    "right": 0.575
+  },
+  "heldout_counter_object_decomp": {
+    "n": 40,
+    "hue_acc": 1.0,
+    "shape_acc": 0.075,
+    "paired_acc": 0.075,
+    "cat_both_ok": 0.075,
+    "cat_hue_ok_shape_bad": 0.925,
+    "cat_shape_ok_hue_bad": 0.0,
+    "cat_both_bad": 0.0,
+    "snap_to_canonical_shape_rate": 1.0
+  },
+  "criteria": {
+    "clean_ge_0.90": false,
+    "severe_lt_0.75": true,
+    "gray_0.75_0.90": false
+  },
+  "verdict": "severe",
+  "note": "先修 tokenizer/decoder，暂停一切架构分流。",
+  "heldout_ceiling_both": 0.05
+}

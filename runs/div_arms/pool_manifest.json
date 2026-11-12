@@ -1,0 +1,389 @@
+{
+  "h5": "D:\\Pi\\data\\raw\\3dshapes.h5",
+  "h5_rows_total": 480000,
+  "seed": 9999,
+  "n_full": 12000,
+  "sizes": [
+    3000,
+    8000,
+    12000
+  ],
+  "nest_mode": "random",
+  "draw": "np.random.default_rng(9999).choice(480000, 12000, replace=False); second rng default_rng(seed+1).permutation(n_full) 排序取前缀（随机嵌套）",
+  "files": {
+    "3000": "pool_idx_3000.npy",
+    "8000": "pool_idx_8000.npy",
+    "12000": "pool_idx_12000.npy"
+  },
+  "nesting_assertion": "set(pool[s_i]) ⊂ set(pool[s_i+1]) for ascending sizes (row numbers)",
+  "cache_dir": "D:\\Pi\\data\\prepared",
+  "max_span": 8192,
+  "pools": {
+    "12000": {
+      "n": 12000,
+      "cache_key": "preset_12000_5a118d028874",
+      "imgs_shape": [
+        12000,
+        64,
+        64,
+        3
+      ],
+      "labels_shape": [
+        12000,
+        6
+      ],
+      "coverage": {
+        "floor_hue": {
+          "min": 1165,
+          "max": 1241,
+          "n_levels_seen": 10,
+          "n_levels": 10,
+          "counts": [
+            1165,
+            1239,
+            1178,
+            1226,
+            1228,
+            1241,
+            1201,
+            1174,
+            1171,
+            1177
+          ]
+        },
+        "wall_hue": {
+          "min": 1141,
+          "max": 1246,
+          "n_levels_seen": 10,
+          "n_levels": 10,
+          "counts": [
+            1227,
+            1233,
+            1199,
+            1192,
+            1141,
+            1246,
+            1205,
+            1243,
+            1165,
+            1149
+          ]
+        },
+        "object_hue": {
+          "min": 1161,
+          "max": 1267,
+          "n_levels_seen": 10,
+          "n_levels": 10,
+          "counts": [
+            1161,
+            1258,
+            1177,
+            1196,
+            1194,
+            1204,
+            1162,
+            1267,
+            1206,
+            1175
+          ]
+        },
+        "scale": {
+          "min": 1440,
+          "max": 1565,
+          "n_levels_seen": 8,
+          "n_levels": 8,
+          "counts": [
+            1487,
+            1453,
+            1540,
+            1440,
+            1468,
+            1538,
+            1509,
+            1565
+          ]
+        },
+        "shape": {
+          "min": 2958,
+          "max": 3069,
+          "n_levels_seen": 4,
+          "n_levels": 4,
+          "counts": [
+            3010,
+            3069,
+            2963,
+            2958
+          ]
+        },
+        "orientation": {
+          "min": 747,
+          "max": 864,
+          "n_levels_seen": 15,
+          "n_levels": 15,
+          "counts": [
+            789,
+            797,
+            817,
+            864,
+            787,
+            747,
+            814,
+            814,
+            805,
+            762,
+            794,
+            846,
+            808,
+            770,
+            786
+          ]
+        }
+      },
+      "peak_working_set_mb": 582.6
+    },
+    "8000": {
+      "n": 8000,
+      "cache_key": "preset_8000_3584150365fa",
+      "imgs_shape": [
+        8000,
+        64,
+        64,
+        3
+      ],
+      "labels_shape": [
+        8000,
+        6
+      ],
+      "coverage": {
+        "floor_hue": {
+          "min": 755,
+          "max": 824,
+          "n_levels_seen": 10,
+          "n_levels": 10,
+          "counts": [
+            786,
+            824,
+            773,
+            816,
+            817,
+            823,
+            824,
+            755,
+            787,
+            795
+          ]
+        },
+        "wall_hue": {
+          "min": 762,
+          "max": 838,
+          "n_levels_seen": 10,
+          "n_levels": 10,
+          "counts": [
+            828,
+            806,
+            791,
+            802,
+            780,
+            823,
+            770,
+            838,
+            800,
+            762
+          ]
+        },
+        "object_hue": {
+          "min": 760,
+          "max": 840,
+          "n_levels_seen": 10,
+          "n_levels": 10,
+          "counts": [
+            780,
+            840,
+            821,
+            782,
+            803,
+            801,
+            760,
+            832,
+            795,
+            786
+          ]
+        },
+        "scale": {
+          "min": 955,
+          "max": 1053,
+          "n_levels_seen": 8,
+          "n_levels": 8,
+          "counts": [
+            957,
+            1005,
+            1004,
+            955,
+            982,
+            1031,
+            1013,
+            1053
+          ]
+        },
+        "shape": {
+          "min": 1949,
+          "max": 2070,
+          "n_levels_seen": 4,
+          "n_levels": 4,
+          "counts": [
+            2016,
+            2070,
+            1949,
+            1965
+          ]
+        },
+        "orientation": {
+          "min": 495,
+          "max": 579,
+          "n_levels_seen": 15,
+          "n_levels": 15,
+          "counts": [
+            529,
+            528,
+            560,
+            566,
+            503,
+            516,
+            536,
+            540,
+            538,
+            495,
+            526,
+            579,
+            542,
+            517,
+            525
+          ]
+        }
+      },
+      "peak_working_set_mb": 706.8
+    },
+    "3000": {
+      "n": 3000,
+      "cache_key": "preset_3000_f5600e66c8f6",
+      "imgs_shape": [
+        3000,
+        64,
+        64,
+        3
+      ],
+      "labels_shape": [
+        3000,
+        6
+      ],
+      "coverage": {
+        "floor_hue": {
+          "min": 287,
+          "max": 316,
+          "n_levels_seen": 10,
+          "n_levels": 10,
+          "counts": [
+            311,
+            289,
+            287,
+            313,
+            316,
+            306,
+            307,
+            288,
+            287,
+            296
+          ]
+        },
+        "wall_hue": {
+          "min": 268,
+          "max": 330,
+          "n_levels_seen": 10,
+          "n_levels": 10,
+          "counts": [
+            330,
+            295,
+            316,
+            305,
+            296,
+            296,
+            268,
+            320,
+            289,
+            285
+          ]
+        },
+        "object_hue": {
+          "min": 260,
+          "max": 319,
+          "n_levels_seen": 10,
+          "n_levels": 10,
+          "counts": [
+            319,
+            305,
+            309,
+            309,
+            290,
+            299,
+            280,
+            318,
+            311,
+            260
+          ]
+        },
+        "scale": {
+          "min": 339,
+          "max": 399,
+          "n_levels_seen": 8,
+          "n_levels": 8,
+          "counts": [
+            339,
+            367,
+            399,
+            377,
+            373,
+            399,
+            362,
+            384
+          ]
+        },
+        "shape": {
+          "min": 723,
+          "max": 770,
+          "n_levels_seen": 4,
+          "n_levels": 4,
+          "counts": [
+            742,
+            765,
+            723,
+            770
+          ]
+        },
+        "orientation": {
+          "min": 182,
+          "max": 232,
+          "n_levels_seen": 15,
+          "n_levels": 15,
+          "counts": [
+            208,
+            199,
+            208,
+            208,
+            183,
+            196,
+            197,
+            209,
+            196,
+            182,
+            184,
+            232,
+            205,
+            208,
+            185
+          ]
+        }
+      },
+      "peak_working_set_mb": 706.8
+    }
+  }
+}

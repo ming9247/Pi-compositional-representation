@@ -1,0 +1,52 @@
+{
+  "plan": "evalmain",
+  "maxw": 2,
+  "elapsed_min": 10.1,
+  "results": {
+    "eval_pi_s0": {
+      "rc": 0,
+      "sec": 48.8,
+      "log": "D:\\Pi\\runs\\_logs\\eval_pi_s0.log"
+    },
+    "eval_b2_32f": {
+      "rc": 0,
+      "sec": 230.6,
+      "log": "D:\\Pi\\runs\\_logs\\eval_b2_32f.log"
+    },
+    "eval_b2_64": {
+      "rc": 0,
+      "sec": 340.0,
+      "log": "D:\\Pi\\runs\\_logs\\eval_b2_64.log"
+    },
+    "eval_t1d": {
+      "rc": 0,
+      "sec": 141.1,
+      "log": "D:\\Pi\\runs\\_logs\\eval_t1d.log"
+    },
+    "eval_tvae": {
+      "rc": 0,
+      "sec": 205.8,
+      "log": "D:\\Pi\\runs\\_logs\\eval_tvae.log"
+    },
+    "eval_pi_s1": {
+      "rc": 0,
+      "sec": 31.7,
+      "log": "D:\\Pi\\runs\\_logs\\eval_pi_s1.log"
+    },
+    "eval_pi_s2": {
+      "rc": 0,
+      "sec": 31.3,
+      "log": "D:\\Pi\\runs\\_logs\\eval_pi_s2.log"
+    },
+    "eval_pi_s3": {
+      "rc": 0,
+      "sec": 31.3,
+      "log": "D:\\Pi\\runs\\_logs\\eval_pi_s3.log"
+    },
+    "eval_pi_s4": {
+      "rc": 0,
+      "sec": 31.2,
+      "log": "D:\\Pi\\runs\\_logs\\eval_pi_s4.log"
+    }
+  }
+}

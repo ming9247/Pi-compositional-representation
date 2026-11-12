@@ -1,0 +1,36 @@
+{
+  "stage": "screen",
+  "elapsed_min": 31.5,
+  "results": {
+    "tok_c1": {
+      "rc": 0,
+      "min": 3.6,
+      "log": "D:\\Pi\\runs\\_logs\\tok_c1.log"
+    },
+    "tok_c2": {
+      "rc": 0,
+      "min": 3.6,
+      "log": "D:\\Pi\\runs\\_logs\\tok_c2.log"
+    },
+    "gen_c1_pi_s0": {
+      "rc": 0,
+      "min": 11.8,
+      "log": "D:\\Pi\\runs\\_logs\\gen_c1_pi_s0.log"
+    },
+    "gen_c2_pi_s0": {
+      "rc": 0,
+      "min": 12.0,
+      "log": "D:\\Pi\\runs\\_logs\\gen_c2_pi_s0.log"
+    },
+    "eval_c1_eval_c1_screen": {
+      "rc": 0,
+      "min": 0.3,
+      "log": "D:\\Pi\\runs\\_logs\\eval_c1_eval_c1_screen.log"
+    },
+    "eval_c2_eval_c2_screen": {
+      "rc": 0,
+      "min": 0.2,
+      "log": "D:\\Pi\\runs\\_logs\\eval_c2_eval_c2_screen.log"
+    }
+  }
+}

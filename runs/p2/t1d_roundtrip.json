@@ -1,0 +1,9 @@
+{
+  "ae": "runs\\tokenizer_t1d_mo2\\t1d_ae.pt",
+  "kind": "t1d",
+  "seen_both": 1.0,
+  "heldout_both": 0.375,
+  "heldout_counter_shape": 0.475,
+  "heldout_counter_hue": 0.85,
+  "heldout_psnr": 27.87081241607666
+}

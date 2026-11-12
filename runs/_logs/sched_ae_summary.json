@@ -1,0 +1,22 @@
+{
+  "plan": "ae",
+  "maxw": 3,
+  "elapsed_min": 44.3,
+  "results": {
+    "ae_tvae": {
+      "rc": 0,
+      "sec": 1200.6,
+      "log": "D:\\Pi\\runs\\_logs\\ae_tvae.log"
+    },
+    "ae_t1d": {
+      "rc": 4294967295,
+      "sec": 1275.1,
+      "log": "D:\\Pi\\runs\\_logs\\ae_t1d.log"
+    },
+    "ae_wide32": {
+      "rc": 0,
+      "sec": 2655.0,
+      "log": "D:\\Pi\\runs\\_logs\\ae_wide32.log"
+    }
+  }
+}
