@@ -1,0 +1,148 @@
+{
+  "description": "第 2 个组合任务（hue_side）：训练/val/test_seen: left_hue∈{0..4}, right_hue∈{5..9}（canonical 侧-色配对），shape 两侧自由；test_heldout 恰好一个物体为反规范（counter）侧-属性配对。",
+  "task": "task2",
+  "schema": "hue_side",
+  "axis": "hue",
+  "prefix": "hs2",
+  "seed": 0,
+  "res": 64,
+  "factor_names": [
+    "left_hue",
+    "left_shape",
+    "right_hue",
+    "right_shape",
+    "scale",
+    "orientation"
+  ],
+  "factor_sizes": [
+    10,
+    4,
+    10,
+    4,
+    1,
+    1
+  ],
+  "hue_names": [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "mint",
+    "cyan",
+    "blue",
+    "purple",
+    "magenta",
+    "pink"
+  ],
+  "shape_names": [
+    "cube",
+    "cylinder",
+    "sphere",
+    "capsule"
+  ],
+  "geometry": {
+    "mo_scale": 7,
+    "mo_orient": 7,
+    "bg_grad_amp": 0.1
+  },
+  "canonical": {
+    "left": {
+      "hues": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "hue_names": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "mint"
+      ]
+    },
+    "right": {
+      "hues": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hue_names": [
+        "cyan",
+        "blue",
+        "purple",
+        "magenta",
+        "pink"
+      ]
+    }
+  },
+  "counter": {
+    "left": {
+      "hues": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "hue_names": [
+        "cyan",
+        "blue",
+        "purple",
+        "magenta",
+        "pink"
+      ]
+    },
+    "right": {
+      "hues": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "hue_names": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "mint"
+      ]
+    }
+  },
+  "n_scenes_unique": 400,
+  "sizes": {
+    "train": 600,
+    "val": 80,
+    "test_seen": 40,
+    "test_heldout": 40
+  },
+  "unique_scenes": {
+    "train": 360,
+    "val": 80,
+    "test_seen": 40,
+    "test_heldout": 39
+  },
+  "coverage": {
+    "train_has_only_canonical_hue": true,
+    "n_counter_hue_in_train": 0,
+    "left_hue_covered": 5,
+    "left_shape_covered": 4,
+    "right_hue_covered": 5,
+    "right_shape_covered": 4
+  },
+  "files": {
+    "train": "hs2_train",
+    "val": "hs2_val",
+    "test_seen": "hs2_test_seen",
+    "test_heldout": "hs2_test_heldout"
+  },
+  "which": {
+    "0": "left object is counter",
+    "1": "right object is counter"
+  },
+  "preview": "preview_hs2.png"
+}

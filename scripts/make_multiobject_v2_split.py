@@ -39,6 +39,10 @@ def main():
     ap.add_argument("--n-test-heldout", type=int, default=40)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--res", type=int, default=64)
+    ap.add_argument("--shapes-per-hue", type=int, default=2,
+                    help="每色共现的形状数：2=docs/17 原设定(canonical20/counter20)；3=更大canonical集(30/10)")
+    ap.add_argument("--prefix", type=str, default="mo2",
+                    help="落盘数据文件前缀（默认 mo2；更大canonical集用 mo2c3 以免覆盖）")
     ap.add_argument("--prep", type=str, default=PREP)
     ap.add_argument("--out", type=str, default=OUT)
     args = ap.parse_args()
@@ -46,9 +50,9 @@ def main():
     os.makedirs(args.prep, exist_ok=True)
     os.makedirs(args.out, exist_ok=True)
 
-    can = canonical_pairs()
-    cnt = counter_pairs()
-    print(f"canonical 配对 = {len(can)}（每色仅与 2 个形状共现）")
+    can = canonical_pairs(args.shapes_per_hue)
+    cnt = counter_pairs(args.shapes_per_hue)
+    print(f"canonical 配对 = {len(can)}（每色与 {args.shapes_per_hue} 个形状共现）")
     for h, s in can:
         print(f"  {HUE_NAMES[h]:>7} × {SHAPE_NAMES[s]}")
     print(f"counter 配对（train/val/test_seen 一律不出现）= {len(cnt)}")
@@ -58,7 +62,7 @@ def main():
     split = build_systematicity_split(
         n_train=args.n_train, n_val=args.n_val,
         n_test_seen=args.n_test_seen, n_test_heldout=args.n_test_heldout,
-        res=args.res, seed=args.seed)
+        res=args.res, seed=args.seed, shapes_per_hue=args.shapes_per_hue)
 
     def save(name, arr):
         p = os.path.join(args.prep, name)
@@ -67,9 +71,9 @@ def main():
 
     print("\n保存：")
     for nm in ("train", "val", "test_seen", "test_heldout"):
-        save(f"mo2_{nm}_imgs.npy", split[f"{nm}_imgs"])
-        save(f"mo2_{nm}_labels.npy", split[f"{nm}_labels"])
-    save("mo2_test_heldout_which.npy", split["test_heldout_which"])
+        save(f"{args.prefix}_{nm}_imgs.npy", split[f"{nm}_imgs"])
+        save(f"{args.prefix}_{nm}_labels.npy", split[f"{nm}_labels"])
+    save(f"{args.prefix}_test_heldout_which.npy", split["test_heldout_which"])
 
     # ---- 二次硬断言（从落盘数组再核） ----
     cnt_set = set(cnt)
@@ -106,9 +110,11 @@ def main():
     assert cov["train_has_only_canonical"], "train 不是全 canonical"
 
     manifest = {
-        "description": "交互型 systematicity 任务：色×形共现相关。canonical=每色仅2形状；"
+        "description": f"交互型 systematicity 任务：色×形共现相关。canonical=每色与 {args.shapes_per_hue} 个形状共现；"
                        "counter 在 train/val/test_seen 一律不出现，仅在 test_heldout 出现。",
         "seed": int(args.seed), "res": int(args.res),
+        "shapes_per_hue": int(args.shapes_per_hue),
+        "prefix": str(args.prefix),
         "factor_names": list(MO_FACTOR_NAMES),
         "factor_sizes": [int(x) for x in MO_FACTOR_SIZES],
         "hue_names": list(HUE_NAMES), "shape_names": list(SHAPE_NAMES),
@@ -124,7 +130,7 @@ def main():
                   "test_seen": int(len(split["test_seen_labels"])),
                   "test_heldout": int(len(split["test_heldout_labels"]))},
         "coverage": cov,
-        "files": {nm: f"mo2_{nm}" for nm in ("train", "val", "test_seen", "test_heldout")},
+        "files": {nm: f"{args.prefix}_{nm}" for nm in ("train", "val", "test_seen", "test_heldout")},
     }
     mpath = os.path.join(args.out, "manifest.json")
     with open(mpath, "w", encoding="utf-8") as f:

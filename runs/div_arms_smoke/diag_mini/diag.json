@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "ckpt": "D:\\Pi\\runs\\gen_3000_full\\gen.pt",
+    "tokenizer": "D:\\Pi\\runs\\tokenizer_3000\\tokenizer.pt",
+    "device": "cpu",
+    "preset": "",
+    "n_pool": 3000,
+    "seed": 0,
+    "n_train": 2940,
+    "n_val": 60,
+    "val_frac": 0.02,
+    "prompt_cfgs": [
+      [
+        5,
+        8,
+        0,
+        4,
+        0,
+        7
+      ],
+      [
+        5,
+        8,
+        3,
+        4,
+        1,
+        10
+      ],
+      [
+        2,
+        0,
+        4,
+        0,
+        2,
+        4
+      ],
+      [
+        3,
+        1,
+        6,
+        7,
+        3,
+        12
+      ],
+      [
+        0,
+        5,
+        2,
+        2,
+        0,
+        7
+      ],
+      [
+        8,
+        9,
+        5,
+        4,
+        1,
+        0
+      ],
+      [
+        4,
+        2,
+        9,
+        6,
+        2,
+        14
+      ],
+      [
+        7,
+        6,
+        1,
+        3,
+        3,
+        2
+      ]
+    ],
+    "prompt_texts": [
+      "a medium red cube on a cyan floor in front of a magenta wall facing rot7",
+      "a medium green cylinder on a cyan floor in front of a magenta wall facing rot10",
+      "a tiny mint sphere on a yellow floor in front of a red wall facing rot4",
+      "a huge blue capsule on a green floor in front of a orange wall facing rot12",
+      "a small yellow cube on a red floor in front of a cyan wall facing rot7",
+      "a medium cyan cylinder on a magenta floor in front of a pink wall facing rot0",
+      "a large pink sphere on a mint floor in front of a yellow wall facing rot14",
+      "a medium_small orange capsule on a purple floor in front of a blue wall facing rot2"
+    ],
+    "sweep": {
+      "cfg": 3.0,
+      "steps": 60,
+      "seeds": [
+        0,
+        1
+      ]
+    },
+    "timestamp": "2026-11-07 16:35:40",
+    "elapsed_sec": 17.0,
+    "feature_proxy": "8x8 avgpool RGB + grad mag(16) + grad ori(8) hist; ORACLE 代理特征，绝对数不跨数据集比",
+    "pool_note": "val = ShapesSubset(train=False) 的 pool_split；与训练同口径需 同一 --preset / --n / --seed"
+  },
+  "overfit": {},
+  "diversity": {
+    "row": {
+      "cfg": 3.0,
+      "steps": 60,
+      "n_images": 16,
+      "n_seeds": 2,
+      "n_prompts": 8,
+      "pixel_diversity_mean": 0.5508730999912937,
+      "pixel_diversity_std": 0.19476913868464574,
+      "vendi_intra_mean": 1.000227855502113,
+      "vendi_intra_std": 0.00011151035855619519,
+      "vendi_pooled": 3.522331003343396,
+      "sharpness_mean": 4.238870620727539,
+      "recall": 0.7166666666666667,
+      "precision": 0.875,
+      "recall_k": 3,
+      "cond_object_hue": 0.8125,
+      "cond_floor_hue": 1.0,
+      "cond_wall_hue": 1.0,
+      "cond_shape": 1.0,
+      "object_fallback_rate": 0.0
+    },
+    "vendi_sigma2": 41.91458522612989,
+    "real_val_reference": {
+      "sharpness": 5.484421730041504,
+      "pixel_diversity": 83.85780403997767,
+      "vendi": 5.025713687254355,
+      "n_val": 60
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "pi_B0": {
+    "G1_mean": 1.0,
+    "G2_mean": 0.5487500000000001,
+    "G2_per_run": [
+      0.475,
+      0.6225
+    ],
+    "G2_range": [
+      0.475,
+      0.6225
+    ],
+    "source": "D:\\Pi\\runs\\multiobject_v2\\formal\\summary.json"
+  },
+  "B2_tpatch": {
+    "G1_mean": 1.0,
+    "G2_mean": 0.155,
+    "G2_per_run": [
+      0.0975,
+      0.2,
+      0.1675
+    ],
+    "G2_range": [
+      0.0975,
+      0.2
+    ],
+    "G1_per_run": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "per_run_detail": [
+      {
+        "arm": "gen_mo2_tpatch_s0",
+        "G1": 1.0,
+        "G2": 0.0975,
+        "counter_shape": 0.0975,
+        "counter_hue": 1.0
+      },
+      {
+        "arm": "gen_mo2_tpatch_s1",
+        "G1": 1.0,
+        "G2": 0.2,
+        "counter_shape": 0.2,
+        "counter_hue": 1.0
+      },
+      {
+        "arm": "gen_mo2_tpatch_s2",
+        "G1": 1.0,
+        "G2": 0.1675,
+        "counter_shape": 0.1675,
+        "counter_hue": 1.0
+      }
+    ]
+  },
+  "delta_B2_minus_pi_G2": -0.39375000000000004,
+  "tolerance": 0.1,
+  "verdict": "pi_advantage",
+  "branch": "B2 明显低于 π → π 表征在组合上有**优势** → 转正面证据、准备写作。"
+}

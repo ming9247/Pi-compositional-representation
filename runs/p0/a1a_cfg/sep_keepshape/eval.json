@@ -1,0 +1,98 @@
+{
+  "arm": "sep_keepshape",
+  "kind": "partial",
+  "ckpt": "D:\\Pi\\runs\\gen_mo2_sep_keepshape\\gen.pt",
+  "tokenizer": "D:\\Pi\\runs\\tokenizer_mo2\\tokenizer.pt",
+  "cfgs": [
+    1.0,
+    3.0,
+    5.0,
+    7.0
+  ],
+  "steps": 60,
+  "seeds_g1": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds_g2": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "per_cfg": {
+    "1.0": {
+      "arm": "sep_keepshape",
+      "kind": "partial",
+      "cfg": 1.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.03,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.3625,
+        "shape_acc": 0.665,
+        "paired_acc": 0.03,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    "3.0": {
+      "arm": "sep_keepshape",
+      "kind": "partial",
+      "cfg": 3.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.085,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.2925,
+        "shape_acc": 0.7925,
+        "paired_acc": 0.085,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": false
+    },
+    "5.0": {
+      "arm": "sep_keepshape",
+      "kind": "partial",
+      "cfg": 5.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.1475,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.3475,
+        "shape_acc": 0.8,
+        "paired_acc": 0.1475,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    },
+    "7.0": {
+      "arm": "sep_keepshape",
+      "kind": "partial",
+      "cfg": 7.0,
+      "steps": 60,
+      "G1_both": 1.0,
+      "G2_both": 0.2375,
+      "G2_decomp": {
+        "n": 400,
+        "hue_acc": 0.4,
+        "shape_acc": 0.8125,
+        "paired_acc": 0.2375,
+        "snap_to_canonical_shape_rate": 1.0
+      },
+      "cfg_out_of_bounds": true
+    }
+  }
+}

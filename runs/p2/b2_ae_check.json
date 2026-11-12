@@ -1,0 +1,14 @@
+{
+  "ae_roundtrip_real": {
+    "both": 0.95,
+    "counter_shape": 0.95
+  },
+  "b2_gen_decoder_only": {
+    "both": 0.1,
+    "counter_shape": 0.1
+  },
+  "b2_gen_then_ae_roundtrip": {
+    "both": 0.1,
+    "counter_shape": 0.1
+  }
+}

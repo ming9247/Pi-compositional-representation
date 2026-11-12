@@ -1,0 +1,349 @@
+{
+  "description": "关系/比较（relative size）任务：2 物体一大一小，big_side 随机；文本为 'the bigger object on the {side} is a {c} {s} and the smaller ...'。",
+  "systematic": "big_hue_shape",
+  "systematic_desc": "big_hue_shape: 所有 10 色都能当 BIG；训练 BIG 槽 (hue,shape) 只取 canonical 配对，G2 的 BIG 槽用 counter 配对（从没以 BIG 出现），SMALL 槽不受限",
+  "seed": 0,
+  "res": 64,
+  "factor_names": [
+    "left_hue",
+    "left_shape",
+    "right_hue",
+    "right_shape",
+    "left_size",
+    "right_size",
+    "big_side"
+  ],
+  "factor_sizes": [
+    10,
+    4,
+    10,
+    4,
+    2,
+    2,
+    2
+  ],
+  "hue_names": [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "mint",
+    "cyan",
+    "blue",
+    "purple",
+    "magenta",
+    "pink"
+  ],
+  "shape_names": [
+    "cube",
+    "cylinder",
+    "sphere",
+    "capsule"
+  ],
+  "geometry": {
+    "cy": 0.6,
+    "left_cx": 0.28,
+    "right_cx": 0.72,
+    "bg_grad_amp": 0.1,
+    "big_size": 7,
+    "small_size": 4,
+    "box_half_y": 24
+  },
+  "n_scenes_unique_train_space": 1600,
+  "sizes": {
+    "train": 1024,
+    "val": 256,
+    "test_seen": 40,
+    "test_heldout": 40
+  },
+  "big_side_balance": {
+    "train": {
+      "left": 505,
+      "right": 519
+    },
+    "test_heldout": {
+      "left": 20,
+      "right": 20
+    }
+  },
+  "coverage": {
+    "big_hue_covered": 10,
+    "big_shape_covered": 4,
+    "small_hue_covered": 10,
+    "small_shape_covered": 4,
+    "big_pairs_used": 20,
+    "n_big_canonical_covered": 20,
+    "n_big_counter_in_train": 0,
+    "big_pairs_subset_canonical": true,
+    "n_big_canonical_total": 20,
+    "n_big_counter_total": 20
+  },
+  "files": {
+    "train": "rel2_train",
+    "val": "rel2_val",
+    "test_seen": "rel2_test_seen",
+    "test_heldout": "rel2_test_heldout"
+  },
+  "label_layout": "[left_hue, left_shape, right_hue, right_shape, left_size, right_size, big_side]",
+  "text_format": "the bigger object on the {left|right} is a {color_big} {shape_big} and the smaller object on the {other side} is a {color_small} {shape_small}",
+  "big_canonical_colors": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "big_heldout_colors": [],
+  "big_shapes_per_hue": 2,
+  "n_big_canonical_pairs": 20,
+  "n_big_counter_pairs": 20,
+  "big_canonical_pairs": [
+    {
+      "hue": 0,
+      "shape": 0,
+      "color": "red",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 0,
+      "shape": 1,
+      "color": "red",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 1,
+      "shape": 1,
+      "color": "orange",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 1,
+      "shape": 2,
+      "color": "orange",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 2,
+      "shape": 2,
+      "color": "yellow",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 2,
+      "shape": 3,
+      "color": "yellow",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 3,
+      "shape": 3,
+      "color": "green",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 3,
+      "shape": 0,
+      "color": "green",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 4,
+      "shape": 0,
+      "color": "mint",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 4,
+      "shape": 1,
+      "color": "mint",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 5,
+      "shape": 1,
+      "color": "cyan",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 5,
+      "shape": 2,
+      "color": "cyan",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 6,
+      "shape": 2,
+      "color": "blue",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 6,
+      "shape": 3,
+      "color": "blue",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 7,
+      "shape": 3,
+      "color": "purple",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 7,
+      "shape": 0,
+      "color": "purple",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 8,
+      "shape": 0,
+      "color": "magenta",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 8,
+      "shape": 1,
+      "color": "magenta",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 9,
+      "shape": 1,
+      "color": "pink",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 9,
+      "shape": 2,
+      "color": "pink",
+      "shape_name": "sphere"
+    }
+  ],
+  "big_counter_pairs": [
+    {
+      "hue": 0,
+      "shape": 2,
+      "color": "red",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 0,
+      "shape": 3,
+      "color": "red",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 1,
+      "shape": 0,
+      "color": "orange",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 1,
+      "shape": 3,
+      "color": "orange",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 2,
+      "shape": 0,
+      "color": "yellow",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 2,
+      "shape": 1,
+      "color": "yellow",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 3,
+      "shape": 1,
+      "color": "green",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 3,
+      "shape": 2,
+      "color": "green",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 4,
+      "shape": 2,
+      "color": "mint",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 4,
+      "shape": 3,
+      "color": "mint",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 5,
+      "shape": 0,
+      "color": "cyan",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 5,
+      "shape": 3,
+      "color": "cyan",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 6,
+      "shape": 0,
+      "color": "blue",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 6,
+      "shape": 1,
+      "color": "blue",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 7,
+      "shape": 1,
+      "color": "purple",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 7,
+      "shape": 2,
+      "color": "purple",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 8,
+      "shape": 2,
+      "color": "magenta",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 8,
+      "shape": 3,
+      "color": "magenta",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 9,
+      "shape": 0,
+      "color": "pink",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 9,
+      "shape": 3,
+      "color": "pink",
+      "shape_name": "capsule"
+    }
+  ]
+}

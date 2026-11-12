@@ -1,0 +1,37 @@
+{
+  "plan": "gens",
+  "maxw": 3,
+  "elapsed_min": 97.7,
+  "results": {
+    "pi_s3": {
+      "rc": 0,
+      "sec": 3187.0,
+      "log": "D:\\Pi\\runs\\_logs\\pi_s3.log"
+    },
+    "pi_ss2_s0": {
+      "rc": 0,
+      "sec": 3191.0,
+      "log": "D:\\Pi\\runs\\_logs\\pi_ss2_s0.log"
+    },
+    "eval_ss2_s0": {
+      "rc": 0,
+      "sec": 56.2,
+      "log": "D:\\Pi\\runs\\_logs\\eval_ss2_s0.log"
+    },
+    "pi_s4": {
+      "rc": 1,
+      "sec": 1213.1,
+      "log": "D:\\Pi\\runs\\_logs\\pi_s4.log"
+    },
+    "pi_hs2_s0": {
+      "rc": 0,
+      "sec": 2566.1,
+      "log": "D:\\Pi\\runs\\_logs\\pi_hs2_s0.log"
+    },
+    "eval_hs2_s0": {
+      "rc": 0,
+      "sec": 48.3,
+      "log": "D:\\Pi\\runs\\_logs\\eval_hs2_s0.log"
+    }
+  }
+}

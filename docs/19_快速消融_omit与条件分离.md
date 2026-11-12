@@ -1,5 +1,7 @@
 # 19 快速消融：omit 强度与“条件分离 keep_shape”
 
+> ⚠️ **审查修正（docs/23 R4，2026-11-07）**：本文 §0 的结论**限于“完整联合 prompt + cfg=3”**，且均为单训练种子（seed0）。未评估 partial 模型的“求交”（分因子组合）推理用途；相关零训练测试见 docs/23 A1a / A1b。
+
 > 日期 2026-11-07　｜　状态：**已执行完毕；负结果（所有 partial-condition 变体都救不回 G2，B0 最好）**
 > 任务：mo2 色×形共现相关（systematicity），见 docs/17；正式对照（B0 vs Ours@0.3）见 docs/18。
 > 主问题：docs/18 里 Ours(omit=0.3) 把 G2 从 0.475 打到 0.000。**换 omit 强度(0.1/0.2) 或做“条件分离 keep_shape”能否救回 G2？**

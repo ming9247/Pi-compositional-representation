@@ -1,0 +1,25 @@
+# 云端训练环境（v2 真实图，RTX 5090 可用）
+# 与本机 ComfyUI(3.10/torch2.3) 不同：云端建议干净 venv + torch cu128。
+# 安装（示例，端脑云 5090）：
+#   uv venv /root/venv --python 3.11.13
+#   uv pip install --python /root/venv/bin/python torch==2.8.0 torchvision --index-url https://download.pytorch.org/whl/cu128
+#   uv pip install --python /root/venv/bin/python -r requirements-cloud.txt
+
+torch==2.8.0
+torchvision
+numpy
+scipy
+Pillow
+safetensors
+diffusers>=0.29
+transformers>=4.40
+accelerate
+huggingface_hub
+pyyaml
+tqdm
+pandas
+matplotlib
+einops
+# 评测（坏手率/细节）
+ultralytics            # 可选：手部/人体检测（本机已有 yolov8 权重可上传）
+lpips

@@ -1,0 +1,12 @@
+{
+  "ae": "D:\\Pi\\runs\\tokenizer_patch_mo2_t32\\patch_ae.pt",
+  "gen": "D:\\Pi\\runs\\gen_mo2_tpatch32_s0\\gen.pt",
+  "ae_roundtrip_real": {
+    "both": 0.3,
+    "counter_shape": 0.3
+  },
+  "gen_decoder_only": {
+    "both": 0.0,
+    "counter_shape": 0.0
+  }
+}

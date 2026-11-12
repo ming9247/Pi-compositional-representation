@@ -1,0 +1,124 @@
+{
+  "description": "第 2 个组合任务（side_shape）：训练/val/test_seen: left_shape∈{0,1}, right_shape∈{2,3}（canonical 侧-形配对），hue 两侧自由；test_heldout 恰好一个物体为反规范（counter）侧-属性配对。",
+  "task": "task2",
+  "schema": "side_shape",
+  "axis": "shape",
+  "prefix": "ss2",
+  "seed": 0,
+  "res": 64,
+  "factor_names": [
+    "left_hue",
+    "left_shape",
+    "right_hue",
+    "right_shape",
+    "scale",
+    "orientation"
+  ],
+  "factor_sizes": [
+    10,
+    4,
+    10,
+    4,
+    1,
+    1
+  ],
+  "hue_names": [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "mint",
+    "cyan",
+    "blue",
+    "purple",
+    "magenta",
+    "pink"
+  ],
+  "shape_names": [
+    "cube",
+    "cylinder",
+    "sphere",
+    "capsule"
+  ],
+  "geometry": {
+    "mo_scale": 7,
+    "mo_orient": 7,
+    "bg_grad_amp": 0.1
+  },
+  "canonical": {
+    "left": {
+      "shapes": [
+        0,
+        1
+      ],
+      "shape_names": [
+        "cube",
+        "cylinder"
+      ]
+    },
+    "right": {
+      "shapes": [
+        2,
+        3
+      ],
+      "shape_names": [
+        "sphere",
+        "capsule"
+      ]
+    }
+  },
+  "counter": {
+    "left": {
+      "shapes": [
+        2,
+        3
+      ],
+      "shape_names": [
+        "sphere",
+        "capsule"
+      ]
+    },
+    "right": {
+      "shapes": [
+        0,
+        1
+      ],
+      "shape_names": [
+        "cube",
+        "cylinder"
+      ]
+    }
+  },
+  "n_scenes_unique": 400,
+  "sizes": {
+    "train": 600,
+    "val": 80,
+    "test_seen": 40,
+    "test_heldout": 40
+  },
+  "unique_scenes": {
+    "train": 360,
+    "val": 80,
+    "test_seen": 40,
+    "test_heldout": 39
+  },
+  "coverage": {
+    "train_has_only_canonical_shape": true,
+    "n_counter_shape_in_train": 0,
+    "left_hue_covered": 10,
+    "left_shape_covered": 2,
+    "right_hue_covered": 10,
+    "right_shape_covered": 2
+  },
+  "files": {
+    "train": "ss2_train",
+    "val": "ss2_val",
+    "test_seen": "ss2_test_seen",
+    "test_heldout": "ss2_test_heldout"
+  },
+  "which": {
+    "0": "left object is counter",
+    "1": "right object is counter"
+  },
+  "preview": "preview_ss2.png"
+}

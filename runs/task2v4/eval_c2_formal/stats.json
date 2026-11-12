@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "summary": "runs\\task2v4\\eval_c2_formal\\summary.json",
+    "task": "c2",
+    "n_pi_runs": 3,
+    "n_b2_runs": 3
+  },
+  "arms": {
+    "pi": {
+      "G1_mean": 0.9833333333333334,
+      "G2_mean": 0.39749999999999996,
+      "G2_runs": [
+        0.425,
+        0.41,
+        0.3575
+      ],
+      "G2_range": [
+        0.3575,
+        0.425
+      ],
+      "G1_runs": [
+        0.975,
+        0.975,
+        1.0
+      ],
+      "G2_decomp_mean": {
+        "n": 400.0,
+        "hue_acc": 0.9583333333333334,
+        "shape_acc": 0.43,
+        "paired_acc": 0.39749999999999996,
+        "cat_both_ok": 0.39749999999999996,
+        "cat_hue_ok_shape_bad": 0.5608333333333334,
+        "cat_shape_ok_hue_bad": 0.0325,
+        "cat_both_bad": 0.009166666666666667,
+        "snap_to_canonical_shape_rate": 1.0
+      }
+    },
+    "b2_64": {
+      "G1_mean": 1.0,
+      "G2_mean": 0.18083333333333332,
+      "G2_runs": [
+        0.4075,
+        0.0,
+        0.135
+      ],
+      "G2_range": [
+        0.0,
+        0.4075
+      ],
+      "G1_runs": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "G2_decomp_mean": {
+        "n": 400.0,
+        "hue_acc": 0.9833333333333334,
+        "shape_acc": 0.18916666666666668,
+        "paired_acc": 0.18083333333333332,
+        "cat_both_ok": 0.18083333333333332,
+        "cat_hue_ok_shape_bad": 0.8024999999999999,
+        "cat_shape_ok_hue_bad": 0.008333333333333333,
+        "cat_both_bad": 0.008333333333333333,
+        "snap_to_canonical_shape_rate": 0.9942196531791908
+      }
+    }
+  },
+  "compare": {
+    "delta_G2_pi_minus_b2": 0.21666666666666665,
+    "welch_t": 1.782076400729292,
+    "welch_df": 2.1165184738554004,
+    "perm_p_two_sided": 0.2,
+    "n_perm_groups": 20,
+    "cohens_h": 0.4858674325351331,
+    "pi_minus_b2_g1": -0.016666666666666607,
+    "ranges_disjoint": false
+  }
+}
