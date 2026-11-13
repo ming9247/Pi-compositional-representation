@@ -22,7 +22,7 @@ Copy-Item "D:\Pi\deploy\runenv.sh","D:\Pi\deploy\cloud_run_arm.sh" "$stage\deplo
 # 3) 数据
 $d = "$stage\runs\real\guofeng2430"
 New-Item -ItemType Directory -Force -Path $d | Out-Null
-Copy-Item "D:\Pi\runs\real\guofeng2430\latents.npy","D:\Pi\runs\real\guofeng2430\manifest.json","D:\Pi\runs\real\guofeng2430\caps_v2.json" $d
+Copy-Item "D:\Pi\runs\real\guofeng2430\latents.npy","D:\Pi\runs\real\guofeng2430\manifest.json","D:\Pi\runs\real\guofeng2430\caps_v2.json","D:\Pi\runs\real\guofeng2430\split.json" $d
 
 # 4) 打 tar
 $tgz = "D:\Pi\runs\upload\pi_bundle.tgz"

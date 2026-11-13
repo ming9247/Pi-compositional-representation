@@ -51,6 +51,16 @@ class ArmConfig:
     rank: int = 8               # 文本算子的低秩秩
     op_hidden: int = 256        # 算子头瓶颈宽度
     dropout: float = 0.0
+    # --- π_v2（A 轮）开关：默认值等价 π 原版行为，改动全部可消融 ---
+    pi_v2_mode: str = "cross"   # "cross"=π_v2a 每 block 加文本交叉注意力；"token_op"=π_v2b token 级算子
+    v2_use_geo: bool = True     # ①几何局部性偏置
+    v2_use_op: bool = True      # ②文本算子（π_v2a 保留池化 FiLM+低秩；π_v2b 用 token 级算子替代）
+    v2_use_gc: bool = True      # ③概念头 g_c
+    v2_n_op_query: int = 16     # π_v2b：token 级算子的可学习查询 token 数
+    # --- B 轮：绝对位置 / 算子稳定化 / 几何封顶（默认关闭，严格向后兼容）---
+    v2_pos: str = "none"        # "none" | "fourier"：Fourier 绝对位置编码
+    v2_op_mode: str = "legacy"  # "legacy" | "bounded"：PiV2Block 的算子路径
+    v2_geo_cap: bool = False    # True 时 geometry_bias 的 bias_scale/σ 有界
 
     def __post_init__(self):
         # 保证 width 能被 heads 整除（否则 reshape 报错；param-match 搜出的宽度尤其需要）
@@ -121,6 +131,37 @@ def _masked_mean(x: torch.Tensor, mask: torch.Tensor | None) -> torch.Tensor:
         return x.mean(dim=1)
     m = mask[..., None].to(x.dtype)
     return (x * m).sum(dim=1) / m.sum(dim=1).clamp_min(1.0)
+
+
+class FourierPosEmbed(nn.Module):
+    """2D Fourier 绝对位置编码：(N,2) 网格坐标 → [0,1] → 8 个频带 sin/cos → MLP。
+
+    每个坐标轴生成 sin(2^k·π·t)、cos(2^k·π·t)（k=0..7），两轴共 32 维特征，
+    再经 Linear(32,width)→SiLU→Linear(width,width)。**末层零初始化**，因此训练起点
+    严格等价于"无位置"，与 adaLN-Zero 的零初始化残差一致；v2_pos=="none" 时本模块
+    不会被创建，旧 ckpt 的 state_dict 不变。
+    """
+
+    def __init__(self, n_tokens: int, width: int, n_bands: int = 8):
+        super().__init__()
+        self.n_bands = int(n_bands)
+        self.register_buffer("coords", _grid_coords(n_tokens), persistent=False)  # (N,2)
+        self.mlp = nn.Sequential(
+            nn.Linear(4 * self.n_bands, width), nn.SiLU(), nn.Linear(width, width)
+        )
+        nn.init.zeros_(self.mlp[2].weight)
+        nn.init.zeros_(self.mlp[2].bias)
+
+    def forward(self) -> torch.Tensor:
+        t = (self.coords + 1.0) * 0.5                          # (N,2) → [0,1]
+        t = t.to(dtype=self.mlp[0].weight.dtype)
+        freqs = (2.0 ** torch.arange(self.n_bands, device=t.device, dtype=t.dtype)) * math.pi
+        feats = []
+        for axis in range(2):
+            a = t[:, axis:axis + 1] * freqs[None]              # (N,K)
+            feats.extend([torch.sin(a), torch.cos(a)])
+        z = torch.cat(feats, dim=-1)                           # (N,4K) = (N,32)
+        return self.mlp(z).unsqueeze(0)                        # (1,N,W)
 
 
 # ----------------------------------------------------------------------------
@@ -290,6 +331,11 @@ class PiBackbone(nn.Module):
         super().__init__()
         self.cfg = cfg
         self.in_proj = nn.Linear(cfg.token_dim, cfg.width)
+        self.pos_embed = (
+            FourierPosEmbed(cfg.n_tokens, cfg.width)
+            if str(getattr(cfg, "v2_pos", "none")) == "fourier"
+            else None
+        )                                             # v2_pos=="none" 时不创建任何模块
         self.register_buffer("coords", _grid_coords(cfg.n_tokens)[None], persistent=False)  # (1,N,2)
         # 初始 σ 取较大值、并给偏置一个小的可学习缩放，避免初始化时局部性过强（曾致注意力锁死最近邻）
         self.log_sigma = nn.Parameter(torch.full((cfg.n_tokens, 2), math.log(0.5)))
@@ -309,13 +355,21 @@ class PiBackbone(nn.Module):
         """①  −½·‖μ_i−μ_j‖² / (σ_i²+σ_j²)  →  (1,1,N,N)。"""
         mu = self.coords                               # (1,N,2)
         d2 = ((mu[:, :, None, :] - mu[:, None, :, :]) ** 2).sum(-1)   # (1,N,N)
-        sig = self.log_sigma.exp().mean(-1).clamp(0.05, 2.0)          # (N,)
+        if bool(getattr(self.cfg, "v2_geo_cap", False)):
+            # 封顶：bias_scale∈(0,0.2)，σ∈[0.5,2.0]；防止自放大到最近邻注意力
+            bias_scale = 0.2 * torch.sigmoid(self.bias_scale)
+            sig = self.log_sigma.exp().mean(-1).clamp(0.5, 2.0)       # (N,)
+        else:
+            bias_scale = self.bias_scale
+            sig = self.log_sigma.exp().mean(-1).clamp(0.05, 2.0)      # (N,)
         denom = (sig[:, None] ** 2 + sig[None, :] ** 2).clamp_min(1e-3)  # (N,N)
         bias = -0.5 * d2 / denom[None]                 # (1,N,N)
-        return (bias * self.bias_scale)[:, None]        # (1,1,N,N)，bias_scale 可学习、初值 0.1（弱局部性）
+        return (bias * bias_scale)[:, None]            # (1,1,N,N)，bias_scale 可学习、初值 0.1（弱局部性）
 
     def forward(self, x, t, text_emb, text_mask=None, return_aux=False):
         h = self.in_proj(x)                            # (B,N,W)
+        if self.pos_embed is not None:
+            h = h + self.pos_embed()                   # 绝对位置：末层零初始化，起点不变
         c = self.t_embed(t)
         bias = self.geometry_bias()
         text_pool = _masked_mean(text_emb, text_mask)  # (B,text_dim)
@@ -332,14 +386,210 @@ class PiBackbone(nn.Module):
 
 
 # ----------------------------------------------------------------------------
+# 臂 3'：π_v2（A 轮修复版）——π_v2a(+文本交叉注意力) / π_v2b(token 级算子)
+# ----------------------------------------------------------------------------
+class TokenOperatorHead(nn.Module):
+    """π_v2b：对 77 文本 token 做注意力聚合再生成每层 FiLM + 共享低秩 A=UVᵀ。
+
+    与池化算子(OperatorHead)的区别：不先平均成 1 个向量，而用可学习"算子查询" token
+    对文本序列做 cross-attention，保留词级信息，但保留"文本=算子"的原创路线。
+    """
+
+    def __init__(self, cfg: ArmConfig):
+        super().__init__()
+        self.cfg = cfg
+        d, r = cfg.width, cfg.rank
+        q = cfg.v2_n_op_query
+        self.qn = q
+        self.net = nn.Sequential(nn.Linear(cfg.text_dim, cfg.op_hidden), nn.SiLU())
+        self.kv = nn.Linear(cfg.op_hidden, 2 * cfg.op_hidden)
+        self.q = nn.Parameter(torch.randn(1, q, cfg.op_hidden) * 0.02)
+        self.norm = nn.LayerNorm(cfg.op_hidden, eps=1e-6)
+        self.heads = max(1, cfg.op_hidden // 64)
+        self.proj1 = nn.Linear(q * cfg.op_hidden, cfg.op_hidden)
+        self.film = nn.Linear(cfg.op_hidden, cfg.depth * 2 * d)
+        self.lowrank = nn.Linear(cfg.op_hidden, 2 * d * r)
+        nn.init.zeros_(self.film.weight); nn.init.zeros_(self.film.bias)
+        # token 级算子经 LayerNorm+proj 后幅值比池化算子大 ~17×，若沿用 0.02 会在 12 层里
+        # 指数放大（x = x + (x@U)@Vᵀ 逐层乘增益）致 loss 锁死在 ~2.0。改用与池化算子等效的
+        # 小幅初始化（实测 U 幅值 ~0.01，与 OperatorHead 一致）。
+        nn.init.normal_(self.lowrank.weight, std=0.0015); nn.init.zeros_(self.lowrank.bias)
+
+    def forward(self, text_emb, text_mask=None):
+        b, L, _ = text_emb.shape
+        h = self.net(text_emb)                      # (B,L,H)
+        k, v = self.kv(h).chunk(2, dim=-1)          # (B,L,H)
+        hh = self.heads
+        dh = self.cfg.op_hidden // hh
+        q = self.q.expand(b, -1, -1).reshape(b, self.qn, hh, dh).transpose(1, 2)  # (B,hh,Q,dh)
+        k = k.reshape(b, L, hh, dh).transpose(1, 2)
+        v = v.reshape(b, L, hh, dh).transpose(1, 2)
+        mask = None
+        if text_mask is not None:
+            # SDPA bool mask: True=保留
+            mask = text_mask[:, None, None, :].expand(b, hh, self.qn, L)
+        out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)  # (B,hh,Q,dh)
+        out = out.transpose(1, 2).reshape(b, self.qn, self.cfg.op_hidden)
+        z = self.proj1(self.norm(out).reshape(b, -1))                  # (B,H)
+        z = 0.1 * z                       # 抑制幅值：token 级聚合+LayerNorm 后的 z 比池化大得多
+        film = self.film(z).view(b, self.cfg.depth, 2, self.cfg.width)
+        # 有界 FiLM：防止 scale 学成 ≈−1 把残差流清零（会导致骨干梯度消失、loss 锁死 ~2.0）
+        film = 0.5 * torch.tanh(film)
+        uv = self.lowrank(z).view(b, 2, self.cfg.width, self.cfg.rank)
+        return film, uv[:, 0], uv[:, 1]
+
+
+class PiV2Block(nn.Module):
+    def __init__(self, cfg: ArmConfig, *, cross: bool):
+        super().__init__()
+        w = cfg.width
+        self.use_cross = cross
+        self.op_mode = str(getattr(cfg, "v2_op_mode", "legacy"))
+        self.n1 = nn.LayerNorm(w, elementwise_affine=False, eps=1e-6)
+        self.self_attn = SelfAttn(w, cfg.heads)          # ① 几何偏置（可关）
+        if cross:
+            self.nx = nn.LayerNorm(w, elementwise_affine=False, eps=1e-6)
+            self.cross_attn = CrossAttn(w, cfg.heads)    # π_v2a：文本交叉注意力
+        self.n2 = nn.LayerNorm(w, elementwise_affine=False, eps=1e-6)
+        h = int(w * cfg.mlp_ratio)
+        self.mlp = nn.Sequential(nn.Linear(w, h), nn.GELU(approximate="tanh"), nn.Linear(h, w))
+        self.ada = nn.Sequential(nn.SiLU(), nn.Linear(w, 6 * w))
+        nn.init.zeros_(self.ada[1].weight); nn.init.zeros_(self.ada[1].bias)
+        self.dropout = float(getattr(cfg, "dropout", 0.0))
+        if self.op_mode == "bounded":
+            # LayerScale 门控零初始化：起点严格等价于"无算子"；LN 先归一化保住幅值。
+            # 仅在 bounded 模式创建，legacy 的 state_dict 不新增任何 key。
+            self.n1_op = nn.LayerNorm(w, elementwise_affine=False, eps=1e-6)
+            self.n2_op = nn.LayerNorm(w, elementwise_affine=False, eps=1e-6)
+            self.op_gate = nn.Parameter(torch.zeros(()))
+            self.lr_gate = nn.Parameter(torch.zeros(()))
+
+    def forward(self, x, c, bias, film_ss, U, V, ctx, use_op):
+        s1, sc1, g1, s2, sc2, g2 = self.ada(c).chunk(6, dim=-1)
+        a = self.self_attn(modulate(self.n1(x), s1, sc1), bias=bias)   # bias=None → 关几何
+        x = x + g1[:, None] * F.dropout(a, p=self.dropout, training=self.training)
+        if self.use_cross and ctx is not None:
+            x = x + self.cross_attn(self.nx(x), ctx)
+        if use_op and film_ss is not None:
+            if self.op_mode == "bounded":
+                scale, shift = film_ss[:, 0], film_ss[:, 1]
+                # ① 有界 FiLM：先 LN 保幅值，0.5·tanh 保证 scale∈[-0.5,0.5]、shift∈[-0.5,0.5]，
+                #    LayerScale 零初始化让起点为恒等（非扩张）。
+                h = self.n1_op(x)
+                x = x + self.op_gate * (
+                    h * (1.0 + 0.5 * torch.tanh(scale)[:, None])
+                    + 0.5 * torch.tanh(shift)[:, None]
+                )
+                # ② 低秩项：U/V 逐样本逐行归一化，再除逐样本 max(1, ||U||_F·||V||_F)，
+                #    保证每个样本的谱范数 ≤ 1（非扩张），batch 之间不串扰。
+                hn = self.n2_op(x)
+                Uf = U / U.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+                Vf = V / V.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+                b = Uf.shape[0]
+                denom = (
+                    Uf.reshape(b, -1).norm(dim=1) * Vf.reshape(b, -1).norm(dim=1)
+                ).clamp_min(1.0)
+                x = x + self.lr_gate * (
+                    ((hn @ Uf) @ Vf.transpose(-1, -2)) / denom[:, None, None]
+                )
+            else:
+                # legacy 路径逐行保持原样（旧 ckpt 必须逐位复现，禁止改动）
+                scale, shift = film_ss[:, 0], film_ss[:, 1]
+                x = x * (1 + scale[:, None]) + shift[:, None]
+                x = x + (x @ U) @ V.transpose(-1, -2)
+        m = self.mlp(modulate(self.n2(x), s2, sc2))
+        x = x + g2[:, None] * F.dropout(m, p=self.dropout, training=self.training)
+        return x
+
+
+class PiV2Backbone(nn.Module):
+    """π 骨架修复版。pi_v2_mode="cross" → π_v2a；"token_op" → π_v2b。
+
+    默认 v2_use_geo/op/gc=True 与 π 原版等同；A0 只加交叉注意力（其余不动）。
+    """
+
+    def __init__(self, cfg: ArmConfig):
+        super().__init__()
+        self.cfg = cfg
+        self.mode = str(getattr(cfg, "pi_v2_mode", "cross"))
+        cross = self.mode == "cross"
+        self.in_proj = nn.Linear(cfg.token_dim, cfg.width)
+        self.pos_embed = (
+            FourierPosEmbed(cfg.n_tokens, cfg.width)
+            if str(getattr(cfg, "v2_pos", "none")) == "fourier"
+            else None
+        )                                             # v2_pos=="none" 时不创建任何模块
+        self.register_buffer("coords", _grid_coords(cfg.n_tokens)[None], persistent=False)
+        self.log_sigma = nn.Parameter(torch.full((cfg.n_tokens, 2), math.log(0.5)))
+        self.bias_scale = nn.Parameter(torch.tensor(0.1))
+        self.text_proj = nn.Linear(cfg.text_dim, cfg.width)
+        self.t_embed = TimestepEmbedder(cfg.width)
+        self.operator = OperatorHead(cfg) if cross else TokenOperatorHead(cfg)
+        self.blocks = nn.ModuleList([PiV2Block(cfg, cross=cross) for _ in range(cfg.depth)])
+        self.norm_out = nn.LayerNorm(cfg.width, elementwise_affine=False, eps=1e-6)
+        self.ada_out = nn.Sequential(nn.SiLU(), nn.Linear(cfg.width, 2 * cfg.width))
+        self.out = nn.Linear(cfg.width, cfg.token_dim)
+        self.concept = ConceptHead(cfg.width, cfg.n_concepts) if bool(getattr(cfg, "v2_use_gc", True)) else None
+        nn.init.zeros_(self.ada_out[1].weight); nn.init.zeros_(self.ada_out[1].bias)
+        nn.init.zeros_(self.out.weight); nn.init.zeros_(self.out.bias)
+
+    def geometry_bias(self) -> torch.Tensor:
+        mu = self.coords
+        d2 = ((mu[:, :, None, :] - mu[:, None, :, :]) ** 2).sum(-1)
+        if bool(getattr(self.cfg, "v2_geo_cap", False)):
+            # 封顶：bias_scale∈(0,0.2)，σ∈[0.5,2.0]；防止自放大到最近邻注意力
+            bias_scale = 0.2 * torch.sigmoid(self.bias_scale)
+            sig = self.log_sigma.exp().mean(-1).clamp(0.5, 2.0)
+        else:
+            bias_scale = self.bias_scale
+            sig = self.log_sigma.exp().mean(-1).clamp(0.05, 2.0)
+        denom = (sig[:, None] ** 2 + sig[None, :] ** 2).clamp_min(1e-3)
+        bias = -0.5 * d2 / denom[None]
+        return (bias * bias_scale)[:, None]
+
+    def forward(self, x, t, text_emb, text_mask=None, return_aux=False):
+        h = self.in_proj(x)
+        if self.pos_embed is not None:
+            h = h + self.pos_embed()                   # 绝对位置：末层零初始化，起点不变
+        c = self.t_embed(t)
+        bias = self.geometry_bias() if bool(getattr(self.cfg, "v2_use_geo", True)) else None
+        if self.mode == "cross":
+            ctx = self.text_proj(text_emb)
+            text_pool = _masked_mean(text_emb, text_mask)
+            film, U, V = self.operator(text_pool)
+        else:
+            ctx = None
+            film, U, V = self.operator(text_emb, text_mask)
+        use_op = bool(getattr(self.cfg, "v2_use_op", True))
+        for i, blk in enumerate(self.blocks):
+            fs = film[:, i] if (use_op and film is not None) else None
+            h = blk(h, c, bias, fs, U, V, ctx, use_op)
+        s, sc = self.ada_out(c).chunk(2, dim=-1)
+        h = modulate(self.norm_out(h), s, sc)
+        v = self.out(h)
+        if return_aux:
+            if self.concept is not None:
+                g = self.concept(h)
+            else:
+                g = torch.zeros(h.shape[0], self.cfg.n_concepts, device=h.device, dtype=h.dtype)
+            return v, {"g": g, "tokens": h}
+        return v
+
+
+# ----------------------------------------------------------------------------
 # 工厂
 # ----------------------------------------------------------------------------
-_ARMS = {"dit": DiTBackbone, "mmdit": MMDiTBackbone, "pi": PiBackbone}
+_ARMS = {"dit": DiTBackbone, "mmdit": MMDiTBackbone, "pi": PiBackbone,
+         "pi_v2a": PiV2Backbone, "pi_v2b": PiV2Backbone}
 
 
 def build_arm(name: str, cfg: ArmConfig) -> nn.Module:
     if name not in _ARMS:
         raise ValueError(f"unknown arm {name!r}; choose from {list(_ARMS)}")
+    if name == "pi_v2a":
+        cfg.pi_v2_mode = "cross"
+    elif name == "pi_v2b":
+        cfg.pi_v2_mode = "token_op"
     return _ARMS[name](cfg)
 
 
