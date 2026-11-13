@@ -1,0 +1,60 @@
+{
+  "source": "D:\\Pi\\runs\\real\\guofeng2430",
+  "output": "D:\\Pi\\runs\\real\\guofeng1529",
+  "n_original": 2430,
+  "exact_dedup": {
+    "method": "md5(latent.tobytes())",
+    "n_unique": 1529,
+    "n_duplicate_groups": 788,
+    "multiplicity_counts": {
+      "1": 741,
+      "2": 677,
+      "3": 109,
+      "4": 2
+    },
+    "n_discarded": 901
+  },
+  "near_dedup": {
+    "method": "4096-d flatten, chunked pairwise RMS distance, union-find merge",
+    "threshold_rms": 0.02,
+    "n_pairs": 0,
+    "n_clusters_merged": 0,
+    "n_merged": 0,
+    "n_unique_after": 1529,
+    "min_nearest_neighbor_rms": 0.04295487701892853
+  },
+  "n_unique": 1529,
+  "n_discarded_total": 901,
+  "splits": {
+    "seed": 0,
+    "n": 1529,
+    "train": 1223,
+    "val": 153,
+    "test": 153,
+    "rule": "8:1:1 floor (train=int(0.8N), val=int((N-train)/2), test=remainder)"
+  },
+  "old_val": {
+    "n": 230,
+    "n_unique_hashes": 225,
+    "in_new_train": 192,
+    "in_new_val": 21,
+    "in_new_test": 17,
+    "covered_by_new_splits": 230,
+    "leak_rate_into_new_train": 0.8347826086956521,
+    "n_unique_hashes_in_new_train": 187,
+    "n_unique_hashes_in_new_val": 21,
+    "n_unique_hashes_in_new_test": 17,
+    "n_in_old_train_by_hash": 149,
+    "leak_rate_vs_old_train": 0.6478260869565218
+  },
+  "cross_split_hash_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "eval_caps": {
+    "n": 32,
+    "n_preferred": 32,
+    "n_filled": 0
+  }
+}

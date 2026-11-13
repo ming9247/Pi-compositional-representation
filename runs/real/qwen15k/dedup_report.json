@@ -1,0 +1,61 @@
+{
+  "source": {
+    "dataset": "DiffSynth-Studio/Qwen-Image-Self-Generated-Dataset",
+    "url": "https://www.modelscope.cn/datasets/DiffSynth-Studio/Qwen-Image-Self-Generated-Dataset",
+    "license": "Apache License 2.0",
+    "subset": "diffusion_db",
+    "generator_model": "Qwen-Image",
+    "note": "model-generated 1024x1024 images; captions by Qwen2.5-VL-72B-Instruct"
+  },
+  "extract": {
+    "n_scan": 15450,
+    "n_kept": 15450,
+    "n_exact_dup": 0,
+    "n_bad": 0,
+    "n_too_small": 0
+  },
+  "captions": {
+    "n_in": 15450,
+    "n_out": 15333,
+    "n_missing_or_empty_caption": 117,
+    "caption_coverage": 0.9924271844660194
+  },
+  "caption_dup": {
+    "n_duplicate_groups": 88,
+    "n_extra_copies": 109
+  },
+  "caption_words": {
+    "mean": 11.31,
+    "median": 11,
+    "min": 3,
+    "max": 28
+  },
+  "n_final": 15000,
+  "splits": {
+    "train": 12000,
+    "val": 1500,
+    "test": 1500
+  },
+  "cross_split_hash_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "latent_hashes_unique": 15000,
+  "image_size": {
+    "width": 1024,
+    "height": 1024
+  },
+  "elapsed_sec": 1430.4,
+  "split_rule": "group by exact caption (prompt-disjoint), 8:1:1 floor",
+  "caption_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "caption_groups": {
+    "n_groups": 14891,
+    "n_multi_image_groups": 88,
+    "max_group": 6
+  }
+}

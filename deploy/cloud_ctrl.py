@@ -25,10 +25,12 @@ BUNDLE = r"D:\Pi\runs\upload\pi_bundle.tgz"
 
 
 def _parse_hostport(urls):
-    """urls 可能是 str / list / 带 scheme。返回 (host, port)。"""
+    """urls 可能是 str / list / 带 scheme / 字符串化的列表。返回 (host, port)。"""
     if isinstance(urls, list):
         urls = urls[0] if urls else ""
     s = str(urls).strip()
+    # 兼容 '["host:port"]' / "['host:port']" 这种字符串化列表
+    s = s.strip("[]").strip().strip('"').strip("'")
     if not s:
         return "", 0
     s = s.split("//")[-1]           # 去 scheme
@@ -36,7 +38,7 @@ def _parse_hostport(urls):
     if ":" in s:
         h, p = s.rsplit(":", 1)
         try:
-            return h, int(p)
+            return h.strip('"').strip("'"), int(p.strip('"').strip("'"))
         except ValueError:
             return h, 22
     return s, 22
@@ -98,7 +100,7 @@ def _client(s):
     c = paramiko.SSHClient()
     c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
     c.connect(hostname=s["host"], port=int(s["port"]), username=s["user"],
-              password=s["pw"] or None, timeout=25, banner_timeout=30, auth_timeout=30)
+              password=s["pw"] or None, timeout=60, banner_timeout=90, auth_timeout=90)
     return c
 
 
