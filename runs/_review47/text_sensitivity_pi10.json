@@ -1,0 +1,13 @@
+{
+ "checkpoint": "runs/_qwen15k/abl_p0_o1_g0/model_best.pt",
+ "run": "abl_p0_o1_g0 (10k, none+bounded+off)",
+ "val_split": "runs/real/qwen15k/split_v2.json:val (first 200)",
+ "seed": 20240101,
+ "protocol": "fixed noise/timestep, first 200 val, batch 200; correct vs shuffled-by-1 vs null_emb",
+ "correct": 1.4966494,
+ "shuffled": 1.5043807,
+ "null": 1.5030613,
+ "shuffled_minus_correct": 0.0077313,
+ "null_minus_correct": 0.0064119,
+ "note": "informal probe; same protocol as text_sensitivity_pi20/dit20"
+}

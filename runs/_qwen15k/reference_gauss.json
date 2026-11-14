@@ -1,0 +1,12 @@
+{
+  "n_train": 12000,
+  "n_val": 1500,
+  "v_zero_analytic": 2.0,
+  "gauss_shared_cov_val": 1.2366183137893676,
+  "gauss_shared_cov_train_subset": 1.2326936616897584,
+  "dims": {
+    "n_tokens": 64,
+    "token_dim": 64
+  },
+  "note": "shared 64x64 covariance + mean over all token positions; analytic Gaussian flow loss; CPU generator so slightly different RNG stream from CUDA training val"
+}

@@ -1,0 +1,1038 @@
+{
+  "guofeng2430_original": {
+    "exact": {
+      "n": 2430,
+      "n_unique_hashes": 1529,
+      "n_duplicate_groups": 788,
+      "multiplicity_counts": {
+        "1": 741,
+        "2": 677,
+        "3": 109,
+        "4": 2
+      },
+      "n_discarded": 901,
+      "duplicate_rate": 0.37078189300411524
+    },
+    "captions": {
+      "n": 2430,
+      "unique_captions": 837,
+      "unique_rate": 0.34444444444444444,
+      "n_duplicate_groups": 525,
+      "max_group": 195,
+      "multiplicity_counts": {
+        "1": 312,
+        "2": 314,
+        "3": 86,
+        "4": 47,
+        "5": 21,
+        "6": 12,
+        "7": 6,
+        "8": 6,
+        "9": 4,
+        "10": 4,
+        "11": 2,
+        "12": 1,
+        "13": 3,
+        "14": 4,
+        "15": 3,
+        "16": 1,
+        "19": 1,
+        "21": 2,
+        "22": 1,
+        "24": 1,
+        "27": 1,
+        "32": 1,
+        "42": 1,
+        "50": 1,
+        "58": 1,
+        "195": 1
+      },
+      "images_with_unique_caption": 312,
+      "images_with_unique_caption_rate": 0.12839506172839507,
+      "images_sharing_caption": 2118,
+      "images_sharing_caption_rate": 0.8716049382716049,
+      "words_mean": 21.905349794238685,
+      "words_median": 22.0,
+      "words_min": 18,
+      "words_max": 36,
+      "template_contains[traditional Chinese guofeng style]": 1.0,
+      "template_contains[intricate hanfu]": 1.0,
+      "template_contains[highly detailed]": 1.0,
+      "unique_prefixes": 837,
+      "unique_prefix_rate": 0.34444444444444444,
+      "split": {
+        "train": 2200,
+        "val": 230,
+        "test": 0,
+        "train_distinct_captions": 808,
+        "train_distinct_caption_rate": 0.36727272727272725
+      },
+      "cross_split_caption_overlap": {
+        "val_in_train": {
+          "hits": 197,
+          "n": 230,
+          "rate": 0.8565217391304348
+        }
+      }
+    },
+    "folders": {
+      "n": 2430,
+      "n_parent_dirs": 6,
+      "counts": {
+        "合集": {
+          "n": 1523,
+          "pct": 0.6267489711934157
+        },
+        "moya": {
+          "n": 734,
+          "pct": 0.30205761316872426
+        },
+        "soft gufeng": {
+          "n": 109,
+          "pct": 0.0448559670781893
+        },
+        "2": {
+          "n": 45,
+          "pct": 0.018518518518518517
+        },
+        "新建文件夹": {
+          "n": 11,
+          "pct": 0.004526748971193415
+        },
+        "1": {
+          "n": 8,
+          "pct": 0.0032921810699588477
+        }
+      },
+      "main3_heji_moya_soft": {
+        "n": 2366,
+        "pct": 0.9736625514403292
+      }
+    },
+    "dedup_structure": {
+      "n_original": 2430,
+      "n_unique": 1529,
+      "n_discarded": 901,
+      "duplicate_group_count": 788,
+      "all_duplicate_groups_cross_folder": true,
+      "groups_by_folder_span": {
+        "multi-folder": 788
+      },
+      "group_size_by_folder_count": {
+        "2dirs_x2": 677,
+        "3dirs_x3": 109,
+        "3dirs_x4": 2
+      }
+    },
+    "old_split_leak": {
+      "n_train": 2200,
+      "n_val": 230,
+      "val_unique_hashes": 225,
+      "val_hash_in_train": 149,
+      "val_hash_in_train_rate": 0.6478260869565218,
+      "val_caption_in_train": 197,
+      "val_caption_in_train_rate": 0.8565217391304348
+    }
+  },
+  "guofeng1529": {
+    "exact": {
+      "n": 1529,
+      "n_unique_hashes": 1529,
+      "n_duplicate_groups": 0,
+      "multiplicity_counts": {
+        "1": 1529
+      },
+      "n_discarded": 0,
+      "duplicate_rate": 0.0
+    },
+    "near_dup_full": {
+      "thresholds": {
+        "0.02": {
+          "pairs": 0,
+          "pair_rate": 0.0,
+          "images_with_neighbor": 0,
+          "image_rate": 0.0,
+          "in_clusters": 0,
+          "cluster_rate": 0.0,
+          "max_cluster": 1
+        },
+        "0.05": {
+          "pairs": 1,
+          "pair_rate": 8.560500481100128e-07,
+          "images_with_neighbor": 2,
+          "image_rate": 0.0013080444735120995,
+          "in_clusters": 2,
+          "cluster_rate": 0.0013080444735120995,
+          "max_cluster": 2
+        },
+        "0.1": {
+          "pairs": 7,
+          "pair_rate": 5.992350336770089e-06,
+          "images_with_neighbor": 14,
+          "image_rate": 0.009156311314584695,
+          "in_clusters": 14,
+          "cluster_rate": 0.009156311314584695,
+          "max_cluster": 2
+        },
+        "0.2": {
+          "pairs": 8,
+          "pair_rate": 6.848400384880102e-06,
+          "images_with_neighbor": 16,
+          "image_rate": 0.010464355788096796,
+          "in_clusters": 16,
+          "cluster_rate": 0.010464355788096796,
+          "max_cluster": 2
+        },
+        "0.3": {
+          "pairs": 8,
+          "pair_rate": 6.848400384880102e-06,
+          "images_with_neighbor": 16,
+          "image_rate": 0.010464355788096796,
+          "in_clusters": 16,
+          "cluster_rate": 0.010464355788096796,
+          "max_cluster": 2
+        }
+      },
+      "nn_min": 0.04295487701892853,
+      "nn_max": 1.0321550369262695,
+      "nn_mean": 0.8975280523300171,
+      "nn_percentiles": {
+        "10": 0.8673334121704102,
+        "25": 0.8883615136146545,
+        "50": 0.9088689088821411,
+        "75": 0.9241238236427307,
+        "90": 0.9382011294364929
+      },
+      "nn_frac_lt": {
+        "0.02": 0.0,
+        "0.05": 0.0013080444735120995,
+        "0.1": 0.009156311314584695,
+        "0.2": 0.010464355788096796,
+        "0.3": 0.010464355788096796
+      },
+      "nn_images_lt": {
+        "0.02": 0,
+        "0.05": 2,
+        "0.1": 14,
+        "0.2": 16,
+        "0.3": 16
+      },
+      "pair_mean_rms": 1.031865339475207,
+      "random_pair_sample": {
+        "n_pairs": 99946,
+        "seed": 0,
+        "mean": 1.0317641496658325,
+        "p10": 0.9754164218902588,
+        "median": 1.02876877784729,
+        "p90": 1.0913370847702026
+      },
+      "scaled_nn_median_over_random_median": 0.8834530445062294
+    },
+    "nn_sample_500": {
+      "n_sample": 500,
+      "seed": 0,
+      "within_sample": {
+        "p10": 0.8785080313682556,
+        "p25": 0.8993480205535889,
+        "median": 0.9173492193222046,
+        "p75": 0.9335751533508301,
+        "p90": 0.9465162754058838,
+        "frac_lt_0.1": 0.004,
+        "frac_lt_0.2": 0.004,
+        "frac_lt_0.3": 0.004
+      },
+      "vs_full_dataset": {
+        "p10": 0.8677045106887817,
+        "p25": 0.8879231214523315,
+        "median": 0.9078326225280762,
+        "p75": 0.9217021465301514,
+        "p90": 0.9380755424499512,
+        "frac_lt_0.1": 0.008,
+        "frac_lt_0.2": 0.008,
+        "frac_lt_0.3": 0.008
+      }
+    },
+    "pca": {
+      "sample_seed": 0,
+      "n_sample": 1000,
+      "raw": {
+        "n": 1000,
+        "dim": 4096,
+        "top1_evr": 0.03868761504187264,
+        "top10_cum": 0.18469915553134794,
+        "top50_cum": 0.330050895572444,
+        "participation_ratio": 172.39006268489695,
+        "n90": 659,
+        "n95": 789,
+        "pc1_r2_from_image_channel_means": 0.4111430777708579,
+        "weighted_r2_first10_from_image_channel_means": 0.283225891751282,
+        "between_image_channel_mean_variance": [
+          0.03165417097039385,
+          0.03401532186371382,
+          0.021438858539668995,
+          0.01807714485485083
+        ],
+        "within_image_variance": [
+          0.5448726644197429,
+          0.6849690825683041,
+          0.45671615753777633,
+          0.33957625847033834
+        ],
+        "between_over_total_variance": [
+          0.05809462106913304,
+          0.049659645565567345,
+          0.04694131833489101,
+          0.0532344190853668
+        ]
+      },
+      "channel_std": {
+        "n": 1000,
+        "dim": 4096,
+        "top1_evr": 0.034228200912294414,
+        "top10_cum": 0.16959451595848307,
+        "top50_cum": 0.3075827494620652,
+        "participation_ratio": 200.35443684410225,
+        "n90": 664,
+        "n95": 792
+      },
+      "structure_per_image_channel_z": {
+        "n": 1000,
+        "dim": 4096,
+        "top1_evr": 0.034216307304348596,
+        "top10_cum": 0.14076533168717334,
+        "top50_cum": 0.2719426850044001,
+        "participation_ratio": 256.0333759484994,
+        "n90": 676,
+        "n95": 800
+      },
+      "raw_pr_seed_stability": {
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "pr": [
+          172.39006268489695,
+          171.89878880484707,
+          174.7555782272011
+        ]
+      },
+      "raw_pr_scaling": [
+        {
+          "n_sample": 200,
+          "participation_ratio": 102.518439375475
+        },
+        {
+          "n_sample": 500,
+          "participation_ratio": 153.56740014639527
+        },
+        {
+          "n_sample": 1000,
+          "participation_ratio": 172.39006268489695
+        },
+        {
+          "n_sample": 1500,
+          "participation_ratio": 186.13893665452804
+        }
+      ],
+      "structure_pr_scaling": [
+        {
+          "n_sample": 1000,
+          "participation_ratio": 256.0333759484994
+        },
+        {
+          "n_sample": 1529,
+          "participation_ratio": 282.4181380933494
+        }
+      ]
+    },
+    "captions": {
+      "n": 1529,
+      "unique_captions": 837,
+      "unique_rate": 0.5474166121648136,
+      "n_duplicate_groups": 173,
+      "max_group": 130,
+      "multiplicity_counts": {
+        "1": 664,
+        "2": 82,
+        "3": 33,
+        "4": 20,
+        "5": 5,
+        "6": 8,
+        "7": 3,
+        "8": 4,
+        "9": 2,
+        "10": 3,
+        "11": 2,
+        "12": 2,
+        "13": 1,
+        "14": 1,
+        "15": 1,
+        "21": 2,
+        "23": 1,
+        "28": 1,
+        "37": 1,
+        "130": 1
+      },
+      "images_with_unique_caption": 664,
+      "images_with_unique_caption_rate": 0.434270765206017,
+      "images_sharing_caption": 865,
+      "images_sharing_caption_rate": 0.565729234793983,
+      "words_mean": 21.944408109875734,
+      "words_median": 22.0,
+      "words_min": 18,
+      "words_max": 36,
+      "template_contains[traditional Chinese guofeng style]": 1.0,
+      "template_contains[intricate hanfu]": 1.0,
+      "template_contains[highly detailed]": 1.0,
+      "unique_prefixes": 837,
+      "unique_prefix_rate": 0.5474166121648136,
+      "split": {
+        "train": 1223,
+        "val": 153,
+        "test": 153,
+        "train_distinct_captions": 707,
+        "train_distinct_caption_rate": 0.5780866721177432
+      },
+      "cross_split_caption_overlap": {
+        "val_in_train": {
+          "hits": 85,
+          "n": 153,
+          "rate": 0.5555555555555556
+        },
+        "test_in_train": {
+          "hits": 90,
+          "n": 153,
+          "rate": 0.5882352941176471
+        }
+      }
+    },
+    "folders": {
+      "n": 1529,
+      "n_parent_dirs": 6,
+      "counts": {
+        "合集": {
+          "n": 1096,
+          "pct": 0.7168083714846305
+        },
+        "moya": {
+          "n": 360,
+          "pct": 0.2354480052321779
+        },
+        "soft gufeng": {
+          "n": 46,
+          "pct": 0.030085022890778287
+        },
+        "2": {
+          "n": 17,
+          "pct": 0.011118378024852845
+        },
+        "1": {
+          "n": 8,
+          "pct": 0.005232177894048398
+        },
+        "新建文件夹": {
+          "n": 2,
+          "pct": 0.0013080444735120995
+        }
+      },
+      "main3_heji_moya_soft": {
+        "n": 1502,
+        "pct": 0.9823413996075867
+      }
+    },
+    "clip_text_semantic": {
+      "n_total": 1529,
+      "n_sample": 1000,
+      "seed": 0,
+      "pairwise_cosine_mean": 0.754193902015686,
+      "pairwise_cosine_p10": 0.6566659808158875,
+      "pairwise_cosine_median": 0.7433468103408813,
+      "pairwise_cosine_p90": 0.8723777532577515,
+      "nn_cosine_median": 0.9987001419067383,
+      "nn_cosine_p10": 0.9269446134567261,
+      "nn_cosine_p90": 1.0000001192092896,
+      "frac_pairwise_cos_gt_0.9": 0.06584584584584585,
+      "frac_pairwise_cos_gt_0.95": 0.02386786786786787,
+      "frac_nn_cos_gt_0.95": 0.784,
+      "pca": {
+        "n": 1000,
+        "dim": 768,
+        "top1_evr": 0.17313011121010943,
+        "top10_cum": 0.6486146597112756,
+        "top50_cum": 0.9162707962645793,
+        "participation_ratio": 15.015844117443029,
+        "n90": 44,
+        "n95": 74,
+        "pr_scaling": [
+          {
+            "n_sample": 200,
+            "participation_ratio": 14.536036034771081
+          },
+          {
+            "n_sample": 500,
+            "participation_ratio": 14.33230668761409
+          },
+          {
+            "n_sample": 1000,
+            "participation_ratio": 15.015844117443029
+          }
+        ]
+      }
+    },
+    "clip_image_semantic": {
+      "n_total": 1529,
+      "n_sample": 500,
+      "seed": 0,
+      "pairwise_cosine_mean": 0.8193058371543884,
+      "pairwise_cosine_p10": 0.7358264327049255,
+      "pairwise_cosine_median": 0.8226352334022522,
+      "pairwise_cosine_p90": 0.8998807668685913,
+      "nn_cosine_median": 0.9447389841079712,
+      "nn_cosine_p10": 0.9116259813308716,
+      "nn_cosine_p90": 0.9642741084098816,
+      "frac_pairwise_cos_gt_0.9": 0.09952705410821644,
+      "frac_pairwise_cos_gt_0.95": 0.005507014028056112,
+      "frac_nn_cos_gt_0.95": 0.352,
+      "pca": {
+        "n": 500,
+        "dim": 768,
+        "top1_evr": 0.20626839467520192,
+        "top10_cum": 0.5553960340551799,
+        "top50_cum": 0.8209941596824061,
+        "participation_ratio": 15.398605727492932,
+        "n90": 90,
+        "n95": 145
+      }
+    },
+    "near_dup_pairs_lt_0.1": [
+      {
+        "rms": 0.04295487701892853,
+        "i": 214,
+        "j": 609,
+        "folder_i": "1",
+        "file_i": "8d1d152f817618d400bfa28cb9a7abdba5e9a98745ce577d800e26fff159eaef.png",
+        "folder_j": "moya",
+        "file_j": "8d1d152f817618d400bfa28cb9a7abdba5e9a98745ce577d800e26fff159eaef.png"
+      },
+      {
+        "rms": 0.05682448297739029,
+        "i": 1057,
+        "j": 1218,
+        "folder_i": "1",
+        "file_i": "image (22).png",
+        "folder_j": "2",
+        "file_j": "image (22).png"
+      },
+      {
+        "rms": 0.07136093080043793,
+        "i": 194,
+        "j": 502,
+        "folder_i": "1",
+        "file_i": "image (37).png",
+        "folder_j": "合集",
+        "file_j": "image (37).png"
+      },
+      {
+        "rms": 0.07990152388811111,
+        "i": 667,
+        "j": 1461,
+        "folder_i": "2",
+        "file_i": "image (1).png",
+        "folder_j": "1",
+        "file_j": "image (1).png"
+      },
+      {
+        "rms": 0.0823763906955719,
+        "i": 41,
+        "j": 266,
+        "folder_i": "1",
+        "file_i": "image (3).png",
+        "folder_j": "2",
+        "file_j": "image (3).png"
+      },
+      {
+        "rms": 0.08501002937555313,
+        "i": 726,
+        "j": 773,
+        "folder_i": "合集",
+        "file_i": "image (38).png",
+        "folder_j": "1",
+        "file_j": "image (38).png"
+      },
+      {
+        "rms": 0.08709286898374557,
+        "i": 1224,
+        "j": 1251,
+        "folder_i": "合集",
+        "file_i": "image (33).png",
+        "folder_j": "1",
+        "file_j": "image (33).png"
+      }
+    ]
+  },
+  "qwen15k": {
+    "exact": {
+      "n": 15000,
+      "n_unique_hashes": 15000,
+      "n_duplicate_groups": 0,
+      "multiplicity_counts": {
+        "1": 15000
+      },
+      "n_discarded": 0,
+      "duplicate_rate": 0.0
+    },
+    "near_dup_full": {
+      "thresholds": {
+        "0.02": {
+          "pairs": 0,
+          "pair_rate": 0.0,
+          "images_with_neighbor": 0,
+          "image_rate": 0.0,
+          "in_clusters": 0,
+          "cluster_rate": 0.0,
+          "max_cluster": 1
+        },
+        "0.05": {
+          "pairs": 0,
+          "pair_rate": 0.0,
+          "images_with_neighbor": 0,
+          "image_rate": 0.0,
+          "in_clusters": 0,
+          "cluster_rate": 0.0,
+          "max_cluster": 1
+        },
+        "0.1": {
+          "pairs": 0,
+          "pair_rate": 0.0,
+          "images_with_neighbor": 0,
+          "image_rate": 0.0,
+          "in_clusters": 0,
+          "cluster_rate": 0.0,
+          "max_cluster": 1
+        },
+        "0.2": {
+          "pairs": 0,
+          "pair_rate": 0.0,
+          "images_with_neighbor": 0,
+          "image_rate": 0.0,
+          "in_clusters": 0,
+          "cluster_rate": 0.0,
+          "max_cluster": 1
+        },
+        "0.3": {
+          "pairs": 0,
+          "pair_rate": 0.0,
+          "images_with_neighbor": 0,
+          "image_rate": 0.0,
+          "in_clusters": 0,
+          "cluster_rate": 0.0,
+          "max_cluster": 1
+        }
+      },
+      "nn_min": 0.3713866174221039,
+      "nn_max": 1.1417301893234253,
+      "nn_mean": 0.8804150819778442,
+      "nn_percentiles": {
+        "10": 0.7781688570976257,
+        "25": 0.8386831283569336,
+        "50": 0.8909769058227539,
+        "75": 0.9329885244369507,
+        "90": 0.9676888585090637
+      },
+      "nn_frac_lt": {
+        "0.02": 0.0,
+        "0.05": 0.0,
+        "0.1": 0.0,
+        "0.2": 0.0,
+        "0.3": 0.0
+      },
+      "nn_images_lt": {
+        "0.02": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.3": 0
+      },
+      "pair_mean_rms": 1.2291653488010312,
+      "random_pair_sample": {
+        "n_pairs": 99992,
+        "seed": 0,
+        "mean": 1.2288633584976196,
+        "p10": 1.0402088165283203,
+        "median": 1.1894450187683105,
+        "p90": 1.4711756706237793
+      },
+      "scaled_nn_median_over_random_median": 0.7490694330246344
+    },
+    "nn_sample_500": {
+      "n_sample": 500,
+      "seed": 0,
+      "within_sample": {
+        "p10": 0.8513977527618408,
+        "p25": 0.9061530828475952,
+        "median": 0.9513765573501587,
+        "p75": 0.9892493486404419,
+        "p90": 1.023171305656433,
+        "frac_lt_0.1": 0.0,
+        "frac_lt_0.2": 0.0,
+        "frac_lt_0.3": 0.0
+      },
+      "vs_full_dataset": {
+        "p10": 0.7701717615127563,
+        "p25": 0.8460701107978821,
+        "median": 0.890734851360321,
+        "p75": 0.9306714534759521,
+        "p90": 0.9626177549362183,
+        "frac_lt_0.1": 0.0,
+        "frac_lt_0.2": 0.0,
+        "frac_lt_0.3": 0.0
+      }
+    },
+    "pca": {
+      "sample_seed": 0,
+      "n_sample": 1000,
+      "raw": {
+        "n": 1000,
+        "dim": 4096,
+        "top1_evr": 0.22259329053399213,
+        "top10_cum": 0.41591081512198064,
+        "top50_cum": 0.5504236139422481,
+        "participation_ratio": 17.90972900891737,
+        "n90": 538,
+        "n95": 700,
+        "pc1_r2_from_image_channel_means": 0.9877351267635301,
+        "weighted_r2_first10_from_image_channel_means": 0.6883137239850431,
+        "between_image_channel_mean_variance": [
+          0.18439564212731746,
+          0.3626729185090501,
+          0.14864515519377997,
+          0.13262377845973425
+        ],
+        "within_image_variance": [
+          0.6152597706353947,
+          0.7714171094507433,
+          0.5166525090186406,
+          0.3530482501902553
+        ],
+        "between_over_total_variance": [
+          0.2997037201650407,
+          0.47013854640491043,
+          0.28770818412577753,
+          0.3756534082473548
+        ]
+      },
+      "channel_std": {
+        "n": 1000,
+        "dim": 4096,
+        "top1_evr": 0.19892288469622915,
+        "top10_cum": 0.3982959078640865,
+        "top50_cum": 0.5307183043409818,
+        "participation_ratio": 21.46720726468127,
+        "n90": 550,
+        "n95": 708
+      },
+      "structure_per_image_channel_z": {
+        "n": 1000,
+        "dim": 4096,
+        "top1_evr": 0.05273596961070469,
+        "top10_cum": 0.19125711105990512,
+        "top50_cum": 0.33839532064179695,
+        "participation_ratio": 146.4426953512233,
+        "n90": 640,
+        "n95": 773
+      },
+      "raw_pr_seed_stability": {
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "pr": [
+          17.90972900891737,
+          16.315687673907632,
+          18.540079171309664
+        ]
+      },
+      "raw_pr_scaling": [
+        {
+          "n_sample": 200,
+          "participation_ratio": 14.404103841460838
+        },
+        {
+          "n_sample": 500,
+          "participation_ratio": 17.897788896712726
+        },
+        {
+          "n_sample": 1000,
+          "participation_ratio": 17.90972900891737
+        },
+        {
+          "n_sample": 1500,
+          "participation_ratio": 17.083903674368294
+        },
+        {
+          "n_sample": 2000,
+          "participation_ratio": 16.112638317746157
+        },
+        {
+          "n_sample": 4000,
+          "participation_ratio": 16.291557174603994
+        }
+      ],
+      "structure_pr_scaling": [
+        {
+          "n_sample": 1000,
+          "participation_ratio": 146.4426953512233
+        },
+        {
+          "n_sample": 1529,
+          "participation_ratio": 151.2018416649178
+        },
+        {
+          "n_sample": 2000,
+          "participation_ratio": 154.55625735641144
+        },
+        {
+          "n_sample": 4000,
+          "participation_ratio": 163.02220128103357
+        }
+      ]
+    },
+    "captions": {
+      "n": 15000,
+      "unique_captions": 14891,
+      "unique_rate": 0.9927333333333334,
+      "n_duplicate_groups": 88,
+      "max_group": 6,
+      "multiplicity_counts": {
+        "1": 14803,
+        "2": 75,
+        "3": 8,
+        "4": 3,
+        "5": 1,
+        "6": 1
+      },
+      "images_with_unique_caption": 14803,
+      "images_with_unique_caption_rate": 0.9868666666666667,
+      "images_sharing_caption": 197,
+      "images_sharing_caption_rate": 0.013133333333333334,
+      "words_mean": 11.311533333333333,
+      "words_median": 11.0,
+      "words_min": 3,
+      "words_max": 28,
+      "split": {
+        "train": 12000,
+        "val": 1500,
+        "test": 1500,
+        "train_distinct_captions": 11924,
+        "train_distinct_caption_rate": 0.9936666666666667
+      },
+      "cross_split_caption_overlap": {
+        "val_in_train": {
+          "hits": 0,
+          "n": 1500,
+          "rate": 0.0
+        },
+        "test_in_train": {
+          "hits": 0,
+          "n": 1500,
+          "rate": 0.0
+        }
+      }
+    },
+    "folders": {
+      "n": 15000,
+      "n_parent_dirs": 1,
+      "counts": {
+        "diffusion_db": {
+          "n": 15000,
+          "pct": 1.0
+        }
+      },
+      "main3_heji_moya_soft": {
+        "n": 0,
+        "pct": 0.0
+      }
+    },
+    "clip_text_semantic": {
+      "n_total": 15000,
+      "n_sample": 1000,
+      "seed": 0,
+      "pairwise_cosine_mean": 0.35729098320007324,
+      "pairwise_cosine_p10": 0.2629624009132385,
+      "pairwise_cosine_median": 0.3462619185447693,
+      "pairwise_cosine_p90": 0.46400192379951477,
+      "nn_cosine_median": 0.709334135055542,
+      "nn_cosine_p10": 0.5866236090660095,
+      "nn_cosine_p90": 0.8431830406188965,
+      "frac_pairwise_cos_gt_0.9": 2.802802802802803e-05,
+      "frac_pairwise_cos_gt_0.95": 6.006006006006006e-06,
+      "frac_nn_cos_gt_0.95": 0.006,
+      "pca": {
+        "n": 1000,
+        "dim": 768,
+        "top1_evr": 0.04321777068016346,
+        "top10_cum": 0.2861872350768161,
+        "top50_cum": 0.6120748893322104,
+        "participation_ratio": 78.80904556146005,
+        "n90": 199,
+        "n95": 285,
+        "pr_scaling": [
+          {
+            "n_sample": 200,
+            "participation_ratio": 58.63289020125153
+          },
+          {
+            "n_sample": 500,
+            "participation_ratio": 73.52455009569866
+          },
+          {
+            "n_sample": 1000,
+            "participation_ratio": 78.80904556146005
+          },
+          {
+            "n_sample": 2000,
+            "participation_ratio": 81.52205480327555
+          },
+          {
+            "n_sample": 4000,
+            "participation_ratio": 85.20382646548917
+          },
+          {
+            "n_sample": 8000,
+            "participation_ratio": 86.28318974179244
+          }
+        ]
+      }
+    },
+    "clip_image_semantic": {
+      "n_total": 15000,
+      "n_sample": 500,
+      "seed": 0,
+      "pairwise_cosine_mean": 0.478832483291626,
+      "pairwise_cosine_p10": 0.33984270691871643,
+      "pairwise_cosine_median": 0.4852423667907715,
+      "pairwise_cosine_p90": 0.6061844825744629,
+      "nn_cosine_median": 0.7258279323577881,
+      "nn_cosine_p10": 0.6102498769760132,
+      "nn_cosine_p90": 0.8224018812179565,
+      "frac_pairwise_cos_gt_0.9": 2.404809619238477e-05,
+      "frac_pairwise_cos_gt_0.95": 0.0,
+      "frac_nn_cos_gt_0.95": 0.0,
+      "pca": {
+        "n": 500,
+        "dim": 768,
+        "top1_evr": 0.054537738664354206,
+        "top10_cum": 0.2979985403559008,
+        "top50_cum": 0.590807470638056,
+        "participation_ratio": 73.70435892215538,
+        "n90": 187,
+        "n95": 247
+      }
+    }
+  },
+  "_meta": {
+    "generated_at": "2026-11-14T13:18:08.126436",
+    "auditor": "data-auditor",
+    "latent_shape": [
+      4,
+      32,
+      32
+    ],
+    "latent_dim": 4096,
+    "dtype": "float16",
+    "rms_definition": "sqrt(mean((x-y)^2)) over all 4096 latent values, float32 accumulation",
+    "exact_hash": "md5(latent.tobytes())",
+    "near_dup_thresholds": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "nn_sample": "N=min(500,n), numpy default_rng(0).choice(replace=False); within-sample NxN and vs-full-dataset variants",
+    "pca_sample": "N=min(1000,n), seed=0; flatten 4x32x32=4096; subtract sample mean; numpy SVD full_matrices=False; eigenvalues S^2/(n-1); PR=(sum lambda)^2/sum(lambda^2)",
+    "pca_calibers": [
+      "raw",
+      "channel_std (full-dataset per-channel mean/std from manifest)",
+      "structure_per_image_channel_z (supplementary)"
+    ],
+    "clip": "CLIP ViT-L/14 local model; image sample 500 seed 0 (embeddings L2-normalized before cosine and PCA); text pooled embedding sample 1000 seed 0",
+    "runtime_sec": 104.0
+  },
+  "key_comparison": {
+    "exact_duplicate_rate": {
+      "guofeng2430_original": 0.37078189300411524,
+      "guofeng1529": 0.0,
+      "qwen15k": 0.0
+    },
+    "near_dup_lt_0.1": {
+      "guofeng1529": {
+        "pairs": 7,
+        "images": 14,
+        "image_rate": 0.009156311314584695
+      },
+      "qwen15k": {
+        "pairs": 0,
+        "images": 0,
+        "image_rate": 0.0
+      }
+    },
+    "nn_full_median_rms": {
+      "guofeng1529": 0.9088689088821411,
+      "qwen15k": 0.8909769058227539
+    },
+    "nn_full_min_rms": {
+      "guofeng1529": 0.04295487701892853,
+      "qwen15k": 0.3713866174221039
+    },
+    "caption_unique_rate": {
+      "guofeng1529": 0.5474166121648136,
+      "qwen15k": 0.9927333333333334
+    },
+    "caption_max_group": {
+      "guofeng1529": 130,
+      "qwen15k": 6
+    },
+    "caption_image_sharing_rate": {
+      "guofeng1529": 0.565729234793983,
+      "qwen15k": 0.013133333333333334
+    },
+    "clip_image_pairwise_cosine_mean": {
+      "guofeng1529": 0.8193058371543884,
+      "qwen15k": 0.478832483291626
+    },
+    "clip_image_nn_cosine_median": {
+      "guofeng1529": 0.9447389841079712,
+      "qwen15k": 0.7258279323577881
+    },
+    "clip_text_pairwise_cosine_mean": {
+      "guofeng1529": 0.754193902015686,
+      "qwen15k": 0.35729098320007324
+    },
+    "raw_pca_participation_ratio_1000": {
+      "guofeng1529": 172.39006268489695,
+      "qwen15k": 17.90972900891737
+    },
+    "structure_pca_participation_ratio_1000": {
+      "guofeng1529": 256.0333759484994,
+      "qwen15k": 146.4426953512233
+    },
+    "main3_style_folders": {
+      "guofeng1529": {
+        "n": 1502,
+        "pct": 0.9823413996075867
+      },
+      "note": "heji+moya+soft gufeng / 1529"
+    }
+  },
+  "conclusion_cn": [
+    "旧原始集 2430 张中 901 张（37.08%）为精确重复副本，788 个重复组全部跨目录；去重后 1529 张无精确重复、<0.1 近重复仅 7 对/14 张（0.92%）。",
+    "旧集去重后仍高度同质：caption 唯一率 54.74%、最大 caption 组 130 张、56.57% 图片共享 caption；CLIP 图像 NN cosine 中位 0.945（35.2% >0.95）；3 个主目录占 98.23%。",
+    "qwen15k：15000/15000 latent hash 唯一；全库近重复 <0.1/<0.2/<0.3 均 0 对；caption 唯一率 99.27%、最大组 6、跨 split caption 重叠 0；CLIP 图像 pairwise cosine 均值 0.479 vs 旧 0.819、NN 中位 0.726 vs 0.945。",
+    "但 qwen15k 的 raw VAE latent PCA 有效维度反而更低（PR 17.9 vs 旧 172.4），原因是其全局颜色/亮度方差占比 28.8%-47.0%（旧 4.7%-5.8%）；去掉逐图颜色/亮度后 structure PR 146 vs 旧 256，说明存在共享的生成器低层风格流形。",
+    "用户\"约 4 个风格、每种 100 多张\"无法由 manifest 证实：实际 3 个主目录 1096/360/46（另 3 个杂项目录 27 张），最大单目录 71.68%；但\"风格高度集中\"成立。",
+    "决策含义：若\"30k\"指训练步数，数据重复/泄漏已不再是 20k 结果的替代解释，延到 30k 是正当检验；若指继续扩同源 qwen 数据，caption 语义 PCA 在 1k→8k 仅 78.8→86.3 已近饱和，增量同源数据带来的多样性增益可能递减。"
+  ]
+}

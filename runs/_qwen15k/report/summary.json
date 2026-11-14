@@ -1,0 +1,1613 @@
+{
+  "schema_version": 1,
+  "tool": "scripts/qwen15k_report.py",
+  "generated_at": "2026-11-14T02:13:10+08:00",
+  "root": "D:\\Pi\\runs\\_qwen15k",
+  "out_dir": "D:\\Pi\\runs\\_qwen15k\\report",
+  "vzero_ref": 2.0,
+  "reference": {
+    "source": "reference_gauss.json",
+    "path": "D:\\Pi\\runs\\_qwen15k\\reference_gauss.json",
+    "v_zero_analytic": 2.0,
+    "gauss_shared_cov_val": 1.2366183137893676,
+    "gauss_shared_cov_train_subset": 1.2326936616897584,
+    "note": "shared 64x64 covariance + mean over all token positions; analytic Gaussian flow loss; CPU generator so slightly different RNG stream from CUDA training val"
+  },
+  "groups": {
+    "scan": {
+      "expected": [
+        "scan_pi_op_20k",
+        "scan_dit_ref_20k"
+      ],
+      "ok": [
+        "scan_pi_op_20k",
+        "scan_dit_ref_20k"
+      ],
+      "pending": [],
+      "n_expected": 2
+    },
+    "ablation": {
+      "expected": [
+        "abl_p0_o0_g0",
+        "abl_p0_o0_g1",
+        "abl_p0_o1_g0",
+        "abl_p0_o1_g1",
+        "abl_p1_o0_g0",
+        "abl_p1_o0_g1",
+        "abl_p1_o1_g0",
+        "abl_p1_o1_g1"
+      ],
+      "ok": [
+        "abl_p0_o0_g0",
+        "abl_p0_o0_g1",
+        "abl_p0_o1_g0",
+        "abl_p0_o1_g1",
+        "abl_p1_o0_g0",
+        "abl_p1_o0_g1",
+        "abl_p1_o1_g0",
+        "abl_p1_o1_g1"
+      ],
+      "pending": [],
+      "n_expected": 8
+    },
+    "ext20": {
+      "expected": [
+        "scan_pi_op_20k",
+        "abl20_p0_o0_g1",
+        "abl20_p0_o1_g1",
+        "abl20_p1_o1_g0",
+        "abl20_p1_o1_g1"
+      ],
+      "ok": [
+        "scan_pi_op_20k",
+        "abl20_p0_o0_g1",
+        "abl20_p0_o1_g1",
+        "abl20_p1_o1_g0",
+        "abl20_p1_o1_g1"
+      ],
+      "pending": [],
+      "n_expected": 5
+    }
+  },
+  "runs": {
+    "scan_pi_op_20k": {
+      "run": "scan_pi_op_20k",
+      "alias": "π_op(bounded)",
+      "group": "scan",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": false,
+        "width": 560,
+        "params_m": 90.4
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "none",
+      "v2_op_mode": "bounded",
+      "v2_geo_cap": false,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": false,
+        "steps": 20000,
+        "width": 560
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.111663,
+      "best_step": 20000,
+      "final_val": 1.111663,
+      "final_step": 20000,
+      "train_last200": 0.97804463,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 0.9814,
+      "console_last_loss_step": 20000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 20000,
+      "n_val_points": 20,
+      "n_val_finite": 20,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": false,
+      "degenerate_reasons": []
+    },
+    "scan_dit_ref_20k": {
+      "run": "scan_dit_ref_20k",
+      "alias": "DiT_ref(w576)",
+      "group": "scan",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "dit",
+        "v2_pos": "none",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": false,
+        "width": 576,
+        "params_m": 89.35
+      },
+      "config_source": "train_console.log",
+      "arm": "dit",
+      "v2_pos": "none",
+      "v2_op_mode": "legacy",
+      "v2_geo_cap": false,
+      "expected": {
+        "arm": "dit",
+        "v2_pos": "none",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": false,
+        "steps": 20000,
+        "width": 576
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.084222,
+      "best_step": 20000,
+      "final_val": 1.084222,
+      "final_step": 20000,
+      "train_last200": 0.9449317500000001,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 0.9481,
+      "console_last_loss_step": 20000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 20000,
+      "n_val_points": 20,
+      "n_val_finite": 20,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": false,
+      "degenerate_reasons": []
+    },
+    "abl_p0_o0_g0": {
+      "run": "abl_p0_o0_g0",
+      "alias": null,
+      "group": "ablation",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": false,
+        "width": 560,
+        "params_m": 90.4
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "none",
+      "v2_op_mode": "legacy",
+      "v2_geo_cap": false,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": false,
+        "steps": 10000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.960381,
+      "best_step": 3000,
+      "final_val": 2.0243,
+      "final_step": 10000,
+      "train_last200": 2.00594217,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 2.0032,
+      "console_last_loss_step": 10000,
+      "console_collapse_signal": true,
+      "console_collapse_reason": "console 最近 5 条 step 日志中 5 条 loss>1.9（最新 2.0032 @10000；loss.csv 未生成）",
+      "n_train_points": 10000,
+      "n_val_points": 10,
+      "n_val_finite": 10,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": true,
+      "collapse_reasons": [
+        "末200步 train loss 均值 2.0059 > 1.9"
+      ],
+      "degenerate": true,
+      "degenerate_reasons": [
+        "collapse==True：末200步 train loss 均值 2.0059 > 1.9",
+        "best_val 1.9604 > 1.9，val 全程接近 v≡0"
+      ]
+    },
+    "abl_p0_o0_g1": {
+      "run": "abl_p0_o0_g1",
+      "alias": null,
+      "group": "ablation",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": true,
+        "width": 560,
+        "params_m": 90.4
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "none",
+      "v2_op_mode": "legacy",
+      "v2_geo_cap": true,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": true,
+        "steps": 10000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.651786,
+      "best_step": 10000,
+      "final_val": 1.651786,
+      "final_step": 10000,
+      "train_last200": 1.193477685,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 1.1759,
+      "console_last_loss_step": 10000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 10000,
+      "n_val_points": 10,
+      "n_val_finite": 10,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": false,
+      "degenerate_reasons": []
+    },
+    "abl_p0_o1_g0": {
+      "run": "abl_p0_o1_g0",
+      "alias": null,
+      "group": "ablation",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": false,
+        "width": 560,
+        "params_m": 90.4
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "none",
+      "v2_op_mode": "bounded",
+      "v2_geo_cap": false,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": false,
+        "steps": 10000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.494368,
+      "best_step": 10000,
+      "final_val": 1.494368,
+      "final_step": 10000,
+      "train_last200": 1.031865415,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 1.0325,
+      "console_last_loss_step": 10000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 10000,
+      "n_val_points": 10,
+      "n_val_finite": 10,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": false,
+      "degenerate_reasons": []
+    },
+    "abl_p0_o1_g1": {
+      "run": "abl_p0_o1_g1",
+      "alias": null,
+      "group": "ablation",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": true,
+        "width": 560,
+        "params_m": 90.4
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "none",
+      "v2_op_mode": "bounded",
+      "v2_geo_cap": true,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": true,
+        "steps": 10000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.495926,
+      "best_step": 10000,
+      "final_val": 1.495926,
+      "final_step": 10000,
+      "train_last200": 1.0337147450000002,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 1.0345,
+      "console_last_loss_step": 10000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 10000,
+      "n_val_points": 10,
+      "n_val_finite": 10,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": false,
+      "degenerate_reasons": []
+    },
+    "abl_p1_o0_g0": {
+      "run": "abl_p1_o0_g0",
+      "alias": null,
+      "group": "ablation",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": false,
+        "width": 560,
+        "params_m": 90.73
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "fourier",
+      "v2_op_mode": "legacy",
+      "v2_geo_cap": false,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": false,
+        "steps": 10000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.820598,
+      "best_step": 9000,
+      "final_val": 1.844657,
+      "final_step": 10000,
+      "train_last200": 2.00604637,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 2.0034,
+      "console_last_loss_step": 10000,
+      "console_collapse_signal": true,
+      "console_collapse_reason": "console 最近 5 条 step 日志中 5 条 loss>1.9（最新 2.0034 @10000；loss.csv 未生成）",
+      "n_train_points": 10000,
+      "n_val_points": 10,
+      "n_val_finite": 10,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": true,
+      "collapse_reasons": [
+        "末200步 train loss 均值 2.0060 > 1.9"
+      ],
+      "degenerate": true,
+      "degenerate_reasons": [
+        "collapse==True：末200步 train loss 均值 2.0060 > 1.9"
+      ]
+    },
+    "abl_p1_o0_g1": {
+      "run": "abl_p1_o0_g1",
+      "alias": null,
+      "group": "ablation",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": true,
+        "width": 560,
+        "params_m": 90.73
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "fourier",
+      "v2_op_mode": "legacy",
+      "v2_geo_cap": true,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": true,
+        "steps": 10000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.962363,
+      "best_step": 2000,
+      "final_val": 1.982884,
+      "final_step": 10000,
+      "train_last200": 1.8502478949999999,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 1.8519,
+      "console_last_loss_step": 10000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 10000,
+      "n_val_points": 10,
+      "n_val_finite": 10,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": true,
+      "degenerate_reasons": [
+        "best_val 1.9624 > 1.9，val 全程接近 v≡0"
+      ]
+    },
+    "abl_p1_o1_g0": {
+      "run": "abl_p1_o1_g0",
+      "alias": null,
+      "group": "ablation",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": false,
+        "width": 560,
+        "params_m": 90.73
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "fourier",
+      "v2_op_mode": "bounded",
+      "v2_geo_cap": false,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": false,
+        "steps": 10000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.52672,
+      "best_step": 10000,
+      "final_val": 1.52672,
+      "final_step": 10000,
+      "train_last200": 0.98774431,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 0.9883,
+      "console_last_loss_step": 10000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 10000,
+      "n_val_points": 10,
+      "n_val_finite": 10,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": false,
+      "degenerate_reasons": []
+    },
+    "abl_p1_o1_g1": {
+      "run": "abl_p1_o1_g1",
+      "alias": null,
+      "group": "ablation",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": true,
+        "width": 560,
+        "params_m": 90.73
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "fourier",
+      "v2_op_mode": "bounded",
+      "v2_geo_cap": true,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": true,
+        "steps": 10000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.524731,
+      "best_step": 10000,
+      "final_val": 1.524731,
+      "final_step": 10000,
+      "train_last200": 0.987901805,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 0.9885,
+      "console_last_loss_step": 10000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 10000,
+      "n_val_points": 10,
+      "n_val_finite": 10,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": false,
+      "degenerate_reasons": []
+    },
+    "abl20_p0_o0_g1": {
+      "run": "abl20_p0_o0_g1",
+      "alias": null,
+      "group": "ext20",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": true,
+        "width": 560,
+        "params_m": 90.4
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "none",
+      "v2_op_mode": "legacy",
+      "v2_geo_cap": true,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "legacy",
+        "v2_geo_cap": true,
+        "steps": 20000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.885574,
+      "best_step": 8000,
+      "final_val": 2.003017,
+      "final_step": 20000,
+      "train_last200": 2.000996685,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 1.9989,
+      "console_last_loss_step": 20000,
+      "console_collapse_signal": true,
+      "console_collapse_reason": "console 最近 5 条 step 日志中 5 条 loss>1.9（最新 1.9989 @20000；loss.csv 未生成）",
+      "n_train_points": 20000,
+      "n_val_points": 20,
+      "n_val_finite": 20,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": true,
+      "collapse_reasons": [
+        "末200步 train loss 均值 2.0010 > 1.9"
+      ],
+      "degenerate": true,
+      "degenerate_reasons": [
+        "collapse==True：末200步 train loss 均值 2.0010 > 1.9"
+      ]
+    },
+    "abl20_p0_o1_g1": {
+      "run": "abl20_p0_o1_g1",
+      "alias": null,
+      "group": "ext20",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": true,
+        "width": 560,
+        "params_m": 90.4
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "none",
+      "v2_op_mode": "bounded",
+      "v2_geo_cap": true,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "none",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": true,
+        "steps": 20000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.112382,
+      "best_step": 20000,
+      "final_val": 1.112382,
+      "final_step": 20000,
+      "train_last200": 0.9852371099999999,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 0.9887,
+      "console_last_loss_step": 20000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 20000,
+      "n_val_points": 20,
+      "n_val_finite": 20,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": false,
+      "degenerate_reasons": []
+    },
+    "abl20_p1_o1_g0": {
+      "run": "abl20_p1_o1_g0",
+      "alias": null,
+      "group": "ext20",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": false,
+        "width": 560,
+        "params_m": 90.73
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "fourier",
+      "v2_op_mode": "bounded",
+      "v2_geo_cap": false,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": false,
+        "steps": 20000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.076545,
+      "best_step": 20000,
+      "final_val": 1.076545,
+      "final_step": 20000,
+      "train_last200": 0.9473218649999999,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 0.9504,
+      "console_last_loss_step": 20000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 20000,
+      "n_val_points": 20,
+      "n_val_finite": 20,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": false,
+      "degenerate_reasons": []
+    },
+    "abl20_p1_o1_g1": {
+      "run": "abl20_p1_o1_g1",
+      "alias": null,
+      "group": "ext20",
+      "status": "ok",
+      "pending_reasons": [],
+      "dir_exists": true,
+      "config": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": true,
+        "width": 560,
+        "params_m": 90.73
+      },
+      "config_source": "train_console.log",
+      "arm": "pi_v2a",
+      "v2_pos": "fourier",
+      "v2_op_mode": "bounded",
+      "v2_geo_cap": true,
+      "expected": {
+        "arm": "pi_v2a",
+        "v2_pos": "fourier",
+        "v2_op_mode": "bounded",
+        "v2_geo_cap": true,
+        "steps": 20000,
+        "width": null
+      },
+      "files": {
+        "train_console": true,
+        "loss_csv": true,
+        "val_loss_csv": true,
+        "model_pt": true,
+        "model_best_pt": true,
+        "ckpt_pt": true
+      },
+      "best_val": 1.076205,
+      "best_step": 20000,
+      "final_val": 1.076205,
+      "final_step": 20000,
+      "train_last200": 0.9475859449999998,
+      "train_last200_source": "loss.csv",
+      "train_window": 200,
+      "console_last_loss": 0.9507,
+      "console_last_loss_step": 20000,
+      "console_collapse_signal": false,
+      "console_collapse_reason": null,
+      "n_train_points": 20000,
+      "n_val_points": 20,
+      "n_val_finite": 20,
+      "val_has_nan": false,
+      "train_has_nan": false,
+      "collapse": false,
+      "collapse_reasons": [],
+      "degenerate": false,
+      "degenerate_reasons": []
+    }
+  },
+  "ablation_effects": {
+    "status": "ok",
+    "n_ok": 8,
+    "n_expected": 8,
+    "missing": [],
+    "reference_cell": "abl_p0_o0_g0",
+    "reference_best_val": 1.960381,
+    "values": {
+      "abl_p0_o0_g0": 1.960381,
+      "abl_p0_o0_g1": 1.651786,
+      "abl_p0_o1_g0": 1.494368,
+      "abl_p0_o1_g1": 1.495926,
+      "abl_p1_o0_g0": 1.820598,
+      "abl_p1_o0_g1": 1.962363,
+      "abl_p1_o1_g0": 1.52672,
+      "abl_p1_o1_g1": 1.524731
+    },
+    "cells": {
+      "abl_p0_o0_g0": {
+        "best_val": 1.960381,
+        "best_step": 3000,
+        "steps": 10000,
+        "budget_truncated": false,
+        "delta_vs_reference_cell": 0.0,
+        "delta_pct_vs_reference_cell": 0.0,
+        "status": "ok",
+        "collapse": true,
+        "collapse_reasons": [
+          "末200步 train loss 均值 2.0059 > 1.9"
+        ],
+        "degenerate": true,
+        "degenerate_reasons": [
+          "collapse==True：末200步 train loss 均值 2.0059 > 1.9",
+          "best_val 1.9604 > 1.9，val 全程接近 v≡0"
+        ],
+        "train_last200": 2.00594217,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 2.0032,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": true,
+        "console_collapse_reason": "console 最近 5 条 step 日志中 5 条 loss>1.9（最新 2.0032 @10000；loss.csv 未生成）"
+      },
+      "abl_p0_o0_g1": {
+        "best_val": 1.651786,
+        "best_step": 10000,
+        "steps": 10000,
+        "budget_truncated": true,
+        "delta_vs_reference_cell": -0.308595,
+        "delta_pct_vs_reference_cell": -15.7416,
+        "status": "ok",
+        "collapse": false,
+        "collapse_reasons": [],
+        "degenerate": false,
+        "degenerate_reasons": [],
+        "train_last200": 1.193477685,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 1.1759,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": false,
+        "console_collapse_reason": null
+      },
+      "abl_p0_o1_g0": {
+        "best_val": 1.494368,
+        "best_step": 10000,
+        "steps": 10000,
+        "budget_truncated": true,
+        "delta_vs_reference_cell": -0.466013,
+        "delta_pct_vs_reference_cell": -23.7716,
+        "status": "ok",
+        "collapse": false,
+        "collapse_reasons": [],
+        "degenerate": false,
+        "degenerate_reasons": [],
+        "train_last200": 1.031865415,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 1.0325,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": false,
+        "console_collapse_reason": null
+      },
+      "abl_p0_o1_g1": {
+        "best_val": 1.495926,
+        "best_step": 10000,
+        "steps": 10000,
+        "budget_truncated": true,
+        "delta_vs_reference_cell": -0.464455,
+        "delta_pct_vs_reference_cell": -23.6921,
+        "status": "ok",
+        "collapse": false,
+        "collapse_reasons": [],
+        "degenerate": false,
+        "degenerate_reasons": [],
+        "train_last200": 1.0337147450000002,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 1.0345,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": false,
+        "console_collapse_reason": null
+      },
+      "abl_p1_o0_g0": {
+        "best_val": 1.820598,
+        "best_step": 9000,
+        "steps": 10000,
+        "budget_truncated": false,
+        "delta_vs_reference_cell": -0.139783,
+        "delta_pct_vs_reference_cell": -7.1304,
+        "status": "ok",
+        "collapse": true,
+        "collapse_reasons": [
+          "末200步 train loss 均值 2.0060 > 1.9"
+        ],
+        "degenerate": true,
+        "degenerate_reasons": [
+          "collapse==True：末200步 train loss 均值 2.0060 > 1.9"
+        ],
+        "train_last200": 2.00604637,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 2.0034,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": true,
+        "console_collapse_reason": "console 最近 5 条 step 日志中 5 条 loss>1.9（最新 2.0034 @10000；loss.csv 未生成）"
+      },
+      "abl_p1_o0_g1": {
+        "best_val": 1.962363,
+        "best_step": 2000,
+        "steps": 10000,
+        "budget_truncated": false,
+        "delta_vs_reference_cell": 0.001982,
+        "delta_pct_vs_reference_cell": 0.1011,
+        "status": "ok",
+        "collapse": false,
+        "collapse_reasons": [],
+        "degenerate": true,
+        "degenerate_reasons": [
+          "best_val 1.9624 > 1.9，val 全程接近 v≡0"
+        ],
+        "train_last200": 1.8502478949999999,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 1.8519,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": false,
+        "console_collapse_reason": null
+      },
+      "abl_p1_o1_g0": {
+        "best_val": 1.52672,
+        "best_step": 10000,
+        "steps": 10000,
+        "budget_truncated": true,
+        "delta_vs_reference_cell": -0.433661,
+        "delta_pct_vs_reference_cell": -22.1213,
+        "status": "ok",
+        "collapse": false,
+        "collapse_reasons": [],
+        "degenerate": false,
+        "degenerate_reasons": [],
+        "train_last200": 0.98774431,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 0.9883,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": false,
+        "console_collapse_reason": null
+      },
+      "abl_p1_o1_g1": {
+        "best_val": 1.524731,
+        "best_step": 10000,
+        "steps": 10000,
+        "budget_truncated": true,
+        "delta_vs_reference_cell": -0.43565,
+        "delta_pct_vs_reference_cell": -22.2227,
+        "status": "ok",
+        "collapse": false,
+        "collapse_reasons": [],
+        "degenerate": false,
+        "degenerate_reasons": [],
+        "train_last200": 0.987901805,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 0.9885,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": false,
+        "console_collapse_reason": null
+      }
+    },
+    "collapse_cells": [
+      {
+        "best_val": 1.960381,
+        "best_step": 3000,
+        "steps": 10000,
+        "budget_truncated": false,
+        "delta_vs_reference_cell": 0.0,
+        "delta_pct_vs_reference_cell": 0.0,
+        "status": "ok",
+        "collapse": true,
+        "collapse_reasons": [
+          "末200步 train loss 均值 2.0059 > 1.9"
+        ],
+        "degenerate": true,
+        "degenerate_reasons": [
+          "collapse==True：末200步 train loss 均值 2.0059 > 1.9",
+          "best_val 1.9604 > 1.9，val 全程接近 v≡0"
+        ],
+        "train_last200": 2.00594217,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 2.0032,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": true,
+        "console_collapse_reason": "console 最近 5 条 step 日志中 5 条 loss>1.9（最新 2.0032 @10000；loss.csv 未生成）",
+        "run": "abl_p0_o0_g0"
+      },
+      {
+        "best_val": 1.820598,
+        "best_step": 9000,
+        "steps": 10000,
+        "budget_truncated": false,
+        "delta_vs_reference_cell": -0.139783,
+        "delta_pct_vs_reference_cell": -7.1304,
+        "status": "ok",
+        "collapse": true,
+        "collapse_reasons": [
+          "末200步 train loss 均值 2.0060 > 1.9"
+        ],
+        "degenerate": true,
+        "degenerate_reasons": [
+          "collapse==True：末200步 train loss 均值 2.0060 > 1.9"
+        ],
+        "train_last200": 2.00604637,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 2.0034,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": true,
+        "console_collapse_reason": "console 最近 5 条 step 日志中 5 条 loss>1.9（最新 2.0034 @10000；loss.csv 未生成）",
+        "run": "abl_p1_o0_g0"
+      }
+    ],
+    "degenerate_cells": [
+      {
+        "best_val": 1.960381,
+        "best_step": 3000,
+        "steps": 10000,
+        "budget_truncated": false,
+        "delta_vs_reference_cell": 0.0,
+        "delta_pct_vs_reference_cell": 0.0,
+        "status": "ok",
+        "collapse": true,
+        "collapse_reasons": [
+          "末200步 train loss 均值 2.0059 > 1.9"
+        ],
+        "degenerate": true,
+        "degenerate_reasons": [
+          "collapse==True：末200步 train loss 均值 2.0059 > 1.9",
+          "best_val 1.9604 > 1.9，val 全程接近 v≡0"
+        ],
+        "train_last200": 2.00594217,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 2.0032,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": true,
+        "console_collapse_reason": "console 最近 5 条 step 日志中 5 条 loss>1.9（最新 2.0032 @10000；loss.csv 未生成）",
+        "run": "abl_p0_o0_g0"
+      },
+      {
+        "best_val": 1.820598,
+        "best_step": 9000,
+        "steps": 10000,
+        "budget_truncated": false,
+        "delta_vs_reference_cell": -0.139783,
+        "delta_pct_vs_reference_cell": -7.1304,
+        "status": "ok",
+        "collapse": true,
+        "collapse_reasons": [
+          "末200步 train loss 均值 2.0060 > 1.9"
+        ],
+        "degenerate": true,
+        "degenerate_reasons": [
+          "collapse==True：末200步 train loss 均值 2.0060 > 1.9"
+        ],
+        "train_last200": 2.00604637,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 2.0034,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": true,
+        "console_collapse_reason": "console 最近 5 条 step 日志中 5 条 loss>1.9（最新 2.0034 @10000；loss.csv 未生成）",
+        "run": "abl_p1_o0_g0"
+      },
+      {
+        "best_val": 1.962363,
+        "best_step": 2000,
+        "steps": 10000,
+        "budget_truncated": false,
+        "delta_vs_reference_cell": 0.001982,
+        "delta_pct_vs_reference_cell": 0.1011,
+        "status": "ok",
+        "collapse": false,
+        "collapse_reasons": [],
+        "degenerate": true,
+        "degenerate_reasons": [
+          "best_val 1.9624 > 1.9，val 全程接近 v≡0"
+        ],
+        "train_last200": 1.8502478949999999,
+        "train_last200_source": "loss.csv",
+        "console_last_loss": 1.8519,
+        "console_last_loss_step": 10000,
+        "console_collapse_signal": false,
+        "console_collapse_reason": null,
+        "run": "abl_p1_o0_g1"
+      }
+    ],
+    "stable_subset": {
+      "status": "ok",
+      "stable_cells": [
+        "abl_p0_o0_g1",
+        "abl_p0_o1_g0",
+        "abl_p0_o1_g1",
+        "abl_p1_o1_g0",
+        "abl_p1_o1_g1"
+      ],
+      "n_stable": 5,
+      "n_total": 8,
+      "n_collapsed": 2,
+      "n_degenerate": 3,
+      "n_pending": 0,
+      "bounded_cells": [
+        "abl_p0_o1_g0",
+        "abl_p0_o1_g1",
+        "abl_p1_o1_g0",
+        "abl_p1_o1_g1"
+      ],
+      "n_bounded": 4,
+      "n_bounded_ok": 4,
+      "pos_effect_within_bounded": 0.030579,
+      "pos_effect_within_bounded_detail": {
+        "op_level": "bounded",
+        "baseline": "none",
+        "variant": "fourier",
+        "mean_baseline": 1.495147,
+        "mean_variant": 1.525726,
+        "effect": 0.030579,
+        "effect_pct_vs_reference_cell": 1.5598,
+        "n_baseline": 2,
+        "n_variant": 2,
+        "cells_baseline": [
+          "abl_p0_o1_g0",
+          "abl_p0_o1_g1"
+        ],
+        "cells_variant": [
+          "abl_p1_o1_g0",
+          "abl_p1_o1_g1"
+        ]
+      },
+      "geo_effect_within_bounded": -0.000215,
+      "geo_effect_within_bounded_detail": {
+        "op_level": "bounded",
+        "baseline": "off",
+        "variant": "cap",
+        "mean_baseline": 1.510544,
+        "mean_variant": 1.510328,
+        "effect": -0.000215,
+        "effect_pct_vs_reference_cell": -0.011,
+        "n_baseline": 2,
+        "n_variant": 2,
+        "cells_baseline": [
+          "abl_p0_o1_g0",
+          "abl_p1_o1_g0"
+        ],
+        "cells_variant": [
+          "abl_p0_o1_g1",
+          "abl_p1_o1_g1"
+        ]
+      },
+      "pos_x_geo_interaction_within_bounded": {
+        "rows": [
+          "none",
+          "fourier"
+        ],
+        "cols": [
+          "off",
+          "cap"
+        ],
+        "values": [
+          [
+            1.494368,
+            1.495926
+          ],
+          [
+            1.52672,
+            1.524731
+          ]
+        ],
+        "interaction_diff": -0.003547
+      },
+      "op_effect_among_stable_pairs": {
+        "pairs": [
+          {
+            "pos": "none",
+            "geo": "off",
+            "legacy_cell": "abl_p0_o0_g0",
+            "bounded_cell": "abl_p0_o1_g0",
+            "legacy_best_val": 1.960381,
+            "bounded_best_val": 1.494368,
+            "diff_bounded_minus_legacy": -0.466013,
+            "legacy_status": "ok",
+            "bounded_status": "ok",
+            "legacy_collapsed": true,
+            "bounded_collapsed": false,
+            "legacy_degenerate": true,
+            "bounded_degenerate": false,
+            "available": true,
+            "usable_for_quality": false
+          },
+          {
+            "pos": "none",
+            "geo": "cap",
+            "legacy_cell": "abl_p0_o0_g1",
+            "bounded_cell": "abl_p0_o1_g1",
+            "legacy_best_val": 1.651786,
+            "bounded_best_val": 1.495926,
+            "diff_bounded_minus_legacy": -0.15586,
+            "legacy_status": "ok",
+            "bounded_status": "ok",
+            "legacy_collapsed": false,
+            "bounded_collapsed": false,
+            "legacy_degenerate": false,
+            "bounded_degenerate": false,
+            "available": true,
+            "usable_for_quality": true
+          },
+          {
+            "pos": "fourier",
+            "geo": "off",
+            "legacy_cell": "abl_p1_o0_g0",
+            "bounded_cell": "abl_p1_o1_g0",
+            "legacy_best_val": 1.820598,
+            "bounded_best_val": 1.52672,
+            "diff_bounded_minus_legacy": -0.293878,
+            "legacy_status": "ok",
+            "bounded_status": "ok",
+            "legacy_collapsed": true,
+            "bounded_collapsed": false,
+            "legacy_degenerate": true,
+            "bounded_degenerate": false,
+            "available": true,
+            "usable_for_quality": false
+          },
+          {
+            "pos": "fourier",
+            "geo": "cap",
+            "legacy_cell": "abl_p1_o0_g1",
+            "bounded_cell": "abl_p1_o1_g1",
+            "legacy_best_val": 1.962363,
+            "bounded_best_val": 1.524731,
+            "diff_bounded_minus_legacy": -0.437632,
+            "legacy_status": "ok",
+            "bounded_status": "ok",
+            "legacy_collapsed": false,
+            "bounded_collapsed": false,
+            "legacy_degenerate": true,
+            "bounded_degenerate": false,
+            "available": true,
+            "usable_for_quality": false
+          }
+        ],
+        "diffs": [
+          -0.466013,
+          -0.15586,
+          -0.293878,
+          -0.437632
+        ],
+        "mean_diff": -0.338346,
+        "mean": -0.338346,
+        "mean_diff_excluding_collapsed": -0.15586,
+        "mean_stable": -0.15586,
+        "n_pairs": 4,
+        "n_available": 4,
+        "n_stable_pairs": 1,
+        "note": "legacy 若塌陷/退化，bounded−legacy 的差值包含防塌陷/防退化收益，不能当作纯算子质量差异。"
+      }
+    },
+    "main_effects": {
+      "pos": {
+        "baseline": "none",
+        "variant": "fourier",
+        "mean_baseline": 1.650615,
+        "mean_variant": 1.708603,
+        "effect": 0.057988,
+        "effect_pct_vs_reference_cell": 2.958,
+        "n_baseline": 4,
+        "n_variant": 4
+      },
+      "op": {
+        "baseline": "legacy",
+        "variant": "bounded",
+        "mean_baseline": 1.848782,
+        "mean_variant": 1.510436,
+        "effect": -0.338346,
+        "effect_pct_vs_reference_cell": -17.2592,
+        "n_baseline": 4,
+        "n_variant": 4
+      },
+      "geo": {
+        "baseline": "off",
+        "variant": "cap",
+        "mean_baseline": 1.700517,
+        "mean_variant": 1.658702,
+        "effect": -0.041815,
+        "effect_pct_vs_reference_cell": -2.133,
+        "n_baseline": 4,
+        "n_variant": 4
+      }
+    },
+    "interactions": {
+      "pos_x_op": {
+        "rows": [
+          "none",
+          "fourier"
+        ],
+        "cols": [
+          "legacy",
+          "bounded"
+        ],
+        "values": [
+          [
+            1.806083,
+            1.495147
+          ],
+          [
+            1.891481,
+            1.525726
+          ]
+        ],
+        "n": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "interaction_diff": -0.054819
+      },
+      "pos_x_geo": {
+        "rows": [
+          "none",
+          "fourier"
+        ],
+        "cols": [
+          "off",
+          "cap"
+        ],
+        "values": [
+          [
+            1.727374,
+            1.573856
+          ],
+          [
+            1.673659,
+            1.743547
+          ]
+        ],
+        "n": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "interaction_diff": 0.223406
+      },
+      "op_x_geo": {
+        "rows": [
+          "legacy",
+          "bounded"
+        ],
+        "cols": [
+          "off",
+          "cap"
+        ],
+        "values": [
+          [
+            1.890489,
+            1.807075
+          ],
+          [
+            1.510544,
+            1.510328
+          ]
+        ],
+        "n": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "interaction_diff": 0.083199
+      }
+    }
+  },
+  "ext20_effects": {
+    "status": "ok",
+    "n_ok": 5,
+    "n_expected": 5,
+    "missing": [],
+    "reference_cell": "scan_pi_op_20k",
+    "reference_best_val": 1.111663,
+    "cells": {
+      "scan_pi_op_20k": {
+        "best_val": 1.111663,
+        "best_step": 20000,
+        "status": "ok",
+        "collapse": false,
+        "degenerate": false,
+        "ten_k_cell": "abl_p0_o1_g0",
+        "ten_k_best_val": 1.494368,
+        "delta_vs_10k": -0.382705
+      },
+      "abl20_p0_o0_g1": {
+        "best_val": 1.885574,
+        "best_step": 8000,
+        "status": "ok",
+        "collapse": true,
+        "degenerate": true,
+        "ten_k_cell": "abl_p0_o0_g1",
+        "ten_k_best_val": 1.651786,
+        "delta_vs_10k": 0.233788
+      },
+      "abl20_p0_o1_g1": {
+        "best_val": 1.112382,
+        "best_step": 20000,
+        "status": "ok",
+        "collapse": false,
+        "degenerate": false,
+        "ten_k_cell": "abl_p0_o1_g1",
+        "ten_k_best_val": 1.495926,
+        "delta_vs_10k": -0.383544
+      },
+      "abl20_p1_o1_g0": {
+        "best_val": 1.076545,
+        "best_step": 20000,
+        "status": "ok",
+        "collapse": false,
+        "degenerate": false,
+        "ten_k_cell": "abl_p1_o1_g0",
+        "ten_k_best_val": 1.52672,
+        "delta_vs_10k": -0.450175
+      },
+      "abl20_p1_o1_g1": {
+        "best_val": 1.076205,
+        "best_step": 20000,
+        "status": "ok",
+        "collapse": false,
+        "degenerate": false,
+        "ten_k_cell": "abl_p1_o1_g1",
+        "ten_k_best_val": 1.524731,
+        "delta_vs_10k": -0.448526
+      }
+    },
+    "pos_bounded": {
+      "status": "ok",
+      "baseline": "none",
+      "variant": "fourier",
+      "mean_baseline": 1.112023,
+      "mean_variant": 1.076375,
+      "effect": -0.035648,
+      "effect_pct_vs_reference_cell": -3.2067,
+      "n_baseline": 2,
+      "n_variant": 2,
+      "cells_baseline": [
+        "scan_pi_op_20k",
+        "abl20_p0_o1_g1"
+      ],
+      "cells_variant": [
+        "abl20_p1_o1_g0",
+        "abl20_p1_o1_g1"
+      ]
+    },
+    "geo_bounded": {
+      "status": "ok",
+      "baseline": "off",
+      "variant": "cap",
+      "mean_baseline": 1.094104,
+      "mean_variant": 1.094294,
+      "effect": 0.000189,
+      "effect_pct_vs_reference_cell": 0.017,
+      "n_baseline": 2,
+      "n_variant": 2,
+      "cells_baseline": [
+        "scan_pi_op_20k",
+        "abl20_p1_o1_g0"
+      ],
+      "cells_variant": [
+        "abl20_p0_o1_g1",
+        "abl20_p1_o1_g1"
+      ]
+    },
+    "op_p0": {
+      "status": "ok",
+      "baseline": "legacy",
+      "variant": "bounded",
+      "mean_baseline": 1.885574,
+      "mean_variant": 1.111663,
+      "effect": -0.773911,
+      "effect_pct_vs_reference_cell": -69.6174,
+      "n_baseline": 1,
+      "n_variant": 1,
+      "cells_baseline": [
+        "abl20_p0_o0_g1"
+      ],
+      "cells_variant": [
+        "scan_pi_op_20k"
+      ]
+    },
+    "note": "单种子、20k cosine 复核；pos/geo 仅使用 op=bounded（p0_o1_g0=scan 也纳入 none/off 组），op 仅使用 p0（bounded vs legacy）；不用于替代 10k 全消融的统计功效。"
+  },
+  "warnings": [
+    "忽略的未登记目录：audit"
+  ],
+  "ignored_dirs": [
+    "audit"
+  ]
+}

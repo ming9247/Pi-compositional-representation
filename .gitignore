@@ -60,3 +60,9 @@ runs/**/*.tgz
 runs/**/*.zip
 runs/**/*.gz
 deploy/*.zip
+
+# ---- qwen15k 原图 / tar 分片（约 38 GB，绝不入库）----
+data/qwen_image/
+
+# ---- 分片下载临时文件（*.pp000 / *.pp001 ...）----
+**/*.pp[0-9][0-9][0-9]

@@ -1,0 +1,898 @@
+[
+  {
+    "file": "dit_ref_c0_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on a rock by the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 0,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c1_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman standing next to each other in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 1,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c2_s0.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 2,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c3_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is holding a sword in her hand, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 3,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c4_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on the ground by the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 4,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c5_s0.png",
+    "arm": "dit_ref",
+    "caption": "there are two asian women sitting on the ground in front of a gaze, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 5,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c6_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on a bed in a room, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 6,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c7_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 7,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c8_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting in the water with a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 8,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c9_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair sitting on the ground, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 9,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c10_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 10,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c11_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing next to a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 11,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c12_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are sitting next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 12,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c13_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair standing in a room, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 13,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c14_s0.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a woman with long hair and a crown on her head, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 14,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c15_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman standing next to each other in front of a tree, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 15,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c16_s0.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a couple of anime characters standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 16,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c17_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 17,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c18_s0.png",
+    "arm": "dit_ref",
+    "caption": "there are two people that are hugging each other in the woods, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 18,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c19_s0.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a couple of anime characters hugging each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 19,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c20_s0.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters standing next to each other in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 20,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c21_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a man with long hair standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 21,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c22_s0.png",
+    "arm": "dit_ref",
+    "caption": "there are two people that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 22,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c23_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on the ground with long hair, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 23,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c24_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 24,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c25_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 25,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c26_s0.png",
+    "arm": "dit_ref",
+    "caption": "there are two people standing next to each other in front of a window, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 26,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c27_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in the snow with a sword, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 27,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c28_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of a tree, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 28,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c29_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a group of people, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 29,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c30_s0.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters that are sitting next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 30,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c31_s0.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 31,
+    "seed": 0
+  },
+  {
+    "file": "dit_ref_c0_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on a rock by the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 0,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c1_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman standing next to each other in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 1,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c2_s1.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 2,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c3_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is holding a sword in her hand, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 3,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c4_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on the ground by the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 4,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c5_s1.png",
+    "arm": "dit_ref",
+    "caption": "there are two asian women sitting on the ground in front of a gaze, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 5,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c6_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on a bed in a room, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 6,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c7_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 7,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c8_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting in the water with a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 8,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c9_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair sitting on the ground, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 9,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c10_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 10,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c11_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing next to a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 11,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c12_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are sitting next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 12,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c13_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair standing in a room, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 13,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c14_s1.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a woman with long hair and a crown on her head, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 14,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c15_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman standing next to each other in front of a tree, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 15,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c16_s1.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a couple of anime characters standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 16,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c17_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 17,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c18_s1.png",
+    "arm": "dit_ref",
+    "caption": "there are two people that are hugging each other in the woods, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 18,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c19_s1.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a couple of anime characters hugging each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 19,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c20_s1.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters standing next to each other in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 20,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c21_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a man with long hair standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 21,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c22_s1.png",
+    "arm": "dit_ref",
+    "caption": "there are two people that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 22,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c23_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on the ground with long hair, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 23,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c24_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 24,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c25_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 25,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c26_s1.png",
+    "arm": "dit_ref",
+    "caption": "there are two people standing next to each other in front of a window, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 26,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c27_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in the snow with a sword, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 27,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c28_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of a tree, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 28,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c29_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a group of people, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 29,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c30_s1.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters that are sitting next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 30,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c31_s1.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 31,
+    "seed": 1
+  },
+  {
+    "file": "dit_ref_c0_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on a rock by the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 0,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c1_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman standing next to each other in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 1,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c2_s2.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 2,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c3_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is holding a sword in her hand, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 3,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c4_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on the ground by the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 4,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c5_s2.png",
+    "arm": "dit_ref",
+    "caption": "there are two asian women sitting on the ground in front of a gaze, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 5,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c6_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on a bed in a room, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 6,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c7_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 7,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c8_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting in the water with a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 8,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c9_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair sitting on the ground, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 9,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c10_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 10,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c11_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing next to a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 11,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c12_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are sitting next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 12,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c13_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair standing in a room, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 13,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c14_s2.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a woman with long hair and a crown on her head, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 14,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c15_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman standing next to each other in front of a tree, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 15,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c16_s2.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a couple of anime characters standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 16,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c17_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 17,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c18_s2.png",
+    "arm": "dit_ref",
+    "caption": "there are two people that are hugging each other in the woods, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 18,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c19_s2.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a couple of anime characters hugging each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 19,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c20_s2.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters standing next to each other in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 20,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c21_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a man with long hair standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 21,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c22_s2.png",
+    "arm": "dit_ref",
+    "caption": "there are two people that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 22,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c23_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on the ground with long hair, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 23,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c24_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 24,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c25_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 25,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c26_s2.png",
+    "arm": "dit_ref",
+    "caption": "there are two people standing next to each other in front of a window, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 26,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c27_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in the snow with a sword, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 27,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c28_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of a tree, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 28,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c29_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a group of people, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 29,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c30_s2.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters that are sitting next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 30,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c31_s2.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 31,
+    "seed": 2
+  },
+  {
+    "file": "dit_ref_c0_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on a rock by the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 0,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c1_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman standing next to each other in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 1,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c2_s3.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 2,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c3_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is holding a sword in her hand, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 3,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c4_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on the ground by the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 4,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c5_s3.png",
+    "arm": "dit_ref",
+    "caption": "there are two asian women sitting on the ground in front of a gaze, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 5,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c6_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on a bed in a room, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 6,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c7_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 7,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c8_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting in the water with a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 8,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c9_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair sitting on the ground, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 9,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c10_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 10,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c11_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing next to a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 11,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c12_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are sitting next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 12,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c13_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair standing in a room, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 13,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c14_s3.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a woman with long hair and a crown on her head, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 14,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c15_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman standing next to each other in front of a tree, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 15,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c16_s3.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a couple of anime characters standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 16,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c17_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman with long black hair standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 17,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c18_s3.png",
+    "arm": "dit_ref",
+    "caption": "there are two people that are hugging each other in the woods, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 18,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c19_s3.png",
+    "arm": "dit_ref",
+    "caption": "this is a picture of a couple of anime characters hugging each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 19,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c20_s3.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters standing next to each other in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 20,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c21_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a man with long hair standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 21,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c22_s3.png",
+    "arm": "dit_ref",
+    "caption": "there are two people that are standing next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 22,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c23_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is sitting on the ground with long hair, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 23,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c24_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 24,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c25_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 25,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c26_s3.png",
+    "arm": "dit_ref",
+    "caption": "there are two people standing next to each other in front of a window, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 26,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c27_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in the snow with a sword, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 27,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c28_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of a tree, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 28,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c29_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a woman that is standing in front of a group of people, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 29,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c30_s3.png",
+    "arm": "dit_ref",
+    "caption": "there are two anime characters that are sitting next to each other, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 30,
+    "seed": 3
+  },
+  {
+    "file": "dit_ref_c31_s3.png",
+    "arm": "dit_ref",
+    "caption": "there is a man and a woman that are hugging in front of a dragon, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 31,
+    "seed": 3
+  }
+]
