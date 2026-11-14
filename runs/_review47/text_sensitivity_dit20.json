@@ -1,0 +1,12 @@
+{
+ "correct": 1.068461298942566,
+ "shuffled": 1.088921308517456,
+ "null": 1.0802069902420044,
+ "shuffled_minus_correct": 0.020460009574890137,
+ "null_minus_correct": 0.011745691299438477,
+ "checkpoint": "runs\\_qwen15k\\scan_dit_ref_20k\\model_best.pt",
+ "run": "scan_dit_ref_20k (DiT w576)",
+ "val_split": "runs/real/qwen15k/split_v2.json:val (first 200)",
+ "seed": 20240101,
+ "protocol": "fixed noise/timestep, first 200 val, batch 200; correct vs shuffled-by-1 vs null_emb"
+}

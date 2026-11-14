@@ -1,0 +1,1493 @@
+{
+ "audited_at": "2026-11-14T02:14:35+08:00",
+ "n_runs": 14,
+ "n_complete": 14,
+ "n_collapse": 3,
+ "n_degenerate": 4,
+ "n_budget_truncated": 10,
+ "runs": {
+  "scan_pi_op_20k": {
+   "run": "scan_pi_op_20k",
+   "expected": {
+    "name": "scan_pi_op_20k",
+    "arm": "pi_v2a",
+    "steps": 20000,
+    "maxh": 4.0,
+    "v2_pos": "none",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": false,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 10930,
+    "loss.csv": 308905,
+    "val_loss.csv": 326,
+    "model.pt": 362599125,
+    "model_best.pt": 362600419,
+    "ckpt.pt": 1446719666
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "none",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": false,
+    "params_m": 90.4,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.40M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=none v2_op_mode=bounded v2_geo_cap=False",
+   "n_val_points": 20,
+   "val_first": [
+    1000,
+    1.963271
+   ],
+   "val_last": [
+    20000,
+    1.111663
+   ],
+   "n_val_finite": 20,
+   "val_has_nan": false,
+   "best_val": 1.111663,
+   "best_step": 20000,
+   "final_val": 1.111663,
+   "final_step": 20000,
+   "expected_val_points": 20,
+   "n_train_points": 20000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    20000,
+    0.951811
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 0.97804463,
+   "expected_train_points": 20000,
+   "model_best_meta": {
+    "best_val": 1.1116632566452027,
+    "best_step": 20000,
+    "steps_done": 20000,
+    "params": {
+     "steps": 20000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "none",
+     "v2_op_mode": "bounded",
+     "v2_geo_cap": false
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": true,
+   "val_still_decreasing_at_end": true,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": false,
+   "degenerate_reasons": [],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "scan_dit_ref_20k": {
+   "run": "scan_dit_ref_20k",
+   "expected": {
+    "name": "scan_dit_ref_20k",
+    "arm": "dit",
+    "steps": 20000,
+    "maxh": 4.0,
+    "v2_pos": "none",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": false,
+    "width": 576
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 10994,
+    "loss.csv": 308905,
+    "val_loss.csv": 326,
+    "model.pt": 358389944,
+    "model_best.pt": 358391063,
+    "ckpt.pt": 1429926293
+   },
+   "console_config": {
+    "arm": "dit",
+    "v2_pos": "none",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": false,
+    "params_m": 89.35,
+    "width": 576,
+    "depth": 12
+   },
+   "console_config_line": "arm=dit params=89.35M w576 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=none v2_op_mode=legacy v2_geo_cap=False",
+   "n_val_points": 20,
+   "val_first": [
+    1000,
+    1.963974
+   ],
+   "val_last": [
+    20000,
+    1.084222
+   ],
+   "n_val_finite": 20,
+   "val_has_nan": false,
+   "best_val": 1.084222,
+   "best_step": 20000,
+   "final_val": 1.084222,
+   "final_step": 20000,
+   "expected_val_points": 20,
+   "n_train_points": 20000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    20000,
+    0.917012
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 0.9449317500000001,
+   "expected_train_points": 20000,
+   "model_best_meta": {
+    "best_val": 1.0842223189671834,
+    "best_step": 20000,
+    "steps_done": 20000,
+    "params": {
+     "steps": 20000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 576,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "none",
+     "v2_op_mode": "legacy",
+     "v2_geo_cap": false
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": true,
+   "val_still_decreasing_at_end": true,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": false,
+   "degenerate_reasons": [],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl_p0_o0_g0": {
+   "run": "abl_p0_o0_g0",
+   "expected": {
+    "name": "abl_p0_o0_g0",
+    "arm": "pi_v2a",
+    "steps": 10000,
+    "maxh": 2.5,
+    "v2_pos": "none",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": false,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 5146,
+    "loss.csv": 148905,
+    "val_loss.csv": 166,
+    "model.pt": 362591277,
+    "model_best.pt": 362592451,
+    "ckpt.pt": 1446645162
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "none",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": false,
+    "params_m": 90.4,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.40M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=none v2_op_mode=legacy v2_geo_cap=False",
+   "n_val_points": 10,
+   "val_first": [
+    1000,
+    1.989092
+   ],
+   "val_last": [
+    10000,
+    2.0243
+   ],
+   "n_val_finite": 10,
+   "val_has_nan": false,
+   "best_val": 1.960381,
+   "best_step": 3000,
+   "final_val": 2.0243,
+   "final_step": 10000,
+   "expected_val_points": 10,
+   "n_train_points": 10000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    10000,
+    2.028538
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 2.00594217,
+   "expected_train_points": 10000,
+   "model_best_meta": {
+    "best_val": 1.960381134668986,
+    "best_step": 3000,
+    "steps_done": 3000,
+    "params": {
+     "steps": 10000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "none",
+     "v2_op_mode": "legacy",
+     "v2_geo_cap": false
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": false,
+   "val_still_decreasing_at_end": false,
+   "collapse": true,
+   "collapse_reasons": [
+    "末200 train loss 2.0059 > 1.9"
+   ],
+   "degenerate": true,
+   "degenerate_reasons": [
+    "末200 train loss 2.0059 > 1.9",
+    "best_val 1.9604 > 1.9"
+   ],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl_p0_o0_g1": {
+   "run": "abl_p0_o0_g1",
+   "expected": {
+    "name": "abl_p0_o0_g1",
+    "arm": "pi_v2a",
+    "steps": 10000,
+    "maxh": 2.5,
+    "v2_pos": "none",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": true,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 5746,
+    "loss.csv": 148905,
+    "val_loss.csv": 166,
+    "model.pt": 362591277,
+    "model_best.pt": 362592451,
+    "ckpt.pt": 1446645162
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "none",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": true,
+    "params_m": 90.4,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.40M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=none v2_op_mode=legacy v2_geo_cap=True",
+   "n_val_points": 10,
+   "val_first": [
+    1000,
+    1.993197
+   ],
+   "val_last": [
+    10000,
+    1.651786
+   ],
+   "n_val_finite": 10,
+   "val_has_nan": false,
+   "best_val": 1.651786,
+   "best_step": 10000,
+   "final_val": 1.651786,
+   "final_step": 10000,
+   "expected_val_points": 10,
+   "n_train_points": 10000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    10000,
+    1.039943
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 1.193477685,
+   "expected_train_points": 10000,
+   "model_best_meta": {
+    "best_val": 1.6517859506607055,
+    "best_step": 10000,
+    "steps_done": 10000,
+    "params": {
+     "steps": 10000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "none",
+     "v2_op_mode": "legacy",
+     "v2_geo_cap": true
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": true,
+   "val_still_decreasing_at_end": true,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": false,
+   "degenerate_reasons": [],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl_p0_o1_g0": {
+   "run": "abl_p0_o1_g0",
+   "expected": {
+    "name": "abl_p0_o1_g0",
+    "arm": "pi_v2a",
+    "steps": 10000,
+    "maxh": 2.5,
+    "v2_pos": "none",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": false,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 5852,
+    "loss.csv": 148905,
+    "val_loss.csv": 166,
+    "model.pt": 362599125,
+    "model_best.pt": 362600419,
+    "ckpt.pt": 1446679666
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "none",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": false,
+    "params_m": 90.4,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.40M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=none v2_op_mode=bounded v2_geo_cap=False",
+   "n_val_points": 10,
+   "val_first": [
+    1000,
+    1.963285
+   ],
+   "val_last": [
+    10000,
+    1.494368
+   ],
+   "n_val_finite": 10,
+   "val_has_nan": false,
+   "best_val": 1.494368,
+   "best_step": 10000,
+   "final_val": 1.494368,
+   "final_step": 10000,
+   "expected_val_points": 10,
+   "n_train_points": 10000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    10000,
+    0.983523
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 1.031865415,
+   "expected_train_points": 10000,
+   "model_best_meta": {
+    "best_val": 1.4943681735992431,
+    "best_step": 10000,
+    "steps_done": 10000,
+    "params": {
+     "steps": 10000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "none",
+     "v2_op_mode": "bounded",
+     "v2_geo_cap": false
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": true,
+   "val_still_decreasing_at_end": true,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": false,
+   "degenerate_reasons": [],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl_p0_o1_g1": {
+   "run": "abl_p0_o1_g1",
+   "expected": {
+    "name": "abl_p0_o1_g1",
+    "arm": "pi_v2a",
+    "steps": 10000,
+    "maxh": 2.5,
+    "v2_pos": "none",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": true,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 5848,
+    "loss.csv": 148905,
+    "val_loss.csv": 166,
+    "model.pt": 362599125,
+    "model_best.pt": 362600419,
+    "ckpt.pt": 1446679666
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "none",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": true,
+    "params_m": 90.4,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.40M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=none v2_op_mode=bounded v2_geo_cap=True",
+   "n_val_points": 10,
+   "val_first": [
+    1000,
+    1.963279
+   ],
+   "val_last": [
+    10000,
+    1.495926
+   ],
+   "n_val_finite": 10,
+   "val_has_nan": false,
+   "best_val": 1.495926,
+   "best_step": 10000,
+   "final_val": 1.495926,
+   "final_step": 10000,
+   "expected_val_points": 10,
+   "n_train_points": 10000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    10000,
+    0.985333
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 1.0337147450000002,
+   "expected_train_points": 10000,
+   "model_best_meta": {
+    "best_val": 1.4959260307947795,
+    "best_step": 10000,
+    "steps_done": 10000,
+    "params": {
+     "steps": 10000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "none",
+     "v2_op_mode": "bounded",
+     "v2_geo_cap": true
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": true,
+   "val_still_decreasing_at_end": true,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": false,
+   "degenerate_reasons": [],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl_p1_o0_g0": {
+   "run": "abl_p1_o0_g0",
+   "expected": {
+    "name": "abl_p1_o0_g0",
+    "arm": "pi_v2a",
+    "steps": 10000,
+    "maxh": 2.5,
+    "v2_pos": "fourier",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": false,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 5450,
+    "loss.csv": 148905,
+    "val_loss.csv": 166,
+    "model.pt": 363923305,
+    "model_best.pt": 363924499,
+    "ckpt.pt": 1451973526
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "fourier",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": false,
+    "params_m": 90.73,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.73M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=fourier v2_op_mode=legacy v2_geo_cap=False",
+   "n_val_points": 10,
+   "val_first": [
+    1000,
+    1.988608
+   ],
+   "val_last": [
+    10000,
+    1.844657
+   ],
+   "n_val_finite": 10,
+   "val_has_nan": false,
+   "best_val": 1.820598,
+   "best_step": 9000,
+   "final_val": 1.844657,
+   "final_step": 10000,
+   "expected_val_points": 10,
+   "n_train_points": 10000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    10000,
+    2.02866
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 2.00604637,
+   "expected_train_points": 10000,
+   "model_best_meta": {
+    "best_val": 1.8205975376764933,
+    "best_step": 9000,
+    "steps_done": 9000,
+    "params": {
+     "steps": 10000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "fourier",
+     "v2_op_mode": "legacy",
+     "v2_geo_cap": false
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": false,
+   "val_still_decreasing_at_end": false,
+   "collapse": true,
+   "collapse_reasons": [
+    "末200 train loss 2.0060 > 1.9"
+   ],
+   "degenerate": true,
+   "degenerate_reasons": [
+    "末200 train loss 2.0060 > 1.9"
+   ],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl_p1_o0_g1": {
+   "run": "abl_p1_o0_g1",
+   "expected": {
+    "name": "abl_p1_o0_g1",
+    "arm": "pi_v2a",
+    "steps": 10000,
+    "maxh": 2.5,
+    "v2_pos": "fourier",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": true,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 5048,
+    "loss.csv": 148905,
+    "val_loss.csv": 166,
+    "model.pt": 363923305,
+    "model_best.pt": 363924499,
+    "ckpt.pt": 1451973526
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "fourier",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": true,
+    "params_m": 90.73,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.73M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=fourier v2_op_mode=legacy v2_geo_cap=True",
+   "n_val_points": 10,
+   "val_first": [
+    1000,
+    1.989841
+   ],
+   "val_last": [
+    10000,
+    1.982884
+   ],
+   "n_val_finite": 10,
+   "val_has_nan": false,
+   "best_val": 1.962363,
+   "best_step": 2000,
+   "final_val": 1.982884,
+   "final_step": 10000,
+   "expected_val_points": 10,
+   "n_train_points": 10000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    10000,
+    1.899282
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 1.8502478949999999,
+   "expected_train_points": 10000,
+   "model_best_meta": {
+    "best_val": 1.9623625291188558,
+    "best_step": 2000,
+    "steps_done": 2000,
+    "params": {
+     "steps": 10000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "fourier",
+     "v2_op_mode": "legacy",
+     "v2_geo_cap": true
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": false,
+   "val_still_decreasing_at_end": false,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": true,
+   "degenerate_reasons": [
+    "best_val 1.9624 > 1.9"
+   ],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl_p1_o1_g0": {
+   "run": "abl_p1_o1_g0",
+   "expected": {
+    "name": "abl_p1_o1_g0",
+    "arm": "pi_v2a",
+    "steps": 10000,
+    "maxh": 2.5,
+    "v2_pos": "fourier",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": false,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 5858,
+    "loss.csv": 148905,
+    "val_loss.csv": 166,
+    "model.pt": 363931153,
+    "model_best.pt": 363932467,
+    "ckpt.pt": 1452008030
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "fourier",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": false,
+    "params_m": 90.73,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.73M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=fourier v2_op_mode=bounded v2_geo_cap=False",
+   "n_val_points": 10,
+   "val_first": [
+    1000,
+    1.96357
+   ],
+   "val_last": [
+    10000,
+    1.52672
+   ],
+   "n_val_finite": 10,
+   "val_has_nan": false,
+   "best_val": 1.52672,
+   "best_step": 10000,
+   "final_val": 1.52672,
+   "final_step": 10000,
+   "expected_val_points": 10,
+   "n_train_points": 10000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    10000,
+    0.943953
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 0.98774431,
+   "expected_train_points": 10000,
+   "model_best_meta": {
+    "best_val": 1.526720014254252,
+    "best_step": 10000,
+    "steps_done": 10000,
+    "params": {
+     "steps": 10000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "fourier",
+     "v2_op_mode": "bounded",
+     "v2_geo_cap": false
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": true,
+   "val_still_decreasing_at_end": true,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": false,
+   "degenerate_reasons": [],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl_p1_o1_g1": {
+   "run": "abl_p1_o1_g1",
+   "expected": {
+    "name": "abl_p1_o1_g1",
+    "arm": "pi_v2a",
+    "steps": 10000,
+    "maxh": 2.5,
+    "v2_pos": "fourier",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": true,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 5858,
+    "loss.csv": 148905,
+    "val_loss.csv": 166,
+    "model.pt": 363931153,
+    "model_best.pt": 363932467,
+    "ckpt.pt": 1452008030
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "fourier",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": true,
+    "params_m": 90.73,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.73M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=fourier v2_op_mode=bounded v2_geo_cap=True",
+   "n_val_points": 10,
+   "val_first": [
+    1000,
+    1.963571
+   ],
+   "val_last": [
+    10000,
+    1.524731
+   ],
+   "n_val_finite": 10,
+   "val_has_nan": false,
+   "best_val": 1.524731,
+   "best_step": 10000,
+   "final_val": 1.524731,
+   "final_step": 10000,
+   "expected_val_points": 10,
+   "n_train_points": 10000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    10000,
+    0.9441
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 0.987901805,
+   "expected_train_points": 10000,
+   "model_best_meta": {
+    "best_val": 1.524731466293335,
+    "best_step": 10000,
+    "steps_done": 10000,
+    "params": {
+     "steps": 10000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "fourier",
+     "v2_op_mode": "bounded",
+     "v2_geo_cap": true
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": true,
+   "val_still_decreasing_at_end": true,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": false,
+   "degenerate_reasons": [],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl20_p0_o0_g1": {
+   "run": "abl20_p0_o0_g1",
+   "expected": {
+    "name": "abl20_p0_o0_g1",
+    "arm": "pi_v2a",
+    "steps": 20000,
+    "maxh": 4.0,
+    "v2_pos": "none",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": true,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 9412,
+    "loss.csv": 308905,
+    "val_loss.csv": 326,
+    "model.pt": 362591277,
+    "model_best.pt": 362592451,
+    "ckpt.pt": 1446685162
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "none",
+    "v2_op_mode": "legacy",
+    "v2_geo_cap": true,
+    "params_m": 90.4,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.40M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=none v2_op_mode=legacy v2_geo_cap=True",
+   "n_val_points": 20,
+   "val_first": [
+    1000,
+    1.992312
+   ],
+   "val_last": [
+    20000,
+    2.003017
+   ],
+   "n_val_finite": 20,
+   "val_has_nan": false,
+   "best_val": 1.885574,
+   "best_step": 8000,
+   "final_val": 2.003017,
+   "final_step": 20000,
+   "expected_val_points": 20,
+   "n_train_points": 20000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    20000,
+    2.024042
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 2.000996685,
+   "expected_train_points": 20000,
+   "model_best_meta": {
+    "best_val": 1.885573607444763,
+    "best_step": 8000,
+    "steps_done": 8000,
+    "params": {
+     "steps": 20000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "none",
+     "v2_op_mode": "legacy",
+     "v2_geo_cap": true
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": false,
+   "val_still_decreasing_at_end": false,
+   "collapse": true,
+   "collapse_reasons": [
+    "末200 train loss 2.0010 > 1.9"
+   ],
+   "degenerate": true,
+   "degenerate_reasons": [
+    "末200 train loss 2.0010 > 1.9"
+   ],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl20_p0_o1_g1": {
+   "run": "abl20_p0_o1_g1",
+   "expected": {
+    "name": "abl20_p0_o1_g1",
+    "arm": "pi_v2a",
+    "steps": 20000,
+    "maxh": 4.0,
+    "v2_pos": "none",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": true,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 10938,
+    "loss.csv": 308905,
+    "val_loss.csv": 326,
+    "model.pt": 362599125,
+    "model_best.pt": 362600419,
+    "ckpt.pt": 1446719666
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "none",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": true,
+    "params_m": 90.4,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.40M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=none v2_op_mode=bounded v2_geo_cap=True",
+   "n_val_points": 20,
+   "val_first": [
+    1000,
+    1.96326
+   ],
+   "val_last": [
+    20000,
+    1.112382
+   ],
+   "n_val_finite": 20,
+   "val_has_nan": false,
+   "best_val": 1.112382,
+   "best_step": 20000,
+   "final_val": 1.112382,
+   "final_step": 20000,
+   "expected_val_points": 20,
+   "n_train_points": 20000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    20000,
+    0.958694
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 0.9852371099999999,
+   "expected_train_points": 20000,
+   "model_best_meta": {
+    "best_val": 1.1123820343017579,
+    "best_step": 20000,
+    "steps_done": 20000,
+    "params": {
+     "steps": 20000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "none",
+     "v2_op_mode": "bounded",
+     "v2_geo_cap": true
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": true,
+   "val_still_decreasing_at_end": true,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": false,
+   "degenerate_reasons": [],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl20_p1_o1_g0": {
+   "run": "abl20_p1_o1_g0",
+   "expected": {
+    "name": "abl20_p1_o1_g0",
+    "arm": "pi_v2a",
+    "steps": 20000,
+    "maxh": 4.0,
+    "v2_pos": "fourier",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": false,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 10942,
+    "loss.csv": 308905,
+    "val_loss.csv": 326,
+    "model.pt": 363931153,
+    "model_best.pt": 363932467,
+    "ckpt.pt": 1452048030
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "fourier",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": false,
+    "params_m": 90.73,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.73M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=fourier v2_op_mode=bounded v2_geo_cap=False",
+   "n_val_points": 20,
+   "val_first": [
+    1000,
+    1.963563
+   ],
+   "val_last": [
+    20000,
+    1.076545
+   ],
+   "n_val_finite": 20,
+   "val_has_nan": false,
+   "best_val": 1.076545,
+   "best_step": 20000,
+   "final_val": 1.076545,
+   "final_step": 20000,
+   "expected_val_points": 20,
+   "n_train_points": 20000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    20000,
+    0.938077
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 0.9473218649999999,
+   "expected_train_points": 20000,
+   "model_best_meta": {
+    "best_val": 1.0765451828638712,
+    "best_step": 20000,
+    "steps_done": 20000,
+    "params": {
+     "steps": 20000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "fourier",
+     "v2_op_mode": "bounded",
+     "v2_geo_cap": false
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": true,
+   "val_still_decreasing_at_end": true,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": false,
+   "degenerate_reasons": [],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  },
+  "abl20_p1_o1_g1": {
+   "run": "abl20_p1_o1_g1",
+   "expected": {
+    "name": "abl20_p1_o1_g1",
+    "arm": "pi_v2a",
+    "steps": 20000,
+    "maxh": 4.0,
+    "v2_pos": "fourier",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": true,
+    "width": 560
+   },
+   "dir_exists": true,
+   "files": {
+    "train_console.log": true,
+    "loss.csv": true,
+    "val_loss.csv": true,
+    "model.pt": true,
+    "model_best.pt": true,
+    "ckpt.pt": true
+   },
+   "file_sizes": {
+    "train_console.log": 10938,
+    "loss.csv": 308905,
+    "val_loss.csv": 326,
+    "model.pt": 363931153,
+    "model_best.pt": 363932467,
+    "ckpt.pt": 1452048030
+   },
+   "console_config": {
+    "arm": "pi_v2a",
+    "v2_pos": "fourier",
+    "v2_op_mode": "bounded",
+    "v2_geo_cap": true,
+    "params_m": 90.73,
+    "width": 560,
+    "depth": 12
+   },
+   "console_config_line": "arm=pi_v2a params=90.73M w560 L12 text=npz(dim768,len77) aux=- pcgrad=False compile=False ema_every=10 td=0.1 v2_pos=fourier v2_op_mode=bounded v2_geo_cap=True",
+   "n_val_points": 20,
+   "val_first": [
+    1000,
+    1.963557
+   ],
+   "val_last": [
+    20000,
+    1.076205
+   ],
+   "n_val_finite": 20,
+   "val_has_nan": false,
+   "best_val": 1.076205,
+   "best_step": 20000,
+   "final_val": 1.076205,
+   "final_step": 20000,
+   "expected_val_points": 20,
+   "n_train_points": 20000,
+   "loss_first": [
+    1,
+    1.956933
+   ],
+   "loss_last": [
+    20000,
+    0.938248
+   ],
+   "train_has_nan": false,
+   "train_window": 200,
+   "train_last200": 0.9475859449999998,
+   "expected_train_points": 20000,
+   "model_best_meta": {
+    "best_val": 1.0762047023773194,
+    "best_step": 20000,
+    "steps_done": 20000,
+    "params": {
+     "steps": 20000,
+     "val_every": 1000,
+     "seed": 0,
+     "width": 560,
+     "depth": 12,
+     "heads": 8,
+     "batch": 32,
+     "lr": 0.0001,
+     "text_dropout": 0.1,
+     "ema_decay": 0.999,
+     "ema_every": 10,
+     "v2_pos": "fourier",
+     "v2_op_mode": "bounded",
+     "v2_geo_cap": true
+    }
+   },
+   "result": "RESULT: OK",
+   "budget_truncated": true,
+   "val_still_decreasing_at_end": true,
+   "collapse": false,
+   "collapse_reasons": [],
+   "degenerate": false,
+   "degenerate_reasons": [],
+   "config_mismatches": [],
+   "problems": [],
+   "complete": true
+  }
+ },
+ "summary_report": {
+  "path": "D:\\Pi\\runs\\_qwen15k\\report\\summary.json",
+  "exists": true,
+  "generated_at": "2026-11-14T02:13:10+08:00",
+  "warnings": [
+   "忽略的未登记目录：audit"
+  ],
+  "groups": {
+   "scan": {
+    "expected": [
+     "scan_pi_op_20k",
+     "scan_dit_ref_20k"
+    ],
+    "ok": [
+     "scan_pi_op_20k",
+     "scan_dit_ref_20k"
+    ],
+    "pending": [],
+    "n_expected": 2
+   },
+   "ablation": {
+    "expected": [
+     "abl_p0_o0_g0",
+     "abl_p0_o0_g1",
+     "abl_p0_o1_g0",
+     "abl_p0_o1_g1",
+     "abl_p1_o0_g0",
+     "abl_p1_o0_g1",
+     "abl_p1_o1_g0",
+     "abl_p1_o1_g1"
+    ],
+    "ok": [
+     "abl_p0_o0_g0",
+     "abl_p0_o0_g1",
+     "abl_p0_o1_g0",
+     "abl_p0_o1_g1",
+     "abl_p1_o0_g0",
+     "abl_p1_o0_g1",
+     "abl_p1_o1_g0",
+     "abl_p1_o1_g1"
+    ],
+    "pending": [],
+    "n_expected": 8
+   },
+   "ext20": {
+    "expected": [
+     "scan_pi_op_20k",
+     "abl20_p0_o0_g1",
+     "abl20_p0_o1_g1",
+     "abl20_p1_o1_g0",
+     "abl20_p1_o1_g1"
+    ],
+    "ok": [
+     "scan_pi_op_20k",
+     "abl20_p0_o0_g1",
+     "abl20_p0_o1_g1",
+     "abl20_p1_o1_g0",
+     "abl20_p1_o1_g1"
+    ],
+    "pending": [],
+    "n_expected": 5
+   }
+  },
+  "record_mismatches": [],
+  "n_mismatches": 0,
+  "latest_model_pt_mtime": "2026-11-14T02:12:59",
+  "stale_possible": false
+ }
+}

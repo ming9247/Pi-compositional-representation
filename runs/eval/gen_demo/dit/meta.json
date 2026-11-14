@@ -1,0 +1,44 @@
+[
+  {
+    "file": "dit_c0_s0_0.png",
+    "arm": "dit",
+    "caption": "there is a woman that is standing in the middle of a forest, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 0,
+    "seed": 0
+  },
+  {
+    "file": "dit_c0_s1_0.png",
+    "arm": "dit",
+    "caption": "there is a woman that is standing in the middle of a forest, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 0,
+    "seed": 1
+  },
+  {
+    "file": "dit_c1_s0_0.png",
+    "arm": "dit",
+    "caption": "there is a woman that is standing in a field of flowers, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 1,
+    "seed": 0
+  },
+  {
+    "file": "dit_c1_s1_0.png",
+    "arm": "dit",
+    "caption": "there is a woman that is standing in a field of flowers, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 1,
+    "seed": 1
+  },
+  {
+    "file": "dit_c2_s0_0.png",
+    "arm": "dit",
+    "caption": "there is a man and a woman that are standing in the woods, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 2,
+    "seed": 0
+  },
+  {
+    "file": "dit_c2_s1_0.png",
+    "arm": "dit",
+    "caption": "there is a man and a woman that are standing in the woods, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 2,
+    "seed": 1
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "file": "dit_c0_s0_0.png",
+    "arm": "dit",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "cap_idx": 0,
+    "seed": 0
+  },
+  {
+    "file": "dit_c0_s1_0.png",
+    "arm": "dit",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "cap_idx": 0,
+    "seed": 1
+  },
+  {
+    "file": "dit_c0_s2_0.png",
+    "arm": "dit",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "cap_idx": 0,
+    "seed": 2
+  }
+]

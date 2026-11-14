@@ -1,0 +1,170 @@
+[
+  {
+    "file": "dit_s0_c0_s0_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is standing in the middle of a forest, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 0,
+    "seed": 0
+  },
+  {
+    "file": "dit_s0_c0_s1_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is standing in the middle of a forest, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 0,
+    "seed": 1
+  },
+  {
+    "file": "dit_s0_c0_s2_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is standing in the middle of a forest, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 0,
+    "seed": 2
+  },
+  {
+    "file": "dit_s0_c0_s3_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is standing in the middle of a forest, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 0,
+    "seed": 3
+  },
+  {
+    "file": "dit_s0_c1_s0_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is sitting on the ground with a sword, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 1,
+    "seed": 0
+  },
+  {
+    "file": "dit_s0_c1_s1_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is sitting on the ground with a sword, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 1,
+    "seed": 1
+  },
+  {
+    "file": "dit_s0_c1_s2_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is sitting on the ground with a sword, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 1,
+    "seed": 2
+  },
+  {
+    "file": "dit_s0_c1_s3_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is sitting on the ground with a sword, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 1,
+    "seed": 3
+  },
+  {
+    "file": "dit_s0_c2_s0_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is standing on a boat in the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 2,
+    "seed": 0
+  },
+  {
+    "file": "dit_s0_c2_s1_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is standing on a boat in the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 2,
+    "seed": 1
+  },
+  {
+    "file": "dit_s0_c2_s2_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is standing on a boat in the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 2,
+    "seed": 2
+  },
+  {
+    "file": "dit_s0_c2_s3_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman that is standing on a boat in the water, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 2,
+    "seed": 3
+  },
+  {
+    "file": "dit_s0_c3_s0_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman in a white dress standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 3,
+    "seed": 0
+  },
+  {
+    "file": "dit_s0_c3_s1_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman in a white dress standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 3,
+    "seed": 1
+  },
+  {
+    "file": "dit_s0_c3_s2_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman in a white dress standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 3,
+    "seed": 2
+  },
+  {
+    "file": "dit_s0_c3_s3_0.png",
+    "arm": "dit_s0",
+    "caption": "there is a woman in a white dress standing in front of a building, traditional Chinese guofeng style, intricate hanfu, highly detailed",
+    "cap_idx": 3,
+    "seed": 3
+  },
+  {
+    "file": "dit_s0_c4_s0_0.png",
+    "arm": "dit_s0",
+    "caption": "an old fisherman wearing a straw hat rows a small boat on a misty lake, traditional Chinese guofeng ink painting style, highly detailed",
+    "cap_idx": 4,
+    "seed": 0
+  },
+  {
+    "file": "dit_s0_c4_s1_0.png",
+    "arm": "dit_s0",
+    "caption": "an old fisherman wearing a straw hat rows a small boat on a misty lake, traditional Chinese guofeng ink painting style, highly detailed",
+    "cap_idx": 4,
+    "seed": 1
+  },
+  {
+    "file": "dit_s0_c4_s2_0.png",
+    "arm": "dit_s0",
+    "caption": "an old fisherman wearing a straw hat rows a small boat on a misty lake, traditional Chinese guofeng ink painting style, highly detailed",
+    "cap_idx": 4,
+    "seed": 2
+  },
+  {
+    "file": "dit_s0_c4_s3_0.png",
+    "arm": "dit_s0",
+    "caption": "an old fisherman wearing a straw hat rows a small boat on a misty lake, traditional Chinese guofeng ink painting style, highly detailed",
+    "cap_idx": 4,
+    "seed": 3
+  },
+  {
+    "file": "dit_s0_c5_s0_0.png",
+    "arm": "dit_s0",
+    "caption": "a jade dragon coiled around a snow-covered pine tree, traditional Chinese guofeng style, intricate scales, highly detailed",
+    "cap_idx": 5,
+    "seed": 0
+  },
+  {
+    "file": "dit_s0_c5_s1_0.png",
+    "arm": "dit_s0",
+    "caption": "a jade dragon coiled around a snow-covered pine tree, traditional Chinese guofeng style, intricate scales, highly detailed",
+    "cap_idx": 5,
+    "seed": 1
+  },
+  {
+    "file": "dit_s0_c5_s2_0.png",
+    "arm": "dit_s0",
+    "caption": "a jade dragon coiled around a snow-covered pine tree, traditional Chinese guofeng style, intricate scales, highly detailed",
+    "cap_idx": 5,
+    "seed": 2
+  },
+  {
+    "file": "dit_s0_c5_s3_0.png",
+    "arm": "dit_s0",
+    "caption": "a jade dragon coiled around a snow-covered pine tree, traditional Chinese guofeng style, intricate scales, highly detailed",
+    "cap_idx": 5,
+    "seed": 3
+  }
+]

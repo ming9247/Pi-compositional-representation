@@ -1,0 +1,30 @@
+[
+  {
+    "file": "pi_c0_s0_0.png",
+    "arm": "pi",
+    "caption": "A man sitting in a bar, holding a drink with a bird perched on his shoulder.",
+    "cap_idx": 0,
+    "seed": 0
+  },
+  {
+    "file": "pi_c1_s0_0.png",
+    "arm": "pi",
+    "caption": "A warrior holding a curved sword with intricate tattoos on his body.",
+    "cap_idx": 1,
+    "seed": 0
+  },
+  {
+    "file": "pi_c2_s0_0.png",
+    "arm": "pi",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "cap_idx": 2,
+    "seed": 0
+  },
+  {
+    "file": "pi_c3_s0_0.png",
+    "arm": "pi",
+    "caption": "Mushrooms in a forest, serene and mysterious.",
+    "cap_idx": 3,
+    "seed": 0
+  }
+]
