@@ -27,7 +27,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, r"D:\Pi")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 from pi.models.patch_ae_256 import PatchAE256, PatchAE256Config, gradient_loss  # noqa: E402
 from pi.utils.common import set_seed  # noqa: E402
 

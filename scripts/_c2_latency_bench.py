@@ -16,7 +16,8 @@ from dataclasses import asdict, fields, is_dataclass
 import numpy as np
 import torch
 
-sys.path.insert(0, r"D:\Pi")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 
 
 def clean(sd):

@@ -17,7 +17,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, r"D:\Pi")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 from pi.models.gaussian_tokenizer import (  # noqa: E402
     GaussTokenConfig, GaussTokenizer, gradient_loss,
 )
