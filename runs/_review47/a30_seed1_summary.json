@@ -1,0 +1,97 @@
+{
+  "task": "task-8 A-min 30k seed1 replication (qwen15k, A gate GRAY follow-up)",
+  "spec": "docs/47 §4.2 step 2 A-gate GRAY follow-up (add seed only, no 40k, no extra steps)",
+  "generated_at": "2026-11-14T23:41:00+08:00",
+  "queue": {
+    "script": "scripts/_qwen15k_a30_seed1_queue.ps1",
+    "status_log": "runs/_qwen15k/queue_status_a30_seed1.log",
+    "start": "2026-11-14 21:30:12",
+    "end": "2026-11-14 23:40:12",
+    "wall_hours": 2.1667,
+    "runs_total": 2,
+    "runs_ok": 2,
+    "failures": [],
+    "skips": [],
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU 8GB, sequential single-GPU"
+  },
+  "protocol": {
+    "steps": 30000,
+    "schedule": "cosine",
+    "from_scratch": true,
+    "batch": 32,
+    "lr": 0.0001,
+    "depth": 12,
+    "heads": 8,
+    "width": 560,
+    "text_dropout": 0.1,
+    "val_every": 1000,
+    "val_batch": 32,
+    "save_best": true,
+    "ema_decay": 0.999,
+    "ema_every": 10,
+    "seed": 1,
+    "max_hours": 3
+  },
+  "runs": {
+    "fourier_bounded_off": [
+      {"run": "a30_p1_o1_g0", "seed": 0, "best_val": 0.978758, "best_step": 30000, "last_val": 0.978758, "n_vals": 30, "collapsed": false, "val_loss_csv": "runs/_qwen15k/a30_p1_o1_g0/val_loss.csv"},
+      {"run": "a30_p1_o1_g0_seed1", "seed": 1, "best_val": 0.979760, "best_step": 30000, "last_val": 0.979760, "n_vals": 30, "collapsed": false, "val_loss_csv": "runs/_qwen15k/a30_p1_o1_g0_seed1/val_loss.csv"}
+    ],
+    "none_bounded_off": [
+      {"run": "a30_p0_o1_g0", "seed": 0, "best_val": 1.002845, "best_step": 30000, "last_val": 1.002845, "n_vals": 30, "collapsed": false, "val_loss_csv": "runs/_qwen15k/a30_p0_o1_g0/val_loss.csv"},
+      {"run": "a30_p0_o1_g0_seed1", "seed": 1, "best_val": 1.005010, "best_step": 30000, "last_val": 1.005010, "n_vals": 30, "collapsed": false, "val_loss_csv": "runs/_qwen15k/a30_p0_o1_g0_seed1/val_loss.csv"}
+    ],
+    "dit_ref_w576": [
+      {"run": "a30_dit_ref", "seed": 0, "best_val": 0.977801, "best_step": 30000, "last_val": 0.977801, "n_vals": 30, "collapsed": false, "val_loss_csv": "runs/_qwen15k/a30_dit_ref/val_loss.csv"}
+    ]
+  },
+  "stats_2seed": {
+    "none_bounded_off": {"n": 2, "values": [1.002845, 1.005010], "mean_best_val": 1.0039275, "sd_sample": 0.0015309, "sd_population": 0.0010825},
+    "fourier_bounded_off": {"n": 2, "values": [0.978758, 0.979760], "mean_best_val": 0.9792590, "sd_sample": 0.0007085, "sd_population": 0.0005010},
+    "dit_ref_w576": {"n": 1, "mean_best_val": 0.977801}
+  },
+  "gate_a_2seed": {
+    "delta30_2seed": 0.0246685,
+    "delta20": 0.030625,
+    "delta30_over_delta20": 0.8055,
+    "freeze_threshold_max_0.015_0.5delta20": 0.0153125,
+    "pass_threshold_max_0.025_0.8delta20": 0.025,
+    "paired_diffs_none_minus_fourier": [0.024087, 0.025250],
+    "same_sign": true,
+    "sd_max": 0.0015309,
+    "two_times_sd_max": 0.0030618,
+    "delta_ge_2sd": true,
+    "mean_pi_best": 0.9915933,
+    "dit_best": 0.977801,
+    "mean_pi_minus_dit": 0.0137922,
+    "stop_line_dit_plus_0.02": 0.997801,
+    "fourier_mean_minus_dit": 0.0014580,
+    "fourier_le_dit_plus_0.005": true,
+    "stop_triggered": false,
+    "freeze_triggered": false,
+    "pass_numeric_condition": false,
+    "pass_all_conditions": false,
+    "gray_numeric_zone": true,
+    "verdict": "GRAY",
+    "decision_trace": [
+      "STOP: 无塌陷，mean(π_best)=0.9915933 <= DiT+0.02=0.997801 -> 不触发",
+      "FREEZE: Δ30_2seed=0.0246685 >= max(0.015, 0.5×Δ20=0.0153125) 且两 seed 同向 -> 不触发",
+      "PASS: Δ30_2seed=0.0246685 < max(0.025, 0.8×Δ20=0.0245)=0.025（差 0.0003315）-> 不满足数值门槛（其余条件 2×SD、同号、π_fourier≤DiT+0.005、无坍塌均满足）",
+      "GRAY: 0.0153125 <= Δ30_2seed=0.0246685 < 0.025，落入数值灰区 -> GRAY"
+    ]
+  },
+  "recommendation": {
+    "run_40k": false,
+    "reason_40k": "GRAY 不授权 40k；补 seed 后方向已一致，40k 不是唯一区分 B1 与噪声的实验。",
+    "freeze_b1": true,
+    "keep_b2": true,
+    "next_step": "冻结 B1（保留 B2），转 C2 重建 Go/No-Go 规划（K=256 PSNR≥30 dB、率失真优于 patch AE、解码<20ms）"
+  },
+  "collapse_check": {
+    "all_no_nan_inf": true,
+    "all_best_step_is_30000": true,
+    "all_val_curves_strictly_monotonic_decreasing": true,
+    "all_result_ok": true,
+    "collapsed_runs": []
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "task": "task-7 A-min 30k (qwen15k)",
+  "spec": "docs/47 §4.2 step 2",
+  "generated_at": "2026-11-14T21:29:00+08:00",
+  "queue": {
+    "script": "scripts/_qwen15k_a30_queue.ps1",
+    "status_log": "runs/_qwen15k/queue_status_a30.log",
+    "start": "2026-11-14 18:29:36",
+    "end": "2026-11-14 21:27:35",
+    "wall_hours": 2.9664,
+    "runs_total": 3,
+    "runs_ok": 3,
+    "failures": [],
+    "skips": [],
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU 8GB, sequential single-GPU"
+  },
+  "protocol": {
+    "steps": 30000,
+    "schedule": "cosine",
+    "from_scratch": true,
+    "resume_from_20k": false,
+    "batch": 32,
+    "lr": 0.0001,
+    "depth": 12,
+    "heads": 8,
+    "width": 560,
+    "dit_width": 576,
+    "text_dropout": 0.1,
+    "val_every": 1000,
+    "val_batch": 32,
+    "save_best": true,
+    "ema_decay": 0.999,
+    "ema_every": 10,
+    "seed": 0,
+    "max_hours": 3
+  },
+  "runs": {
+    "fourier_bounded_off": {
+      "run": "a30_p1_o1_g0",
+      "seed": 0,
+      "best_val": 0.978758,
+      "best_step": 30000,
+      "last_val": 0.978758,
+      "n_vals": 30,
+      "collapsed": false,
+      "val_loss_csv": "runs/_qwen15k/a30_p1_o1_g0/val_loss.csv",
+      "model_pt_mb": 347.1
+    },
+    "none_bounded_off": {
+      "run": "a30_p0_o1_g0",
+      "seed": 0,
+      "best_val": 1.002845,
+      "best_step": 30000,
+      "last_val": 1.002845,
+      "n_vals": 30,
+      "collapsed": false,
+      "val_loss_csv": "runs/_qwen15k/a30_p0_o1_g0/val_loss.csv",
+      "model_pt_mb": 345.8
+    },
+    "dit_ref_w576": {
+      "run": "a30_dit_ref",
+      "seed": 0,
+      "best_val": 0.977801,
+      "best_step": 30000,
+      "last_val": 0.977801,
+      "n_vals": 30,
+      "collapsed": false,
+      "val_loss_csv": "runs/_qwen15k/a30_dit_ref/val_loss.csv",
+      "model_pt_mb": 341.8
+    }
+  },
+  "gate_a": {
+    "delta30": 0.024087,
+    "delta20": 0.030625,
+    "delta30_over_delta20": 0.7865,
+    "freeze_threshold_max_0.015_0.5delta20": 0.0153125,
+    "pass_threshold_max_0.025_0.8delta20": 0.025,
+    "mean_pi_best": 0.9908015,
+    "dit_best": 0.977801,
+    "mean_pi_minus_dit": 0.0130005,
+    "stop_line_dit_plus_0.02": 0.997801,
+    "fourier_minus_dit": 0.000957,
+    "fourier_le_dit_plus_0.005": true,
+    "stop_triggered": false,
+    "freeze_triggered": false,
+    "pass_numeric_condition": false,
+    "pass_all_conditions": false,
+    "gray_numeric_zone": true,
+    "verdict": "GRAY",
+    "decision_trace": [
+      "STOP: 无塌陷，且 mean(π_best)=0.9908015 <= DiT+0.02=0.997801 -> 不触发",
+      "FREEZE: Δ30=0.024087 >= max(0.015, 0.5×Δ20=0.0153125) -> 不触发",
+      "PASS: Δ30=0.024087 < max(0.025, 0.8×Δ20=0.0245)=0.025 -> 不满足数值门槛",
+      "GRAY: 0.0153125 <= Δ30=0.024087 < 0.025，落入数值灰区 -> GRAY"
+    ],
+    "implication": "GRAY → 不扩 40k；只补 seed，不再加步数。40k 仅在 GRAY 且为唯一区分实验时由 Lead 决定；本次未启动 40k。"
+  },
+  "comparison_20k_to_30k_seed0": {
+    "fourier": {"val_20k": 1.076545, "val_30k": 0.978758, "improvement": 0.097787},
+    "none": {"val_20k": 1.111663, "val_30k": 1.002845, "improvement": 0.108818},
+    "dit": {"val_20k": 1.084222, "val_30k": 0.977801, "improvement": 0.106421}
+  },
+  "collapse_check": {
+    "all_no_nan_inf": true,
+    "all_best_step_is_30000": true,
+    "all_val_curves_strictly_monotonic_decreasing": true,
+    "all_result_ok": true,
+    "collapsed_runs": []
+  }
+}

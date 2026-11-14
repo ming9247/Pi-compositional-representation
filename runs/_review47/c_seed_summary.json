@@ -1,0 +1,87 @@
+{
+  "task": "task-6 C 20k seed variance (qwen15k)",
+  "spec": "docs/47 §4.2 step 1",
+  "generated_at": "2026-11-14T18:28:12+08:00",
+  "queue": {
+    "script": "scripts/_qwen15k_c_seed_queue.ps1",
+    "status_log": "runs/_qwen15k/queue_status_c_seed.log",
+    "start": "2026-11-14 14:28:40",
+    "end": "2026-11-14 18:27:12",
+    "wall_hours": 3.9756,
+    "runs_total": 6,
+    "runs_ok": 6,
+    "failures": [],
+    "skips": [],
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU 8GB, sequential single-GPU"
+  },
+  "protocol": {
+    "steps": 20000,
+    "schedule": "cosine",
+    "batch": 32,
+    "lr": 0.0001,
+    "depth": 12,
+    "heads": 8,
+    "width": 560,
+    "dit_width": 576,
+    "text_dropout": 0.1,
+    "val_every": 1000,
+    "val_batch": 32,
+    "save_best": true,
+    "ema_decay": 0.999,
+    "ema_every": 10,
+    "max_hours": 4,
+    "seeds_new": [1, 2],
+    "seed0_source": "existing runs, unmodified"
+  },
+  "runs": {
+    "none_bounded_off": [
+      {"run": "scan_pi_op_20k", "seed": 0, "best_val": 1.111663, "best_step": 20000, "last_val": 1.111663, "n_vals": 20, "collapsed": false, "val_loss_csv": "runs/_qwen15k/scan_pi_op_20k/val_loss.csv"},
+      {"run": "abl20_p0_o1_g0_seed1", "seed": 1, "best_val": 1.112277, "best_step": 20000, "last_val": 1.112277, "n_vals": 20, "collapsed": false, "val_loss_csv": "runs/_qwen15k/abl20_p0_o1_g0_seed1/val_loss.csv"},
+      {"run": "abl20_p0_o1_g0_seed2", "seed": 2, "best_val": 1.101409, "best_step": 20000, "last_val": 1.101409, "n_vals": 20, "collapsed": false, "val_loss_csv": "runs/_qwen15k/abl20_p0_o1_g0_seed2/val_loss.csv"}
+    ],
+    "fourier_bounded_off": [
+      {"run": "abl20_p1_o1_g0", "seed": 0, "best_val": 1.076545, "best_step": 20000, "last_val": 1.076545, "n_vals": 20, "collapsed": false, "val_loss_csv": "runs/_qwen15k/abl20_p1_o1_g0/val_loss.csv"},
+      {"run": "abl20_p1_o1_g0_seed1", "seed": 1, "best_val": 1.083757, "best_step": 20000, "last_val": 1.083757, "n_vals": 20, "collapsed": false, "val_loss_csv": "runs/_qwen15k/abl20_p1_o1_g0_seed1/val_loss.csv"},
+      {"run": "abl20_p1_o1_g0_seed2", "seed": 2, "best_val": 1.073171, "best_step": 20000, "last_val": 1.073171, "n_vals": 20, "collapsed": false, "val_loss_csv": "runs/_qwen15k/abl20_p1_o1_g0_seed2/val_loss.csv"}
+    ],
+    "dit_ref_w576": [
+      {"run": "scan_dit_ref_20k", "seed": 0, "best_val": 1.084222, "best_step": 20000, "last_val": 1.084222, "n_vals": 20, "collapsed": false, "val_loss_csv": "runs/_qwen15k/scan_dit_ref_20k/val_loss.csv"},
+      {"run": "scan_dit_ref_20k_seed1", "seed": 1, "best_val": 1.077331, "best_step": 20000, "last_val": 1.077331, "n_vals": 20, "collapsed": false, "val_loss_csv": "runs/_qwen15k/scan_dit_ref_20k_seed1/val_loss.csv"},
+      {"run": "scan_dit_ref_20k_seed2", "seed": 2, "best_val": 1.070912, "best_step": 20000, "last_val": 1.070912, "n_vals": 20, "collapsed": false, "val_loss_csv": "runs/_qwen15k/scan_dit_ref_20k_seed2/val_loss.csv"}
+    ]
+  },
+  "stats": {
+    "none_bounded_off": {"n": 3, "mean_best_val": 1.108450, "sd_sample": 0.006105, "sd_population": 0.004985, "min": 1.101409, "max": 1.112277, "range": 0.010868},
+    "fourier_bounded_off": {"n": 3, "mean_best_val": 1.077824, "sd_sample": 0.005408, "sd_population": 0.004415, "min": 1.073171, "max": 1.083757, "range": 0.010586},
+    "dit_ref_w576": {"n": 3, "mean_best_val": 1.077488, "sd_sample": 0.006656, "sd_population": 0.005435, "min": 1.070912, "max": 1.084222, "range": 0.013310}
+  },
+  "gate_c": {
+    "delta20": 0.030625,
+    "sd_none": 0.006105,
+    "sd_fourier": 0.005408,
+    "sd_max": 0.006105,
+    "two_times_sd_max": 0.012210,
+    "threshold_max_0.022_2sd": 0.022,
+    "paired_diffs_none_minus_fourier": [0.035118, 0.028520, 0.028238],
+    "n_seeds_same_direction": 3,
+    "n_seeds_total": 3,
+    "direction_ok": true,
+    "condition_delta_ge_threshold": true,
+    "condition_delta_ge_2sd": true,
+    "verdict": "PASS",
+    "reason": "Δ20=0.030625 ≥ max(0.022, 2×0.006105)=0.022 且 3/3 seeds 同向（none 更差）；none 全部 3 个 seed 的 best_val 均高于 fourier 全部 3 个 seed（完全分离）。"
+  },
+  "reference": {
+    "fourier_minus_dit": 0.000336,
+    "none_minus_dit": 0.030961,
+    "note": "π_fourier 与 DiT_ref 基本持平（+0.0003），none 明显较差。"
+  },
+  "collapse_check": {
+    "all_no_nan_inf": true,
+    "all_best_step_is_20000": true,
+    "all_val_curves_strictly_monotonic_decreasing": true,
+    "all_result_ok": true,
+    "collapsed_runs": []
+  },
+  "implication": "C PASS 允许进入 A-min 30k（docs/47 §4.2）。SD_max=0.0061 < 0.02，按 docs/47 注记单 seed A-min 判据可用；是否启动由 Lead 决定（task-7）。"
+}

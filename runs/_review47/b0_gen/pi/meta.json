@@ -1,0 +1,898 @@
+[
+  {
+    "file": "pi_c0_s0_0.png",
+    "arm": "pi",
+    "caption": "A man sitting in a bar, holding a drink with a bird perched on his shoulder.",
+    "cap_idx": 0,
+    "seed": 0
+  },
+  {
+    "file": "pi_c0_s1_0.png",
+    "arm": "pi",
+    "caption": "A man sitting in a bar, holding a drink with a bird perched on his shoulder.",
+    "cap_idx": 0,
+    "seed": 1
+  },
+  {
+    "file": "pi_c0_s2_0.png",
+    "arm": "pi",
+    "caption": "A man sitting in a bar, holding a drink with a bird perched on his shoulder.",
+    "cap_idx": 0,
+    "seed": 2
+  },
+  {
+    "file": "pi_c0_s3_0.png",
+    "arm": "pi",
+    "caption": "A man sitting in a bar, holding a drink with a bird perched on his shoulder.",
+    "cap_idx": 0,
+    "seed": 3
+  },
+  {
+    "file": "pi_c1_s0_0.png",
+    "arm": "pi",
+    "caption": "A warrior holding a curved sword with intricate tattoos on his body.",
+    "cap_idx": 1,
+    "seed": 0
+  },
+  {
+    "file": "pi_c1_s1_0.png",
+    "arm": "pi",
+    "caption": "A warrior holding a curved sword with intricate tattoos on his body.",
+    "cap_idx": 1,
+    "seed": 1
+  },
+  {
+    "file": "pi_c1_s2_0.png",
+    "arm": "pi",
+    "caption": "A warrior holding a curved sword with intricate tattoos on his body.",
+    "cap_idx": 1,
+    "seed": 2
+  },
+  {
+    "file": "pi_c1_s3_0.png",
+    "arm": "pi",
+    "caption": "A warrior holding a curved sword with intricate tattoos on his body.",
+    "cap_idx": 1,
+    "seed": 3
+  },
+  {
+    "file": "pi_c2_s0_0.png",
+    "arm": "pi",
+    "caption": "A person enveloped in colorful wires, exuding a high-tech vibe.",
+    "cap_idx": 2,
+    "seed": 0
+  },
+  {
+    "file": "pi_c2_s1_0.png",
+    "arm": "pi",
+    "caption": "A person enveloped in colorful wires, exuding a high-tech vibe.",
+    "cap_idx": 2,
+    "seed": 1
+  },
+  {
+    "file": "pi_c2_s2_0.png",
+    "arm": "pi",
+    "caption": "A person enveloped in colorful wires, exuding a high-tech vibe.",
+    "cap_idx": 2,
+    "seed": 2
+  },
+  {
+    "file": "pi_c2_s3_0.png",
+    "arm": "pi",
+    "caption": "A person enveloped in colorful wires, exuding a high-tech vibe.",
+    "cap_idx": 2,
+    "seed": 3
+  },
+  {
+    "file": "pi_c3_s0_0.png",
+    "arm": "pi",
+    "caption": "A half-human, half-mechanical being with a mystical halo in the background.",
+    "cap_idx": 3,
+    "seed": 0
+  },
+  {
+    "file": "pi_c3_s1_0.png",
+    "arm": "pi",
+    "caption": "A half-human, half-mechanical being with a mystical halo in the background.",
+    "cap_idx": 3,
+    "seed": 1
+  },
+  {
+    "file": "pi_c3_s2_0.png",
+    "arm": "pi",
+    "caption": "A half-human, half-mechanical being with a mystical halo in the background.",
+    "cap_idx": 3,
+    "seed": 2
+  },
+  {
+    "file": "pi_c3_s3_0.png",
+    "arm": "pi",
+    "caption": "A half-human, half-mechanical being with a mystical halo in the background.",
+    "cap_idx": 3,
+    "seed": 3
+  },
+  {
+    "file": "pi_c4_s0_0.png",
+    "arm": "pi",
+    "caption": "A colorful peacock stands on a synthesizer, with its tail connected to wires.",
+    "cap_idx": 4,
+    "seed": 0
+  },
+  {
+    "file": "pi_c4_s1_0.png",
+    "arm": "pi",
+    "caption": "A colorful peacock stands on a synthesizer, with its tail connected to wires.",
+    "cap_idx": 4,
+    "seed": 1
+  },
+  {
+    "file": "pi_c4_s2_0.png",
+    "arm": "pi",
+    "caption": "A colorful peacock stands on a synthesizer, with its tail connected to wires.",
+    "cap_idx": 4,
+    "seed": 2
+  },
+  {
+    "file": "pi_c4_s3_0.png",
+    "arm": "pi",
+    "caption": "A colorful peacock stands on a synthesizer, with its tail connected to wires.",
+    "cap_idx": 4,
+    "seed": 3
+  },
+  {
+    "file": "pi_c5_s0_0.png",
+    "arm": "pi",
+    "caption": "A robot in high-tech armor stands in a mining environment.",
+    "cap_idx": 5,
+    "seed": 0
+  },
+  {
+    "file": "pi_c5_s1_0.png",
+    "arm": "pi",
+    "caption": "A robot in high-tech armor stands in a mining environment.",
+    "cap_idx": 5,
+    "seed": 1
+  },
+  {
+    "file": "pi_c5_s2_0.png",
+    "arm": "pi",
+    "caption": "A robot in high-tech armor stands in a mining environment.",
+    "cap_idx": 5,
+    "seed": 2
+  },
+  {
+    "file": "pi_c5_s3_0.png",
+    "arm": "pi",
+    "caption": "A robot in high-tech armor stands in a mining environment.",
+    "cap_idx": 5,
+    "seed": 3
+  },
+  {
+    "file": "pi_c6_s0_0.png",
+    "arm": "pi",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "cap_idx": 6,
+    "seed": 0
+  },
+  {
+    "file": "pi_c6_s1_0.png",
+    "arm": "pi",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "cap_idx": 6,
+    "seed": 1
+  },
+  {
+    "file": "pi_c6_s2_0.png",
+    "arm": "pi",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "cap_idx": 6,
+    "seed": 2
+  },
+  {
+    "file": "pi_c6_s3_0.png",
+    "arm": "pi",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "cap_idx": 6,
+    "seed": 3
+  },
+  {
+    "file": "pi_c7_s0_0.png",
+    "arm": "pi",
+    "caption": "A vibrant mandala pattern, full of mystery and harmony.",
+    "cap_idx": 7,
+    "seed": 0
+  },
+  {
+    "file": "pi_c7_s1_0.png",
+    "arm": "pi",
+    "caption": "A vibrant mandala pattern, full of mystery and harmony.",
+    "cap_idx": 7,
+    "seed": 1
+  },
+  {
+    "file": "pi_c7_s2_0.png",
+    "arm": "pi",
+    "caption": "A vibrant mandala pattern, full of mystery and harmony.",
+    "cap_idx": 7,
+    "seed": 2
+  },
+  {
+    "file": "pi_c7_s3_0.png",
+    "arm": "pi",
+    "caption": "A vibrant mandala pattern, full of mystery and harmony.",
+    "cap_idx": 7,
+    "seed": 3
+  },
+  {
+    "file": "pi_c8_s0_0.png",
+    "arm": "pi",
+    "caption": "A girl is eating ice cream with a blurred background.",
+    "cap_idx": 8,
+    "seed": 0
+  },
+  {
+    "file": "pi_c8_s1_0.png",
+    "arm": "pi",
+    "caption": "A girl is eating ice cream with a blurred background.",
+    "cap_idx": 8,
+    "seed": 1
+  },
+  {
+    "file": "pi_c8_s2_0.png",
+    "arm": "pi",
+    "caption": "A girl is eating ice cream with a blurred background.",
+    "cap_idx": 8,
+    "seed": 2
+  },
+  {
+    "file": "pi_c8_s3_0.png",
+    "arm": "pi",
+    "caption": "A girl is eating ice cream with a blurred background.",
+    "cap_idx": 8,
+    "seed": 3
+  },
+  {
+    "file": "pi_c9_s0_0.png",
+    "arm": "pi",
+    "caption": "A boy holding a small gray mouse, with a dark background.",
+    "cap_idx": 9,
+    "seed": 0
+  },
+  {
+    "file": "pi_c9_s1_0.png",
+    "arm": "pi",
+    "caption": "A boy holding a small gray mouse, with a dark background.",
+    "cap_idx": 9,
+    "seed": 1
+  },
+  {
+    "file": "pi_c9_s2_0.png",
+    "arm": "pi",
+    "caption": "A boy holding a small gray mouse, with a dark background.",
+    "cap_idx": 9,
+    "seed": 2
+  },
+  {
+    "file": "pi_c9_s3_0.png",
+    "arm": "pi",
+    "caption": "A boy holding a small gray mouse, with a dark background.",
+    "cap_idx": 9,
+    "seed": 3
+  },
+  {
+    "file": "pi_c10_s0_0.png",
+    "arm": "pi",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "cap_idx": 10,
+    "seed": 0
+  },
+  {
+    "file": "pi_c10_s1_0.png",
+    "arm": "pi",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "cap_idx": 10,
+    "seed": 1
+  },
+  {
+    "file": "pi_c10_s2_0.png",
+    "arm": "pi",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "cap_idx": 10,
+    "seed": 2
+  },
+  {
+    "file": "pi_c10_s3_0.png",
+    "arm": "pi",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "cap_idx": 10,
+    "seed": 3
+  },
+  {
+    "file": "pi_c11_s0_0.png",
+    "arm": "pi",
+    "caption": "A child wearing headphones singing.",
+    "cap_idx": 11,
+    "seed": 0
+  },
+  {
+    "file": "pi_c11_s1_0.png",
+    "arm": "pi",
+    "caption": "A child wearing headphones singing.",
+    "cap_idx": 11,
+    "seed": 1
+  },
+  {
+    "file": "pi_c11_s2_0.png",
+    "arm": "pi",
+    "caption": "A child wearing headphones singing.",
+    "cap_idx": 11,
+    "seed": 2
+  },
+  {
+    "file": "pi_c11_s3_0.png",
+    "arm": "pi",
+    "caption": "A child wearing headphones singing.",
+    "cap_idx": 11,
+    "seed": 3
+  },
+  {
+    "file": "pi_c12_s0_0.png",
+    "arm": "pi",
+    "caption": "An angel flying over the city of Rome.",
+    "cap_idx": 12,
+    "seed": 0
+  },
+  {
+    "file": "pi_c12_s1_0.png",
+    "arm": "pi",
+    "caption": "An angel flying over the city of Rome.",
+    "cap_idx": 12,
+    "seed": 1
+  },
+  {
+    "file": "pi_c12_s2_0.png",
+    "arm": "pi",
+    "caption": "An angel flying over the city of Rome.",
+    "cap_idx": 12,
+    "seed": 2
+  },
+  {
+    "file": "pi_c12_s3_0.png",
+    "arm": "pi",
+    "caption": "An angel flying over the city of Rome.",
+    "cap_idx": 12,
+    "seed": 3
+  },
+  {
+    "file": "pi_c13_s0_0.png",
+    "arm": "pi",
+    "caption": "A woman in black sits alone on an empty bus at sunset.",
+    "cap_idx": 13,
+    "seed": 0
+  },
+  {
+    "file": "pi_c13_s1_0.png",
+    "arm": "pi",
+    "caption": "A woman in black sits alone on an empty bus at sunset.",
+    "cap_idx": 13,
+    "seed": 1
+  },
+  {
+    "file": "pi_c13_s2_0.png",
+    "arm": "pi",
+    "caption": "A woman in black sits alone on an empty bus at sunset.",
+    "cap_idx": 13,
+    "seed": 2
+  },
+  {
+    "file": "pi_c13_s3_0.png",
+    "arm": "pi",
+    "caption": "A woman in black sits alone on an empty bus at sunset.",
+    "cap_idx": 13,
+    "seed": 3
+  },
+  {
+    "file": "pi_c14_s0_0.png",
+    "arm": "pi",
+    "caption": "Strawberry cream dessert",
+    "cap_idx": 14,
+    "seed": 0
+  },
+  {
+    "file": "pi_c14_s1_0.png",
+    "arm": "pi",
+    "caption": "Strawberry cream dessert",
+    "cap_idx": 14,
+    "seed": 1
+  },
+  {
+    "file": "pi_c14_s2_0.png",
+    "arm": "pi",
+    "caption": "Strawberry cream dessert",
+    "cap_idx": 14,
+    "seed": 2
+  },
+  {
+    "file": "pi_c14_s3_0.png",
+    "arm": "pi",
+    "caption": "Strawberry cream dessert",
+    "cap_idx": 14,
+    "seed": 3
+  },
+  {
+    "file": "pi_c15_s0_0.png",
+    "arm": "pi",
+    "caption": "A tarot card next to a man wearing glasses.",
+    "cap_idx": 15,
+    "seed": 0
+  },
+  {
+    "file": "pi_c15_s1_0.png",
+    "arm": "pi",
+    "caption": "A tarot card next to a man wearing glasses.",
+    "cap_idx": 15,
+    "seed": 1
+  },
+  {
+    "file": "pi_c15_s2_0.png",
+    "arm": "pi",
+    "caption": "A tarot card next to a man wearing glasses.",
+    "cap_idx": 15,
+    "seed": 2
+  },
+  {
+    "file": "pi_c15_s3_0.png",
+    "arm": "pi",
+    "caption": "A tarot card next to a man wearing glasses.",
+    "cap_idx": 15,
+    "seed": 3
+  },
+  {
+    "file": "pi_c16_s0_0.png",
+    "arm": "pi",
+    "caption": "A robot in a military uniform operates a computer, with a terrifying skull figure in the background.",
+    "cap_idx": 16,
+    "seed": 0
+  },
+  {
+    "file": "pi_c16_s1_0.png",
+    "arm": "pi",
+    "caption": "A robot in a military uniform operates a computer, with a terrifying skull figure in the background.",
+    "cap_idx": 16,
+    "seed": 1
+  },
+  {
+    "file": "pi_c16_s2_0.png",
+    "arm": "pi",
+    "caption": "A robot in a military uniform operates a computer, with a terrifying skull figure in the background.",
+    "cap_idx": 16,
+    "seed": 2
+  },
+  {
+    "file": "pi_c16_s3_0.png",
+    "arm": "pi",
+    "caption": "A robot in a military uniform operates a computer, with a terrifying skull figure in the background.",
+    "cap_idx": 16,
+    "seed": 3
+  },
+  {
+    "file": "pi_c17_s0_0.png",
+    "arm": "pi",
+    "caption": "Mushrooms in a forest, serene and mysterious.",
+    "cap_idx": 17,
+    "seed": 0
+  },
+  {
+    "file": "pi_c17_s1_0.png",
+    "arm": "pi",
+    "caption": "Mushrooms in a forest, serene and mysterious.",
+    "cap_idx": 17,
+    "seed": 1
+  },
+  {
+    "file": "pi_c17_s2_0.png",
+    "arm": "pi",
+    "caption": "Mushrooms in a forest, serene and mysterious.",
+    "cap_idx": 17,
+    "seed": 2
+  },
+  {
+    "file": "pi_c17_s3_0.png",
+    "arm": "pi",
+    "caption": "Mushrooms in a forest, serene and mysterious.",
+    "cap_idx": 17,
+    "seed": 3
+  },
+  {
+    "file": "pi_c18_s0_0.png",
+    "arm": "pi",
+    "caption": "A woman in elaborate attire with golden accessories, set against a beautifully decorated circular background.",
+    "cap_idx": 18,
+    "seed": 0
+  },
+  {
+    "file": "pi_c18_s1_0.png",
+    "arm": "pi",
+    "caption": "A woman in elaborate attire with golden accessories, set against a beautifully decorated circular background.",
+    "cap_idx": 18,
+    "seed": 1
+  },
+  {
+    "file": "pi_c18_s2_0.png",
+    "arm": "pi",
+    "caption": "A woman in elaborate attire with golden accessories, set against a beautifully decorated circular background.",
+    "cap_idx": 18,
+    "seed": 2
+  },
+  {
+    "file": "pi_c18_s3_0.png",
+    "arm": "pi",
+    "caption": "A woman in elaborate attire with golden accessories, set against a beautifully decorated circular background.",
+    "cap_idx": 18,
+    "seed": 3
+  },
+  {
+    "file": "pi_c19_s0_0.png",
+    "arm": "pi",
+    "caption": "A man in a suit is playing Dungeons & Dragons board game.",
+    "cap_idx": 19,
+    "seed": 0
+  },
+  {
+    "file": "pi_c19_s1_0.png",
+    "arm": "pi",
+    "caption": "A man in a suit is playing Dungeons & Dragons board game.",
+    "cap_idx": 19,
+    "seed": 1
+  },
+  {
+    "file": "pi_c19_s2_0.png",
+    "arm": "pi",
+    "caption": "A man in a suit is playing Dungeons & Dragons board game.",
+    "cap_idx": 19,
+    "seed": 2
+  },
+  {
+    "file": "pi_c19_s3_0.png",
+    "arm": "pi",
+    "caption": "A man in a suit is playing Dungeons & Dragons board game.",
+    "cap_idx": 19,
+    "seed": 3
+  },
+  {
+    "file": "pi_c20_s0_0.png",
+    "arm": "pi",
+    "caption": "A glowing black cube hangs in the center of a living room, creating a sci-fi atmosphere.",
+    "cap_idx": 20,
+    "seed": 0
+  },
+  {
+    "file": "pi_c20_s1_0.png",
+    "arm": "pi",
+    "caption": "A glowing black cube hangs in the center of a living room, creating a sci-fi atmosphere.",
+    "cap_idx": 20,
+    "seed": 1
+  },
+  {
+    "file": "pi_c20_s2_0.png",
+    "arm": "pi",
+    "caption": "A glowing black cube hangs in the center of a living room, creating a sci-fi atmosphere.",
+    "cap_idx": 20,
+    "seed": 2
+  },
+  {
+    "file": "pi_c20_s3_0.png",
+    "arm": "pi",
+    "caption": "A glowing black cube hangs in the center of a living room, creating a sci-fi atmosphere.",
+    "cap_idx": 20,
+    "seed": 3
+  },
+  {
+    "file": "pi_c21_s0_0.png",
+    "arm": "pi",
+    "caption": "A Buddha statue blending traditional blue-and-white porcelain with modern mechanical elements.",
+    "cap_idx": 21,
+    "seed": 0
+  },
+  {
+    "file": "pi_c21_s1_0.png",
+    "arm": "pi",
+    "caption": "A Buddha statue blending traditional blue-and-white porcelain with modern mechanical elements.",
+    "cap_idx": 21,
+    "seed": 1
+  },
+  {
+    "file": "pi_c21_s2_0.png",
+    "arm": "pi",
+    "caption": "A Buddha statue blending traditional blue-and-white porcelain with modern mechanical elements.",
+    "cap_idx": 21,
+    "seed": 2
+  },
+  {
+    "file": "pi_c21_s3_0.png",
+    "arm": "pi",
+    "caption": "A Buddha statue blending traditional blue-and-white porcelain with modern mechanical elements.",
+    "cap_idx": 21,
+    "seed": 3
+  },
+  {
+    "file": "pi_c22_s0_0.png",
+    "arm": "pi",
+    "caption": "Minnie and Donald Duck standing together against a simple gradient background.",
+    "cap_idx": 22,
+    "seed": 0
+  },
+  {
+    "file": "pi_c22_s1_0.png",
+    "arm": "pi",
+    "caption": "Minnie and Donald Duck standing together against a simple gradient background.",
+    "cap_idx": 22,
+    "seed": 1
+  },
+  {
+    "file": "pi_c22_s2_0.png",
+    "arm": "pi",
+    "caption": "Minnie and Donald Duck standing together against a simple gradient background.",
+    "cap_idx": 22,
+    "seed": 2
+  },
+  {
+    "file": "pi_c22_s3_0.png",
+    "arm": "pi",
+    "caption": "Minnie and Donald Duck standing together against a simple gradient background.",
+    "cap_idx": 22,
+    "seed": 3
+  },
+  {
+    "file": "pi_c23_s0_0.png",
+    "arm": "pi",
+    "caption": "A warrior in a blue mechanized suit stands in the darkness.",
+    "cap_idx": 23,
+    "seed": 0
+  },
+  {
+    "file": "pi_c23_s1_0.png",
+    "arm": "pi",
+    "caption": "A warrior in a blue mechanized suit stands in the darkness.",
+    "cap_idx": 23,
+    "seed": 1
+  },
+  {
+    "file": "pi_c23_s2_0.png",
+    "arm": "pi",
+    "caption": "A warrior in a blue mechanized suit stands in the darkness.",
+    "cap_idx": 23,
+    "seed": 2
+  },
+  {
+    "file": "pi_c23_s3_0.png",
+    "arm": "pi",
+    "caption": "A warrior in a blue mechanized suit stands in the darkness.",
+    "cap_idx": 23,
+    "seed": 3
+  },
+  {
+    "file": "pi_c24_s0_0.png",
+    "arm": "pi",
+    "caption": "A blue ghost with a curly mustache and sharp fangs.",
+    "cap_idx": 24,
+    "seed": 0
+  },
+  {
+    "file": "pi_c24_s1_0.png",
+    "arm": "pi",
+    "caption": "A blue ghost with a curly mustache and sharp fangs.",
+    "cap_idx": 24,
+    "seed": 1
+  },
+  {
+    "file": "pi_c24_s2_0.png",
+    "arm": "pi",
+    "caption": "A blue ghost with a curly mustache and sharp fangs.",
+    "cap_idx": 24,
+    "seed": 2
+  },
+  {
+    "file": "pi_c24_s3_0.png",
+    "arm": "pi",
+    "caption": "A blue ghost with a curly mustache and sharp fangs.",
+    "cap_idx": 24,
+    "seed": 3
+  },
+  {
+    "file": "pi_c25_s0_0.png",
+    "arm": "pi",
+    "caption": "A giant lizard emerges from a pool, surrounded by lit candles.",
+    "cap_idx": 25,
+    "seed": 0
+  },
+  {
+    "file": "pi_c25_s1_0.png",
+    "arm": "pi",
+    "caption": "A giant lizard emerges from a pool, surrounded by lit candles.",
+    "cap_idx": 25,
+    "seed": 1
+  },
+  {
+    "file": "pi_c25_s2_0.png",
+    "arm": "pi",
+    "caption": "A giant lizard emerges from a pool, surrounded by lit candles.",
+    "cap_idx": 25,
+    "seed": 2
+  },
+  {
+    "file": "pi_c25_s3_0.png",
+    "arm": "pi",
+    "caption": "A giant lizard emerges from a pool, surrounded by lit candles.",
+    "cap_idx": 25,
+    "seed": 3
+  },
+  {
+    "file": "pi_c26_s0_0.png",
+    "arm": "pi",
+    "caption": "An archer prepares to shoot in a forest.",
+    "cap_idx": 26,
+    "seed": 0
+  },
+  {
+    "file": "pi_c26_s1_0.png",
+    "arm": "pi",
+    "caption": "An archer prepares to shoot in a forest.",
+    "cap_idx": 26,
+    "seed": 1
+  },
+  {
+    "file": "pi_c26_s2_0.png",
+    "arm": "pi",
+    "caption": "An archer prepares to shoot in a forest.",
+    "cap_idx": 26,
+    "seed": 2
+  },
+  {
+    "file": "pi_c26_s3_0.png",
+    "arm": "pi",
+    "caption": "An archer prepares to shoot in a forest.",
+    "cap_idx": 26,
+    "seed": 3
+  },
+  {
+    "file": "pi_c27_s0_0.png",
+    "arm": "pi",
+    "caption": "A bear in a jacket playing an electric guitar.",
+    "cap_idx": 27,
+    "seed": 0
+  },
+  {
+    "file": "pi_c27_s1_0.png",
+    "arm": "pi",
+    "caption": "A bear in a jacket playing an electric guitar.",
+    "cap_idx": 27,
+    "seed": 1
+  },
+  {
+    "file": "pi_c27_s2_0.png",
+    "arm": "pi",
+    "caption": "A bear in a jacket playing an electric guitar.",
+    "cap_idx": 27,
+    "seed": 2
+  },
+  {
+    "file": "pi_c27_s3_0.png",
+    "arm": "pi",
+    "caption": "A bear in a jacket playing an electric guitar.",
+    "cap_idx": 27,
+    "seed": 3
+  },
+  {
+    "file": "pi_c28_s0_0.png",
+    "arm": "pi",
+    "caption": "A vibrant tunnel of colorful cubes.",
+    "cap_idx": 28,
+    "seed": 0
+  },
+  {
+    "file": "pi_c28_s1_0.png",
+    "arm": "pi",
+    "caption": "A vibrant tunnel of colorful cubes.",
+    "cap_idx": 28,
+    "seed": 1
+  },
+  {
+    "file": "pi_c28_s2_0.png",
+    "arm": "pi",
+    "caption": "A vibrant tunnel of colorful cubes.",
+    "cap_idx": 28,
+    "seed": 2
+  },
+  {
+    "file": "pi_c28_s3_0.png",
+    "arm": "pi",
+    "caption": "A vibrant tunnel of colorful cubes.",
+    "cap_idx": 28,
+    "seed": 3
+  },
+  {
+    "file": "pi_c29_s0_0.png",
+    "arm": "pi",
+    "caption": "A nobleman in an elaborate black and red outfit, set against an art nouveau background.",
+    "cap_idx": 29,
+    "seed": 0
+  },
+  {
+    "file": "pi_c29_s1_0.png",
+    "arm": "pi",
+    "caption": "A nobleman in an elaborate black and red outfit, set against an art nouveau background.",
+    "cap_idx": 29,
+    "seed": 1
+  },
+  {
+    "file": "pi_c29_s2_0.png",
+    "arm": "pi",
+    "caption": "A nobleman in an elaborate black and red outfit, set against an art nouveau background.",
+    "cap_idx": 29,
+    "seed": 2
+  },
+  {
+    "file": "pi_c29_s3_0.png",
+    "arm": "pi",
+    "caption": "A nobleman in an elaborate black and red outfit, set against an art nouveau background.",
+    "cap_idx": 29,
+    "seed": 3
+  },
+  {
+    "file": "pi_c30_s0_0.png",
+    "arm": "pi",
+    "caption": "A high-speed train outside the window and a brain model on the windowsill.",
+    "cap_idx": 30,
+    "seed": 0
+  },
+  {
+    "file": "pi_c30_s1_0.png",
+    "arm": "pi",
+    "caption": "A high-speed train outside the window and a brain model on the windowsill.",
+    "cap_idx": 30,
+    "seed": 1
+  },
+  {
+    "file": "pi_c30_s2_0.png",
+    "arm": "pi",
+    "caption": "A high-speed train outside the window and a brain model on the windowsill.",
+    "cap_idx": 30,
+    "seed": 2
+  },
+  {
+    "file": "pi_c30_s3_0.png",
+    "arm": "pi",
+    "caption": "A high-speed train outside the window and a brain model on the windowsill.",
+    "cap_idx": 30,
+    "seed": 3
+  },
+  {
+    "file": "pi_c31_s0_0.png",
+    "arm": "pi",
+    "caption": "A sci-fi character with a cosmic background, featuring unique hairstyle and adornments.",
+    "cap_idx": 31,
+    "seed": 0
+  },
+  {
+    "file": "pi_c31_s1_0.png",
+    "arm": "pi",
+    "caption": "A sci-fi character with a cosmic background, featuring unique hairstyle and adornments.",
+    "cap_idx": 31,
+    "seed": 1
+  },
+  {
+    "file": "pi_c31_s2_0.png",
+    "arm": "pi",
+    "caption": "A sci-fi character with a cosmic background, featuring unique hairstyle and adornments.",
+    "cap_idx": 31,
+    "seed": 2
+  },
+  {
+    "file": "pi_c31_s3_0.png",
+    "arm": "pi",
+    "caption": "A sci-fi character with a cosmic background, featuring unique hairstyle and adornments.",
+    "cap_idx": 31,
+    "seed": 3
+  }
+]
