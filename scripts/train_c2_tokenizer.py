@@ -52,7 +52,7 @@ def evaluate(model, cache, val_pos, dev, max_n=256, batch=8):
         rec = rec.float().clamp(0, 1)
         mse = ((rec - x) ** 2).mean(dim=(1, 2, 3))
         tot_psnr += float((-10.0 * torch.log10(mse.clamp_min(1e-12))).sum().item())
-        sq += float(mse.sum().item()) * x.shape[0]
+        sq += float(mse.sum().item())
         tot_n += x.shape[0]
         px += x.shape[0]
     model.train()
