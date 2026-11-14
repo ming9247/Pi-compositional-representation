@@ -2,6 +2,7 @@
 
 | 文档 | 内容 | 阅读顺序 |
 |---|---|---|
+| [48 docs/47 建议执行结果：B0 + C + A-min 30k](48_B0_C_A30执行结果与裁决.md) | **执行回填：B0 FAIL（π R=0.1240/DiT 0.1571，视觉 0/128 可辨认）；C PASS（20k 3 seeds：none 1.1085±0.0061 vs fourier 1.0778±0.0054，Δ20=0.0306，3/3 同向）；A-min 30k seed0+1 仍 GRAY（fourier 0.9793±0.0007 vs none 1.0039±0.0015，Δ30=0.0247，距 PASS 阈值 0.025 差 0.0003）→ 不跑 40k；冻结 B1、保留 B2；转 C2 重建 Go/No-Go；π_fourier 0.9793 vs DiT 0.9778（+0.15%，基本持平）** | 0 |
 | [47 阶段审查：20k 之后——扩 30k 还是转下一步](47_阶段审查_20k之后_30k还是转下一步.md) | **阶段审查 + 决策：旧 10k 是 37% 精确重复、837 唯一 caption/1,529 图（唯一率 54.74%）的古风小数据（10k=261.7 epoch），qwen15k 15k 唯一图/0 近重复/99.3% caption 唯一（20k=53.3 epoch）；20k 仍在降但 20k→30k 只剩 10k→20k 段的 27–36%（独立 10k run 口径 25–34%）；20k 生成探针显示仍是抽象纹理、文本条件极弱（shuffled-text val 仅 +1.5–2%）→ 30k 不是默认下一步：先 B0 质量地板（10min）+ C 20k seed（3.6–4h），C 过门才跑 A-min 30k（2.5–3.1h）；40k 不是默认；真正下一步是档 2 方向 C 的 C2 重建 Go/No-Go** | 0 |
 | [46 qwen15k 早停扫描与 2×2×2 消融](46_qwen15k_早停扫描与2x2x2消融.md) | **qwen15k 10k→20k 早停扫描：20k 内无早停（π_op bounded 1.1117 / DiT 1.0842，均 < Gaussian 1.2366）；10k 2×2×2：bounded 算子唯一稳健增益（纯配对 −0.156）、Fourier 10k +0.031 但 20k −0.036 符号翻转、geo 中性；20k 最佳 fourier+bounded 1.0762（−0.7% vs DiT）→ B1 复活候选、B2 保留、B3 安全阀** | 0 |
 | [45 数据集 Qwen-Image 15k](45_数据集QwenImage15k.md) | **换开源模型配套数据集：从 Qwen-Image-Self-Generated-Dataset 拉 diffusion_db 子集，构建 15,000 张 1024²、中英 caption 的 qwen15k；train/val/test=12k/1.5k/1.5k，跨 split 哈希重叠 0，VAE PSNR 27.72 dB，CLIP-L 77×768 嵌入；给 10k 级架构 A/B 用，合成数据不可宣称真实域泛化** | 0 |
