@@ -11,6 +11,8 @@
 | G 阶段 | **NOT_RUN**（按 docs/51 §0.3 停止规则） |
 | **归档** | **`F1-NO-GO(generation)`** |
 
+> 代码冻结提交：Phase C 实际执行时仓库 HEAD 为 **`5f81173`**（“F1 Phase C: freeze code, protocol and local prep for 4090 run”，含 docs/51 v1.1、docs/52、全部训练/评测脚本）；结果与文档提交为 `bc6fc40`（结果）与 `dff4a32`（正式 freeze manifest + 转录归档）。`runs/f1_setgen/freeze_manifest.json` 的 `git.commit` 记录的是**清单生成时**的 HEAD（`bc6fc40`），与执行时的代码冻结提交 `5f81173` 不同，特此说明。
+
 ## 2. 本机已有产物（已随 git 提交）
 
 | 文件 | 内容 | 来源 |
