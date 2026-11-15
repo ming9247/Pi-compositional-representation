@@ -1,0 +1,391 @@
+{
+  "schema_version": "f1_freeze_manifest/v1",
+  "generated_utc": "2026-11-15T08:08:49.908065+00:00",
+  "phase_requested": "draft",
+  "phase_c_ready": false,
+  "blocking_reasons": [
+    "git_status_dirty=49"
+  ],
+  "protocol": {
+    "path": "docs/51_NO-GO分支_F1_VAE特征集合生成器_预注册.md",
+    "sha256": "9751ba85d897bb325c9a84be36dd985be92dcd7ee3974087fe3837a29882d1a7",
+    "bytes": 30538
+  },
+  "git": {
+    "commit": "9b518079b5d63d1fde03e355fe256b05b5e9b90d",
+    "branch": "main",
+    "git_status_clean": false,
+    "status_porcelain": [
+      "M README.md",
+      " M docs/06_版本进度.md",
+      " M docs/43_架构下一步路线图.md",
+      " M docs/50_C2重建GoNoGo_结果.md",
+      " M docs/README.md",
+      " M pi/models/arms_v2.py",
+      " M scripts/train_v2_fast.py",
+      "?? _read_wer.ps1",
+      "?? _read_wer_all.ps1",
+      "?? crash_dumps/",
+      "?? docs/51_NO-GO分支_F1_VAE特征集合生成器_预注册.md",
+      "?? docs/52_NO-GO分支_本地准备结果.md",
+      "?? pi/models/set_gen.py",
+      "?? planA_admin_check.ps1",
+      "?? planA_系统驱动自检报告.md",
+      "?? runs/c2_go_no_go/",
+      "?? runs/f1_setgen/",
+      "?? runs/real/qwen15k/split_f1_monitor.json",
+      "?? runs/setgen_prep/",
+      "?? scripts/_cloud_bench_large.py",
+      "?? scripts/_cloud_concat.py",
+      "?? scripts/_cloud_concat_val.py",
+      "?? scripts/_cloud_diag.py",
+      "?? scripts/_cloud_diag2.py",
+      "?? scripts/_cloud_eval_grep.py",
+      "?? scripts/_cloud_eval_large.py",
+      "?? scripts/_cloud_eval_patch_large.py",
+      "?? scripts/_cloud_eval_status.py",
+      "?? scripts/_cloud_extract_bundle.py",
+      "?? scripts/_cloud_get_eval.py",
+      "?? scripts/_cloud_latency_small.py",
+      "?? scripts/_cloud_launch_queue.py",
+      "?? scripts/_cloud_patch_status.py",
+      "?? scripts/_cloud_setup_bundle.py",
+      "?? scripts/_cloud_smoke.py",
+      "?? scripts/_cloud_status.py",
+      "?? scripts/_cloud_status_all.py",
+      "?? scripts/_cloud_upload_chunks.py",
+      "?? scripts/_cloud_upload_test.py",
+      "?? scripts/_setgen_bench.py",
+      "?? scripts/_setgen_fairness.py",
+      "?? scripts/_setgen_smoke.py",
+      "?? scripts/audit_vae_fallback.py",
+      "?? scripts/eval_f1_generator.py",
+      "?? scripts/eval_val_flow.py",
+      "?? scripts/make_blind_sheet.py",
+      "?? scripts/make_freeze_manifest.py",
+      "?? wer_all_buckets.txt",
+      "?? wer_d1_report.txt"
+    ]
+  },
+  "environment": {
+    "gpu": {
+      "nvidia_smi": "NVIDIA GeForce RTX 4060 Laptop GPU, 595.79, 8188 MiB"
+    },
+    "torch": {
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "bf16_supported": true
+    },
+    "instance_id": null,
+    "formal_start_utc": null
+  },
+  "files": [
+    {
+      "path": "docs/51_NO-GO分支_F1_VAE特征集合生成器_预注册.md",
+      "required": true,
+      "exists": true,
+      "bytes": 30538,
+      "sha256": "9751ba85d897bb325c9a84be36dd985be92dcd7ee3974087fe3837a29882d1a7"
+    },
+    {
+      "path": "pi/models/set_gen.py",
+      "required": true,
+      "exists": true,
+      "bytes": 9915,
+      "sha256": "feb214baf11ae071e4c9272b5f6921b3474ccc8dcc7bd72ffddf640f14925ea2"
+    },
+    {
+      "path": "pi/models/arms_v2.py",
+      "required": true,
+      "exists": true,
+      "bytes": 30904,
+      "sha256": "32bdfb70a8b4593b9e26a3b37d34b04595365d0c9d99dff85b31da04e7585b9e"
+    },
+    {
+      "path": "pi/models/dit.py",
+      "required": true,
+      "exists": true,
+      "bytes": 6065,
+      "sha256": "9e0949cdc142391b83410bd4bfb4e6ac59b834ce58a43ceabfc004aef300b167"
+    },
+    {
+      "path": "pi/models/latent_patch.py",
+      "required": true,
+      "exists": true,
+      "bytes": 967,
+      "sha256": "4836f0f2ee875bddc91181264bc5dd1e687571e3b49d2be081bf080b61ecc9cf"
+    },
+    {
+      "path": "pi/train/losses_v2.py",
+      "required": true,
+      "exists": true,
+      "bytes": 3272,
+      "sha256": "298847bd7aca4d7d165b7d9658d3c0dc17fc13dd36dda90f9fb02054f00b62d0"
+    },
+    {
+      "path": "pi/utils/common.py",
+      "required": true,
+      "exists": true,
+      "bytes": 2287,
+      "sha256": "e2fd42f26cfebd48e0da2fc95ccabae85d1d2113b85e61d985be112c47331fb9"
+    },
+    {
+      "path": "scripts/train_v2_fast.py",
+      "required": true,
+      "exists": true,
+      "bytes": 27311,
+      "sha256": "fd3bc92254fae622e9a4cb880a055e633fa98c7fe64da76ef64a6dca7dc4e960"
+    },
+    {
+      "path": "scripts/_setgen_smoke.py",
+      "required": true,
+      "exists": true,
+      "bytes": 16672,
+      "sha256": "95fd42262b958bc61863c8f9ac8c9cfc804aa3eaf1235b6f817906bcd061a3fb"
+    },
+    {
+      "path": "scripts/_setgen_bench.py",
+      "required": true,
+      "exists": true,
+      "bytes": 12428,
+      "sha256": "3b7a769bd19e6458fd7af2788fec2bc75645edb806302fc90346a9d95085b98e"
+    },
+    {
+      "path": "scripts/_setgen_fairness.py",
+      "required": true,
+      "exists": true,
+      "bytes": 12739,
+      "sha256": "2a86a6d5270bd2cd1dbf3512eb87e5f2054e554789669f70256115611535612d"
+    },
+    {
+      "path": "scripts/eval_val_flow.py",
+      "required": true,
+      "exists": true,
+      "bytes": 17024,
+      "sha256": "08ad04741980849a69dcad1522261d021edebb6a045f2c185bd1aecc99b8e9d8"
+    },
+    {
+      "path": "scripts/eval_f1_generator.py",
+      "required": true,
+      "exists": true,
+      "bytes": 35914,
+      "sha256": "3ea3d4362afcbac9aa3eefc34b9f9cbbb8a072a09d120bb91332b7584ade92ba"
+    },
+    {
+      "path": "scripts/make_blind_sheet.py",
+      "required": true,
+      "exists": true,
+      "bytes": 10988,
+      "sha256": "8cda1f1475e8eccc0f0afa9f73fba50697f3bd48f6e95868ed8e4ded4a5a189f"
+    },
+    {
+      "path": "scripts/_b0_quality_floor.py",
+      "required": true,
+      "exists": true,
+      "bytes": 3840,
+      "sha256": "e53ebfc6574808d28e0335bdae8975b45c4bbbdd99463bc4248c627b9285718d"
+    },
+    {
+      "path": "scripts/sample_v3.py",
+      "required": true,
+      "exists": true,
+      "bytes": 12490,
+      "sha256": "58629adfb9c1e5204124f07e6692ee011d35ccfeda1f69d8b25d938df36aea68"
+    },
+    {
+      "path": "scripts/audit_vae_fallback.py",
+      "required": true,
+      "exists": true,
+      "bytes": 31782,
+      "sha256": "cf47b00dd831fe4adfa963be3cce96aed9c2e9289aa5e7df92f1a96e9981666e"
+    },
+    {
+      "path": "runs/real/qwen15k/latents.npy",
+      "required": true,
+      "exists": true,
+      "bytes": 122880128,
+      "sha256": "0b53b6ff2b844f04497917e513824072ee285abf916dce16067288a4a9140a7d"
+    },
+    {
+      "path": "runs/real/qwen15k/manifest.json",
+      "required": true,
+      "exists": true,
+      "bytes": 991035,
+      "sha256": "2a75f5359e1e01f8f304c45b5a29c863e635acbef07752ad0857620dee326e73"
+    },
+    {
+      "path": "runs/real/qwen15k/split_v2.json",
+      "required": true,
+      "exists": true,
+      "bytes": 94008,
+      "sha256": "f6299de75f0bd82dc63fd8c6dabba38d197ba64028e296dfb68b794d2abff441"
+    },
+    {
+      "path": "runs/real/qwen15k/split_f1_monitor.json",
+      "required": true,
+      "exists": true,
+      "bytes": 137989,
+      "sha256": "4e85fec3a83dab7e0ab7bc4eb14cd2e85d02164e04966fee37f43fc100fb0621"
+    },
+    {
+      "path": "runs/real/qwen15k/text_emb.npz",
+      "required": true,
+      "exists": true,
+      "bytes": 1798396381,
+      "sha256": "716a8bb26763a5e82e97ee8fb8b7113e8461728b2877f9651b8daba3d59a0cc4"
+    },
+    {
+      "path": "runs/real/qwen15k/eval_caps_v2.json",
+      "required": true,
+      "exists": true,
+      "bytes": 2217,
+      "sha256": "c13f21d5ac61577665481cb9a53ecc64f8b428a6d2af226a67e4c450e48ef488"
+    },
+    {
+      "path": "runs/f1_setgen/caps_c3_512.json",
+      "required": true,
+      "exists": true,
+      "bytes": 36170,
+      "sha256": "ef6b7adedd455724fa87350783eb4028971d8d375d3d46d0a223ab68b99d35f0"
+    },
+    {
+      "path": "runs/c2_go_no_go/images_256.npy",
+      "required": true,
+      "exists": true,
+      "bytes": 2949120128,
+      "sha256": "d5de774d5b57d27af630c0db801372793d20ae707c40e15b3299807cb0ff318e"
+    },
+    {
+      "path": "D:\\ComfyUI-aki-v1.4\\ComfyUI-aki-v1.4\\models\\vae\\vae-ft-mse-840000-ema-pruned.safetensors",
+      "required": true,
+      "exists": true,
+      "bytes": 334641190,
+      "sha256": "735e4c3a447a3255760d7f86845f09f937809baa529c17370d83e4c3758f3c75"
+    }
+  ],
+  "missing_required": [],
+  "pilot_runs": [
+    {
+      "arm": "setgen",
+      "non_formal": true,
+      "purpose": "300 步真实数据链路 pilot；只验证训练/保存/加载，不作架构结论",
+      "out_dir": "runs/setgen_prep/pilot/setgen_pilot",
+      "command": "D:\\Pi\\.venv\\Scripts\\python.exe scripts\\train_v2_fast.py --arm setgen --data runs\\real\\qwen15k\\latents.npy --split_json runs\\real\\qwen15k\\split_v2.json --text_npz runs\\real\\qwen15k\\text_emb.npz --steps 300 --batch 8 --lr 1e-4 --width 128 --depth 4 --heads 4 --text_dropout 0.1 --val_every 100 --val_batch 32 --save_best --out runs\\setgen_prep\\pilot\\setgen_pilot",
+      "steps": 300,
+      "batch": 8,
+      "width": 128,
+      "depth": 4,
+      "heads": 4,
+      "val_loss": [
+        {
+          "step": 100,
+          "val_loss": 2.001938
+        },
+        {
+          "step": 200,
+          "val_loss": 1.999783
+        },
+        {
+          "step": 300,
+          "val_loss": 1.997473
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "runs/setgen_prep/pilot/setgen_pilot/model.pt",
+          "bytes": 7576643,
+          "sha256": "1ca9fa3671983a4fabc2d29deca4e0fc769a640bf840442fb085ca348af49a0f"
+        },
+        {
+          "path": "runs/setgen_prep/pilot/setgen_pilot/model_best.pt",
+          "bytes": 7577088,
+          "sha256": "c6ec279e0d75b43ad08188c7a17c81d6e359cf0f26f62dab6c603acafea119ae"
+        }
+      ]
+    },
+    {
+      "arm": "dit",
+      "non_formal": true,
+      "purpose": "300 步真实数据链路 pilot；只验证训练/保存/加载，不作架构结论",
+      "out_dir": "runs/setgen_prep/pilot/dit_pilot",
+      "command": "D:\\Pi\\.venv\\Scripts\\python.exe scripts\\train_v2_fast.py --arm dit --data runs\\real\\qwen15k\\latents.npy --split_json runs\\real\\qwen15k\\split_v2.json --text_npz runs\\real\\qwen15k\\text_emb.npz --steps 300 --batch 8 --lr 1e-4 --width 128 --depth 4 --heads 4 --text_dropout 0.1 --val_every 100 --val_batch 32 --save_best --out runs\\setgen_prep\\pilot\\dit_pilot",
+      "steps": 300,
+      "batch": 8,
+      "width": 128,
+      "depth": 4,
+      "heads": 4,
+      "val_loss": [
+        {
+          "step": 100,
+          "val_loss": 2.001906
+        },
+        {
+          "step": 200,
+          "val_loss": 1.99968
+        },
+        {
+          "step": 300,
+          "val_loss": 1.997292
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "runs/setgen_prep/pilot/dit_pilot/model.pt",
+          "bytes": 7523407,
+          "sha256": "1182b3507cc4b2e4bff41f5eddda125514cc5385617a9e581656b8ff22044904"
+        },
+        {
+          "path": "runs/setgen_prep/pilot/dit_pilot/model_best.pt",
+          "bytes": 7523886,
+          "sha256": "a7d029504f499dd7f8c37e13bdbf56e6e1f99f8c939b4ee44a9b352bd5c865dc"
+        }
+      ]
+    }
+  ],
+  "smoke_runs": [
+    {
+      "kind": "setgen_smoke",
+      "path": "runs/setgen_prep/smoke/smoke.json",
+      "non_formal": true,
+      "bytes": 3912
+    },
+    {
+      "kind": "setgen_smoke_lead",
+      "path": "runs/setgen_prep/smoke/smoke_lead.json",
+      "non_formal": true,
+      "bytes": 3912
+    },
+    {
+      "kind": "bench_v1",
+      "path": "runs/setgen_prep/smoke/bench_local.json",
+      "non_formal": true,
+      "bytes": 5421
+    },
+    {
+      "kind": "bench_v2",
+      "path": "runs/setgen_prep/smoke/bench_local_v2.json",
+      "non_formal": true,
+      "bytes": 8827
+    },
+    {
+      "kind": "fairness",
+      "path": "runs/setgen_prep/smoke/fairness.json",
+      "non_formal": true,
+      "bytes": 12338
+    },
+    {
+      "kind": "eval_val_flow",
+      "path": "runs/setgen_prep/smoke/eval_val_flow_smoke.json",
+      "non_formal": true,
+      "bytes": 53003
+    },
+    {
+      "kind": "eval_f1_generator",
+      "path": "runs/setgen_prep/smoke/eval_f1_smoke.json",
+      "non_formal": true,
+      "bytes": 8385
+    }
+  ],
+  "formal_runs": [],
+  "note": "draft 不是 Phase C 启动许可；phase_c_ready=false 时不得启动正式训练。"
+}

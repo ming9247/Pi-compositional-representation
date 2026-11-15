@@ -148,6 +148,8 @@
 3. 若未来仍要检验“函数基元”，必须把预算提高到 **K≥1k splats / 总维 ≥16k** 或使用 **VAE latent 作为基元内容**——但那已不是当前 4096 维 Go/No-Go 的范围，应另立预注册。
 4. 将本结果与 docs/43 §6 C4 的文献风险段合并，作为“低 token 预算 Gaussian tokenizer 不优于 patch AE”的方法学负结果记录。
 
+> **执行回填（2026-11-15）**：NO-GO 分支已启动本地准备（Phase L），见 [docs/51](51_NO-GO分支_F1_VAE特征集合生成器_预注册.md)（v1.1 预注册）与 [docs/52](52_NO-GO分支_本地准备结果.md)（Phase L 全 PASS：VAE val512 27.447±0.184 dB、setgen/dit 参数 +0.35%、联合置换 2.38e-7、真实 8 图 300 步 overfit ratio 0.355）。**Phase C 因无空闲云端服务器未启动**；本文件 C2 的 NO-GO 结论不受影响。
+
 ---
 
 ## 10. 产物与复现

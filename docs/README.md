@@ -2,6 +2,8 @@
 
 | 文档 | 内容 | 阅读顺序 |
 |---|---|---|
+| [52 NO-GO 分支 F1 本地准备结果](52_NO-GO分支_本地准备结果.md) | **Phase L 本地准备（执行结果）：latents 审计 17/17、VAE val512 512 张 27.447±0.184 dB、setgen/dit 参数 +0.35%、联合置换 2.38e-7、真实 8 图 300 步 overfit ratio 0.355、4060 full-step v2 bench 就绪、M1 公平性 PASS、C1/C2/G eval smoke 就绪；Phase C（2 seeds×2 臂 20k）因无空闲服务器未启动** | 0 |
+| [51 NO-GO 分支 F1：VAE 特征 + 集合生成器 预注册（v1.1）](51_NO-GO分支_F1_VAE特征集合生成器_预注册.md) | **预注册（审计后冻结）：冻结 VAE 4×32×32=4096 维内容；S=连续坐标+几何 attention 的 slot-wise 生成器 vs G=learned-PE DiT；C1 2 seeds val[256:768]、C2 B0 质量地板、G 阶段 512 caption×1 seed + CMMD 主判据；17 条 must-fix 修订表** | 0 |
 | [50 C2 重建-only Go/No-Go 结果](50_C2重建GoNoGo_结果.md) | **执行结果：G1 FAIL（K=256、4096 总维 C2=24.264 dB ≪30）、G2 FAIL（同 4096 维 patch AE=25.154，C2 −0.890 dB，CI [−0.967,−0.764]）、G3 PASS（4090 实测 6.549ms）→ NO-GO：退回“VAE 特征+集合生成器”，不启动 C3；4× 参数 C2-large 仅 25.046 dB，仍打不过 5.4M patch AE** | 0 |
 | [49 C2 重建-only Go/No-Go 预注册（v1.1）](49_C2重建GoNoGo_预注册.md) | **预注册协议（审计后冻结）：K=256、d=16（μ2+σ2+α1+h11）=4096 总维；8×8 patch AE=64token×64ch；G1 PSNR≥30、G2 4096 维 RD 优于 patch、G3 256² 解码<20ms；止损/seed/评测 val[256:768] 口径** | 0 |
 | [48 docs/47 建议执行结果：B0 + C + A-min 30k](48_B0_C_A30执行结果与裁决.md) | **执行回填：B0 FAIL（π R=0.1240/DiT 0.1571，视觉 0/128 可辨认）；C PASS（20k 3 seeds：none 1.1085±0.0061 vs fourier 1.0778±0.0054，Δ20=0.0306，3/3 同向）；A-min 30k seed0+1 仍 GRAY（fourier 0.9793±0.0007 vs none 1.0039±0.0015，Δ30=0.0247，距 PASS 阈值 0.025 差 0.0003）→ 不跑 40k；冻结 B1、保留 B2；转 C2 重建 Go/No-Go；π_fourier 0.9793 vs DiT 0.9778（+0.15%，基本持平）** | 0 |
