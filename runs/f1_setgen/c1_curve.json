@@ -1,0 +1,96 @@
+{
+  "schema_version": "f1_c1_curve/v1",
+  "provenance": "transcribed-from-cloud-stdout: 本文件由会话内云端 WebSSH 终端的实测输出转录生成（原文件在云端实例 ~/pi/runs/f1_setgen/ 下，尚未回传本机；数值逐位来自云端 scripts/f1_verdict.py / scripts/_b0_quality_floor.py 的打印输出）",
+  "eval_protocol": {
+    "val_split": "val[256:768] (512 imgs)",
+    "val_batch": 32,
+    "val_seed": 20240101,
+    "bootstrap": 1000,
+    "paired": true
+  },
+  "arms": {
+    "dit_s0": {
+      "eval_mean": 1.088731,
+      "ci95_mean": [
+        1.073169,
+        1.104615
+      ],
+      "median": 1.117999,
+      "std": 0.19042,
+      "vstd_p05": 0.801736246234264,
+      "best_step": 20000,
+      "drops": {
+        "17000->18000": 0.027557,
+        "18000->19000": 0.023737,
+        "19000->20000": 0.020465
+      },
+      "last3_18_19_20": "见云端 val_loss.csv（未回传）",
+      "all_finite": true
+    },
+    "setgen_s0": {
+      "eval_mean": 1.083932,
+      "ci95_mean": [
+        1.06883,
+        1.100384
+      ],
+      "median": 1.111909,
+      "std": 0.185794,
+      "vstd_p05": 0.7785602553829437,
+      "best_step": 20000,
+      "drops": {
+        "17000->18000": 0.027986,
+        "18000->19000": 0.023764,
+        "19000->20000": 0.020204
+      },
+      "last3_18_19_20": "见云端 val_loss.csv（未回传）",
+      "all_finite": true
+    },
+    "dit_s1": {
+      "eval_mean": 1.092595,
+      "ci95_mean": [
+        1.076817,
+        1.108894
+      ],
+      "median": 1.121193,
+      "std": 0.19029,
+      "vstd_p05": 0.7862347476882493,
+      "best_step": 20000,
+      "drops": {
+        "17000->18000": 0.02852,
+        "18000->19000": 0.024825,
+        "19000->20000": 0.021465
+      },
+      "last3_18_19_20": "见云端 val_loss.csv（未回传）",
+      "all_finite": true
+    },
+    "setgen_s1": {
+      "eval_mean": 1.089822,
+      "ci95_mean": [
+        1.075228,
+        1.105785
+      ],
+      "median": null,
+      "std": null,
+      "vstd_p05": 0.7636137253657633,
+      "best_step": 20000,
+      "drops": {
+        "17000->18000": 0.029664,
+        "18000->19000": 0.025175,
+        "19000->20000": 0.021398
+      },
+      "last3_18_19_20": "见云端 val_loss.csv（未回传）",
+      "all_finite": true
+    }
+  },
+  "delta_by_seed": {
+    "0": -0.004799,
+    "1": -0.002773
+  },
+  "mean_delta": -0.003786,
+  "max_delta": -0.002773,
+  "collapse": [],
+  "c1_status": "PASS",
+  "extension_rule_triggered": true,
+  "extension_rule_executed": false,
+  "extension_rule_note": "docs/51 §0.3 C1 扩展规则条件满足（两臂 best_step=20k 且 18k/19k/20k 逐点 val 降幅均 >0.015，实测 0.0202–0.0297），但 §0.3 对 C2 FAIL 规定「不扩预算」，故 30k 重训未执行；此为对执行顺序的显式偏离记录。"
+}

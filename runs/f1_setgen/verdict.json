@@ -1,0 +1,29 @@
+{
+  "schema_version": "f1_verdict/v1",
+  "provenance": "transcribed-from-cloud-stdout: 本文件由会话内云端 WebSSH 终端的实测输出转录生成（原文件在云端实例 ~/pi/runs/f1_setgen/ 下，尚未回传本机；数值逐位来自云端 scripts/f1_verdict.py / scripts/_b0_quality_floor.py 的打印输出）",
+  "verdict": "F1-NO-GO(generation)",
+  "c1": {
+    "status": "PASS",
+    "reason": "mean Δ ≤ +0.005 and max Δ_seed ≤ +0.020",
+    "delta_by_seed": {
+      "0": -0.004799,
+      "1": -0.002773
+    },
+    "mean_delta": -0.003786,
+    "max_delta": -0.002773,
+    "any_collapse": false
+  },
+  "c2": {
+    "status": "FAIL",
+    "reason": "R<0.30 (independent FAIL condition; blind review not required)",
+    "R_S": 0.12832611894065635,
+    "R_G": 0.15856546863836,
+    "same_caption_seed_rms_median_S": 1.2281325459480286,
+    "same_caption_seed_rms_median_G": 1.243153691291809
+  },
+  "g": {
+    "status": "NOT_RUN",
+    "reason": "docs/51 §0.3：C2 FAIL → 停止 F1 生成侧主张；不跑 512 图、不扩预算"
+  },
+  "archive_rule": "docs/51 §0.4 唯一归档矩阵：C1 PASS + C2 FAIL → F1-NO-GO(generation)"
+}

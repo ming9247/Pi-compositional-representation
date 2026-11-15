@@ -99,7 +99,7 @@ def _read_json(path: str):
         return None
 
 
-def build_manifest(phase_c: bool) -> dict:
+def build_manifest(phase_c: bool, instance: dict | None = None) -> dict:
     files = []
     missing = []
     for rel in REQUIRED_FILES:
@@ -170,16 +170,36 @@ def build_manifest(phase_c: bool) -> dict:
         "environment": {
             "gpu": _gpu_info(),
             "torch": torch_info,
-            "instance_id": None,
-            "formal_start_utc": None,
+            "instance_id": (instance or {}).get("instance_id"),
+            "formal_start_utc": (instance or {}).get("formal_start_utc"),
+            "instance": instance or {},
         },
         "files": files,
         "missing_required": missing,
         "pilot_runs": pilot.get("runs", []),
         "smoke_runs": smoke_runs,
-        "formal_runs": [],
+        "formal_runs": FORMAL_RUNS,
         "note": "draft 不是 Phase C 启动许可；phase_c_ready=false 时不得启动正式训练。",
     }
+
+
+# Phase C 正式 run 登记（docs/52 §5.1/§5.2）；结果 JSON 的 SHA256 在回传后由
+# scripts/f1_verdict.py 生成的 verdict.json 固定，云端原文件见 runs/f1_setgen/README_artifacts.md。
+FORMAL_RUNS = [
+    {"stage": "C1", "arm": "dit", "seed": 0, "steps": 20000, "out": "runs/f1_setgen/c1/dit_s0",
+     "eval": "runs/f1_setgen/c1/eval_dit_s0.json", "val_flow_loss_mean": 1.088731},
+    {"stage": "C1", "arm": "setgen", "seed": 0, "steps": 20000, "out": "runs/f1_setgen/c1/setgen_s0",
+     "eval": "runs/f1_setgen/c1/eval_setgen_s0.json", "val_flow_loss_mean": 1.083932},
+    {"stage": "C1", "arm": "dit", "seed": 1, "steps": 20000, "out": "runs/f1_setgen/c1/dit_s1",
+     "eval": "runs/f1_setgen/c1/eval_dit_s1.json", "val_flow_loss_mean": 1.092595},
+    {"stage": "C1", "arm": "setgen", "seed": 1, "steps": 20000, "out": "runs/f1_setgen/c1/setgen_s1",
+     "eval": "runs/f1_setgen/c1/eval_setgen_s1.json", "val_flow_loss_mean": 1.089822},
+    {"stage": "C2", "arm": "both", "seed": None, "steps": 40, "cfg": 1.0, "n_images_per_arm": 128,
+     "out": "runs/f1_setgen/c2/gen", "metric": "runs/f1_setgen/c2_r.json",
+     "R_setgen": 0.12832611894065635, "R_dit": 0.15856546863836},
+    {"stage": "G", "arm": None, "seed": None, "steps": None, "status": "NOT_RUN",
+     "reason": "docs/51 §0.3：C2 FAIL → 停止 F1 生成侧主张；不跑 512 图"},
+]
 
 
 def main() -> int:
@@ -187,10 +207,23 @@ def main() -> int:
     ap.add_argument("--out", default="runs/f1_setgen/freeze_manifest.draft.json")
     ap.add_argument("--phase_c", action="store_true",
                     help="仅当必需文件齐全且 git 干净时生成 phase_c_ready=true 的清单")
+    ap.add_argument("--instance-id", default=None, help="云端实例标识")
+    ap.add_argument("--instance-sku", default=None, help="云端 GPU SKU")
+    ap.add_argument("--instance-host", default=None, help="云端接入地址（WebSSH 主机:端口）")
+    ap.add_argument("--formal-start-utc", default=None, help="正式训练开始时间（UTC ISO8601）")
+    ap.add_argument("--formal-end-utc", default=None, help="正式阶段结束时间（UTC ISO8601）")
     args = ap.parse_args()
     out = args.out if os.path.isabs(args.out) else os.path.join(ROOT, args.out)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    payload = build_manifest(args.phase_c)
+    instance = {
+        "instance_id": args.instance_id,
+        "sku": args.instance_sku,
+        "host": args.instance_host,
+        "formal_start_utc": args.formal_start_utc,
+        "formal_end_utc": args.formal_end_utc,
+        "access": "Cephalon WebSSH (WeTTY) 浏览器终端；无 sshd 登录，产物通过 base64 回传本机",
+    }
+    payload = build_manifest(args.phase_c, instance)
     tmp = out + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
