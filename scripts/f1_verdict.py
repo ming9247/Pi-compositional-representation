@@ -157,10 +157,14 @@ def read_c2(r_path, blind_scores, blind_key):
     if (r["pi"].get("b0_verdict") == "ERROR" or r["dit"].get("b0_verdict") == "ERROR"
             or same_s is None or same_g is None or float(same_s) < 1e-6 or float(same_g) < 1e-6):
         status, reason = "FAIL", "R ERROR or same-caption seed median < 1e-6"
+    elif rs < 0.30 or rg < 0.30:
+        # docs/51 §0.3：C2 FAIL 判据是「任一 R<0.30 或任一臂盲看 >50% 不可辨认」的析取；
+        # R<0.30 是独立 FAIL 条件，不因盲看尚未评分而被挂起为 INCOMPLETE。
+        status, reason = "FAIL", "R<0.30 (independent FAIL condition; blind review not required)"
     elif ps is None or pg is None:
         status, reason = "INCOMPLETE", "blind scores incomplete (need reviewer-scored 0/1)"
-    elif rs < 0.30 or rg < 0.30 or ps < 0.50 or pg < 0.50:
-        status, reason = "FAIL", "R<0.30 or blind recognizability <50%"
+    elif ps < 0.50 or pg < 0.50:
+        status, reason = "FAIL", "blind recognizability <50%"
     elif rs >= 0.50 and rg >= 0.50 and ps >= 0.50 and pg >= 0.50:
         status, reason = "PASS", "R_S/R_G>=0.50 and blind both >=50%"
     else:
