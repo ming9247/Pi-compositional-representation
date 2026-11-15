@@ -580,12 +580,23 @@ class PiV2Backbone(nn.Module):
 # 工厂
 # ----------------------------------------------------------------------------
 _ARMS = {"dit": DiTBackbone, "mmdit": MMDiTBackbone, "pi": PiBackbone,
-         "pi_v2a": PiV2Backbone, "pi_v2b": PiV2Backbone}
+         "pi_v2a": PiV2Backbone, "pi_v2b": PiV2Backbone,
+         # setgen 在 build_arm 内 lazy import（pi.models.set_gen 反向依赖本模块，
+         # 顶层 import 会形成循环）。值为 None 只作注册占位，实际构造走 build_arm 分支。
+         "setgen": None, "setgen_nogeo": None}
 
 
 def build_arm(name: str, cfg: ArmConfig) -> nn.Module:
     if name not in _ARMS:
         raise ValueError(f"unknown arm {name!r}; choose from {list(_ARMS)}")
+    if name in ("setgen", "setgen_nogeo"):
+        # 仅新增 arm 分支；既有 arm 代码路径不受影响。
+        from pi.models.set_gen import SetGenBackbone   # lazy import，避免循环依赖
+        if name == "setgen_nogeo":
+            # docs/51 §3.3 S0：纯 set attention，关闭几何 attention bias 与 Fourier2D。
+            setattr(cfg, "setgen_use_geo", False)
+            setattr(cfg, "setgen_use_fourier", False)
+        return SetGenBackbone(cfg)
     if name == "pi_v2a":
         cfg.pi_v2_mode = "cross"
     elif name == "pi_v2b":

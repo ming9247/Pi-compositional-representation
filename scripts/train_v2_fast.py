@@ -7,6 +7,10 @@
 4) 可选 torch.compile（--compile），编译模型用于前向，EMA/保存仍用原模型。
 5) 可选 channels_last 不需要（无卷积）。
 
+公平性（M1，见 docs/51 v1.1）：--init_seed 控制模型初始化；--data_seed 用独立
+torch.Generator 控制 batch indices/z0/t/text_dropout（不消耗全局 RNG）；
+--shared_init_from dit 让 setgen/setgen_nogeo 从同 cfg 的 dit 拷贝共享参数初始化。
+
 其余参数/产物（model.pt / loss.csv / RESULT 行）与 train_v2.py 完全一致，便于对比。
 """
 
@@ -119,9 +123,59 @@ def concept_targets_for(n, c, seed=0, device="cpu"):
     return (torch.rand(n, c, generator=g) > 0.5).float().to(device)
 
 
+def build_arm_fair(arm: str, cfg: ArmConfig, init_seed: int,
+                   shared_init_from: str = "") -> tuple[torch.nn.Module, dict]:
+    """按公平性协议（docs/51 v1.1 M1）构建模型。
+
+    - 模型初始化完全由 `init_seed` 控制：build_arm 前 set_seed(init_seed)。
+    - `shared_init_from="dit"` 时（仅 setgen/setgen_nogeo）：先 set_seed(init_seed)
+      建一个同 cfg 的 dit，再 reset seed 建 setgen；随后把两臂**同名同 shape 的参数**
+      从 dit 拷贝到 setgen。dmu/log_sigma/bias_raw/Fourier 等 setgen 独有参数保留
+      自身初始化（同一 init_seed 下与非共享构建一致）。
+    返回 (model_cpu, info)，info 含 copied/skipped key 列表，便于 fairness 检查。
+    """
+    if shared_init_from and arm not in ("setgen", "setgen_nogeo"):
+        raise ValueError(
+            f"--shared_init_from 仅支持 arm=setgen/setgen_nogeo（收到 arm={arm!r}）"
+        )
+    info = {
+        "init_seed": int(init_seed),
+        "shared_init_from": shared_init_from or None,
+        "copied_keys": [],
+        "skipped_keys": [],
+        "ref_params": 0,
+    }
+    ref_sd = None
+    if shared_init_from:
+        set_seed(int(init_seed))
+        ref = build_arm(shared_init_from, cfg)
+        ref_sd = {k: v.detach().clone() for k, v in ref.state_dict().items()}
+        info["ref_params"] = count_params(ref)
+        del ref
+    set_seed(int(init_seed))
+    model = build_arm(arm, cfg)
+    if ref_sd is not None:
+        with torch.no_grad():
+            for name, p in model.named_parameters():
+                if name in ref_sd and tuple(ref_sd[name].shape) == tuple(p.shape):
+                    p.copy_(ref_sd[name])
+                    info["copied_keys"].append(name)
+                else:
+                    info["skipped_keys"].append(name)
+    return model, info
+
+
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", default="pi", choices=["dit", "mmdit", "pi", "pi_v2a", "pi_v2b"])
+    ap = argparse.ArgumentParser(
+        epilog=(
+            "公平性（M1）：--init_seed 控制模型初始化；--data_seed 用独立 torch.Generator "
+            "控制 batch indices/z0/t/text_dropout，不消耗全局 RNG。默认 --init_seed=-1 时"
+            "初始化沿用 --seed（既有 arm 初始化行为不变）；但训练循环改用独立 Generator，"
+            "因此即使 --seed 相同，训练数据/噪声序列也与旧版不同（旧版用全局 RNG）。"
+        )
+    )
+    ap.add_argument("--arm", default="pi",
+                    choices=["dit", "mmdit", "pi", "pi_v2a", "pi_v2b", "setgen", "setgen_nogeo"])
     ap.add_argument("--v2_pos", choices=["none", "fourier"], default="none",
                     help="π_v2 位置编码模式（透传 ArmConfig.v2_pos）")
     ap.add_argument("--v2_op_mode", choices=["legacy", "bounded"], default="legacy",
@@ -157,6 +211,12 @@ def main():
     ap.add_argument("--n_concepts", type=int, default=8)
     ap.add_argument("--match_params_to", type=int, default=0)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--init_seed", type=int, default=-1,
+                    help="模型初始化 seed；-1=沿用 --seed（默认 -1，既有 arm 初始化行为不变）")
+    ap.add_argument("--data_seed", type=int, default=0,
+                    help="训练数据/噪声/text_dropout 的独立 Generator seed（默认 0；不再消耗全局 RNG）")
+    ap.add_argument("--shared_init_from", default="", choices=["", "dit"],
+                    help="仅 setgen/setgen_nogeo：从同 cfg 的 dit 拷贝同名同 shape 共享参数（公平初始化）")
     ap.add_argument("--max_hours", type=float, default=10.0)
     ap.add_argument("--ema_decay", type=float, default=0.999)
     ap.add_argument("--ema_every", type=int, default=10, help="每 N 步更新一次 EMA")
@@ -167,6 +227,9 @@ def main():
     args = ap.parse_args()
     if not 0.0 <= args.text_dropout <= 1.0:
         ap.error("--text_dropout 必须在 [0,1] 内")
+    if args.shared_init_from and args.arm not in ("setgen", "setgen_nogeo"):
+        ap.error("--shared_init_from 目前只支持 arm=setgen/setgen_nogeo")
+    init_seed = args.seed if args.init_seed < 0 else int(args.init_seed)
 
     # π_v2 新字段由 model-eng 在 arms_v2.py 添加；未合入时用 setattr 兜底，
     # 保证本脚本在对方改完前也能构造/训练（多余字段只在保存 ckpt 时进入 cfg）。
@@ -252,11 +315,18 @@ def main():
     elif args.save_best:
         print("WARNING: --save_best 需要 val 集：真实数据请配 --split_json；本次不会生成 model_best.pt", flush=True)
 
-    model = build_arm(args.arm, cfg).to(dev)
+    model, init_info = build_arm_fair(args.arm, cfg, init_seed, args.shared_init_from)
+    model = model.to(dev)
     print(f"arm={args.arm} params={count_params(model)/1e6:.2f}M w{cfg.width} L{cfg.depth} "
           f"text={'npz' if args.text_npz else args.text_mode}(dim{cfg.text_dim},len{cfg.text_len}) aux={args.aux or '-'} "
           f"pcgrad={args.pcgrad} compile={args.compile} ema_every={args.ema_every} td={args.text_dropout} "
-          f"v2_pos={args.v2_pos} v2_op_mode={args.v2_op_mode} v2_geo_cap={args.v2_geo_cap}")
+          f"v2_pos={args.v2_pos} v2_op_mode={args.v2_op_mode} v2_geo_cap={args.v2_geo_cap} "
+          f"init_seed={init_seed}(arg={args.init_seed}) data_seed={args.data_seed} "
+          f"shared_init_from={args.shared_init_from or '-'}")
+    if init_info["copied_keys"]:
+        print(f"[fair-init] copied {len(init_info['copied_keys'])} shared params from "
+              f"{args.shared_init_from} (ref {init_info['ref_params']/1e6:.2f}M); "
+              f"kept {len(init_info['skipped_keys'])} setgen-specific params from own init", flush=True)
 
     fwd = model
     if args.compile:
@@ -388,22 +458,25 @@ def main():
     if resume_loss is not None and start_step > 0:
         _k = min(start_step, int(resume_loss.numel()))
         loss_buf[:_k] = resume_loss[:_k].to(dev)
+    # 公平性（M1）：训练数据/噪声/文本 dropout 全部用独立 Generator，不消耗全局 RNG。
+    # 两臂给同一 --data_seed 时，前 100 个 batch 的 indices/z0/t/dropout 逐位一致。
+    data_gen = torch.Generator(device=dev).manual_seed(args.data_seed)
     t0 = time.time()
     stopped = False
     step = start_step
     last_parts = {}          # 仅在记录步转 float
     td_batches = 0           # 被整 batch 丢文本的步数（仅日志）
     while step < args.steps:
-        idx = torch.randint(0, N, (args.batch,), device=dev)
+        idx = torch.randint(0, N, (args.batch,), device=dev, generator=data_gen)
         z1 = Tok[idx]
-        z0 = torch.randn_like(z1)
-        t = torch.sigmoid(torch.randn(args.batch, device=dev)).clamp(1e-3, 1 - 1e-3)
+        z0 = torch.randn(z1.shape, device=dev, generator=data_gen)
+        t = torch.sigmoid(torch.randn(args.batch, device=dev, generator=data_gen)).clamp(1e-3, 1 - 1e-3)
         tt = t[:, None, None]
         zt = (1 - tt) * z0 + tt * z1
         target = z1 - z0
         txt, txt_pool, txt_mask, _null = get_text(idx)
         # CFG 训练：每 batch 用一个标量决定是否整 batch 丢文本（放在 aux/forward 之前）
-        if args.text_dropout > 0 and torch.rand(1).item() < args.text_dropout:
+        if args.text_dropout > 0 and torch.rand(1, device=dev, generator=data_gen).item() < args.text_dropout:
             txt, txt_pool, txt_mask = apply_text_dropout(txt, txt_pool, txt_mask, _null, args.batch)
             td_batches += 1
 
