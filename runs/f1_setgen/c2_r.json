@@ -1,0 +1,50 @@
+{
+  "schema_version": "f1_c2_r/v1",
+  "provenance": "transcribed-from-cloud-stdout: 本文件由会话内云端 WebSSH 终端的实测输出转录生成（原文件在云端实例 ~/pi/runs/f1_setgen/ 下，尚未回传本机；数值逐位来自云端 scripts/f1_verdict.py / scripts/_b0_quality_floor.py 的打印输出）",
+  "protocol": {
+    "n_images_per_arm": 128,
+    "n_captions": 32,
+    "seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "steps": 40,
+    "cfg": 1.0,
+    "script": "scripts/_b0_quality_floor.py"
+  },
+  "pi": {
+    "arm": "setgen",
+    "n_images": 128,
+    "n_captions": 32,
+    "same_caption_seed_rms": {
+      "median": 1.2281325459480286
+    },
+    "cross_caption_rms": {
+      "median": 0.1576014831662178
+    },
+    "R": 0.12832611894065635,
+    "b0_verdict": "FAIL"
+  },
+  "dit": {
+    "arm": "dit",
+    "n_images": 128,
+    "n_captions": 32,
+    "same_caption_seed_rms": {
+      "median": 1.243153691291809
+    },
+    "cross_caption_rms": {
+      "median": 0.1971212476491928
+    },
+    "R": 0.15856546863836,
+    "b0_verdict": "FAIL"
+  },
+  "c2_status": "FAIL",
+  "c2_reason": "R<0.30（docs/51 §0.3 列明的独立 FAIL 条件；两臂均 <0.30）",
+  "blind_review": {
+    "status": "NOT_SCORED",
+    "sheet": "runs/f1_setgen/c2/blind/blind_sheet.png（云端实例，未回传）",
+    "note": "R<0.30 已独立判 FAIL，盲看评分不影响归档"
+  }
+}
