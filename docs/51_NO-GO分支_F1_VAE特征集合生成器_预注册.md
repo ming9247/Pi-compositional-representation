@@ -1,10 +1,12 @@
 # 51 档 2 方向 C · NO-GO 分支 F1：VAE 特征 + 集合生成器 · 预注册协议（v1.1 冻结版）
 
-> 日期：2026-11-15（v1.0 草案 → v1.1 冻结）
+> 日期：2026-11-15（v1.0 草案 → v1.1 冻结；**Phase C 已于 2026-11-15 执行完毕，结果见 docs/52**）
 > 性质：**预注册（先写协议、后跑正式结果）**。v1.1 依据独立审计 `runs/setgen_prep/protocol_audit.md`（M1–M17）修订“口径可执行性/公平性”，**不改变三项大方向**：内容固定为冻结 VAE 特征、只比较生成器结构、Phase C 前不得启动正式 run。修订摘要见 §10。
 > 依据：[docs/43](43_架构下一步路线图.md) §11（C2 重建不达标 → 退回“VAE 特征 + 集合生成器”）、[docs/50](50_C2重建GoNoGo_结果.md) §9（NO-GO 分支四条）、[docs/49](49_C2重建GoNoGo_预注册.md)（预注册格式与统计口径）
 > 目标：回答唯一一个问题——**在内容固定为冻结 SD1.5 VAE 的 4×32×32=4096 维潜特征、同 token/参数量/步数预算下，连续坐标位置编码 + 几何 attention bias 的 slot-wise 生成器（S）相对于 learned per-slot PE 的 DiT（G），在 val-flow-loss 与生成可用性上是否不劣、并是否在多样性/条件敏感性上更好？**
 > 诚实定位：**S 臂不是完整的“无序变长函数基元集合生成器”**（μ/σ 是全局 per-slot 可学习参数，不是由内容预测的 per-sample 量；K 固定 64）。真正的 set-to-set/变长生成需另立预注册（见 §8.2）。
+>
+> **执行回填（2026-11-15 夜）**：Phase C 在单台 RTX 4090 上执行 C1（2 臂 × 2 seeds × 20k）与 C2（128 图/臂）。**C1 = PASS**（mean Δ = −0.003786）；**C2 = FAIL**（R_S 0.1283 / R_G 0.1586 < 0.30）→ 按 §0.3/§0.4 停止规则，**G 阶段未启动**，归档 **`F1-NO-GO(generation)`**。正式数字与逐条一致性核对见 **docs/52 §5**。
 
 ---
 
@@ -12,7 +14,7 @@
 
 ### 0.1 两阶段结构
 
-本协议分 **Phase L（本地，零云端）** 与 **Phase C（云端，需空闲服务器）**。目前没有空闲服务器，**只能执行 Phase L**；Phase C 的任何正式 run 必须在服务器可用、协议冻结（本 v1.1）、`runs/f1_setgen/freeze_manifest.json` 生成、且 §7.1 的公平性/评测脚本全部就绪之后才能开始。
+本协议分 **Phase L（本地，零云端）** 与 **Phase C（云端，需空闲服务器）**。Phase C 已在 2026-11-15 夜于单台 RTX 4090 上执行完毕（结果见 docs/52）；Phase C 的任何正式 run 必须在服务器可用、协议冻结（本 v1.1）、`runs/f1_setgen/freeze_manifest.json` 生成、且 §7.1 的公平性/评测脚本全部就绪之后才能开始。
 
 - Phase L 全部门通过 → 记 **“本地就绪”**，允许在服务器可用时进入 Phase C。
 - Phase L 任一门失败 → 修代码/数据后重跑；**不得上云**。
@@ -208,6 +210,7 @@ v = VelHead(h)                            # (B,64,64)
 | G 阶段指标 | `scripts/eval_f1_generator.py`、`runs/setgen_prep/smoke/eval_f1_smoke.json` | ✅ PASS（合成 128/臂 smoke；非正式） |
 | 协议审计 | `runs/setgen_prep/protocol_audit.md`（M1–M17） | ✅ 完成（v1.1 已逐条吸收） |
 | 本地 pilot（非正式） | `runs/setgen_prep/pilot/{setgen_pilot,dit_pilot}` + `pilot_manifest.json`（`non_formal:true`） | ✅ 完成（manifest 含命令/SHA256） |
+| **Phase C 正式运行** | 云端 RTX 4090：C1 4 个 20k run + C2 采样 + `verdict.json` / `c1_curve.json` / `c2_r.json` | ✅ 已执行（**C1 PASS / C2 FAIL → F1-NO-GO(generation)**；数字见 docs/52 §5） |
 
 ### 7.2 冻结 manifest（Phase C 前生成）
 
