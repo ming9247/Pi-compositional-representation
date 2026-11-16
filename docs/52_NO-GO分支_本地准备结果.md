@@ -219,6 +219,17 @@
 | 云端环境 | torch 2.7.1+cu126 / diffusers 0.29.1 / transformers 4.38.2（用户级 pip，无 root） |
 | 代码冻结 | git commit `5f81173`（F1 代码 + docs/51 v1.1 + docs/52 冻结），`runs/f1_setgen/freeze_manifest.draft.json` 的必需文件 0 缺失 |
 
+### 5.5.1 云端原始产物**尚未回传**（重要边界）
+
+本节的 C1/C2 数字来自云端脚本的**实际执行输出**（已在会话内逐位转录进 `runs/f1_setgen/{c1_curve,c2_r,verdict}.json`），但**云端原始文件**（4 份 `eval_*.json` 的逐图 loss、4 份 `val_loss.csv` 曲线、C2 的 256 张生成图与 `latents.npy`、盲看 sheet、**4 个 `model_best.pt`（唯一副本，~1.3 GB）**）**仍留在云端实例磁盘上，尚未回传本机**。
+
+原因（2026-11-16 10:20 经端脑云 API 实测）：实例 `2121906736830234624` 是 **7 小时周套餐（`wt_time_plan`）**，可用窗口 2026-11-15 18:07:47 起、**01:07:47 到期自动关闭**（`close_way: expired`），容器随即销毁（WebSSH 入口 502）；**磁盘按平台承诺保留到 2026-11-19 01:09**（控制台显示「2 天 14 小时后释放」）。但重开需要一台空闲 GPU，而该显卡已被他人占用：`operate_type=4`（MACHINE_WITHOUT_GPU）返回 `30011 当前应用状态不允许该操作`，`operate_type=2`（MACHINE）返回 `50000 mission_kind not found`，用户 10:02 的新开机尝试 3 秒即失败。
+
+**因此：**
+- 归档结论本身**不受影响**——C1/C2 的数值、判据、扩展规则触发判定与 `F1-NO-GO(generation)` 已固定在本仓库 JSON 与本文件 §5.0–§5.4 中；
+- 但**四个 checkpoint 可能永久丢失**（若在 2026-11-19 01:09 前无法重开），届时**不可复现、不可重跑 C2**；
+- 恢复步骤与回传通道已写死在 `runs/f1_setgen/README_artifacts.md` §5.2 与 `scripts/f1_pack_artifacts.sh`、`scripts/f1_serve_artifacts.sh`、`scripts/emit.sh`。
+
 ### 5.6 评测工具链 smoke（全部非正式，Phase L 阶段）
 
 | 工具 | 冒烟产物 | 实测摘要 | 判定 |

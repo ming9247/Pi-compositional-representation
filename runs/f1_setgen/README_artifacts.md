@@ -55,3 +55,31 @@
 ## 5. 回传方式（待实例可访问时执行）
 
 云端已打包 `f1_results.tgz`（50 MB，含 §3 中除 `model_best.pt` 与 `cfgs/` 外的全部）与 `f1_small.tgz`（仅 JSON/CSV/log）。回传需一个**新的 WebSSH 链接**（旧链接 token 已过期，服务端 socket 已关闭）。
+
+### 5.1 当前阻塞原因（2026-11-16 10:20 实测）
+
+| 事实 | 证据 |
+|---|---|
+| 实例不是被手动关闭，而是**套餐时长到期** | `GET /user/missions/2121906736830234624` → `close_way: "expired"`、`expired_at: 2026-11-16T01:07:47`、`closed_at: 01:09:27`（该 `wt_time_plan` 的可用窗口为 7 小时，18:07:47 起算） |
+| 容器已销毁，旧 WebSSH 入口失效 | `http://wp08.unicorn.org.cn:32542/` → **502 Bad Gateway**（端口仍在，后端已下线） |
+| **磁盘仍保留** | 同一响应的 `free_at: 2026-11-19T01:09:27`；控制台卡片显示「2 天 14 小时后释放」 |
+| 无法无 GPU 重开 | `PUT /user/missions/operate {mission_id, operate_type:4}`（MACHINE_WITHOUT_GPU）→ `code 30011 当前应用状态不允许此操作` |
+| 普通重启也不可用 | `PUT /user/missions/operate {mission_id, operate_type:2}`（MACHINE）→ `code 50000 mission_kind not found`（计划类 mission 不支持该操作） |
+| 显卡已被他人占用 | 用户 10:02 的新开机尝试（mission `2122148298784243712`，`wt_time_plan`）3 秒即 `done`，即分不到 GPU |
+
+**结论：在有一台空闲 RTX 4090 之前无法回传**；且即便重开，也需确认平台会把保留磁盘重新挂到该实例上。
+
+### 5.2 恢复步骤（有空闲 4090 后执行）
+
+1. 在控制台「算力中心」找到应用编号 `2121906736830234624` 的卡片 → **重新开机**（或用 API `PUT /user/missions/operate`，`operate_type=2`）。
+2. 拿到新的 WebSSH 链接后，在实例内执行：
+   ```bash
+   bash scripts/f1_pack_artifacts.sh              # 结论级产物，约 60 MB
+   bash scripts/f1_pack_artifacts.sh --with-ckpt  # 另含 4 个 model_best.pt，约 1.3 GB
+   ```
+3. 传输二选一：
+   - **Wetty 文件协议**（已验证可用）：实例内 `bash scripts/emit.sh /tmp/f1fetch/f1_results.tgz`，浏览器侧拦截 `URL.createObjectURL` 拿 blob，再 POST 到本机 `scripts/_local_file_server.py`（`PUT /upload/<name>?dir=<sub>`）。
+   - **临时 HTTP**：实例内 `bash scripts/f1_serve_artifacts.sh 18080 /tmp/f1fetch`，本机用 `wget http://<host>:18080/f1_results.tgz`（需端口可达）。
+4. 拉回后用**云端原文件覆盖本机转录版**（`runs/f1_setgen/{verdict,c1_curve,c2_r}.json`），并在 `docs/52 §5` 补记 md5 与回传时间。
+
+> 提醒：`model_best.pt` 只存在于该实例。**若在 2026-11-19 01:09 前无法重开，四个 C1 checkpoint 将永久丢失**；C1/C2 的数值结论仍由本仓库的 JSON 与 docs/52 §5 固定，但不可复现、不可重跑 C2。
