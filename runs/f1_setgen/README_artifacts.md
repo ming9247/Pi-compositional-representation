@@ -71,15 +71,39 @@
 
 ### 5.2 恢复步骤（有空闲 4090 后执行）
 
-1. 在控制台「算力中心」找到应用编号 `2121906736830234624` 的卡片 → **重新开机**（或用 API `PUT /user/missions/operate`，`operate_type=2`）。
-2. 拿到新的 WebSSH 链接后，在实例内执行：
-   ```bash
-   bash scripts/f1_pack_artifacts.sh              # 结论级产物，约 60 MB
-   bash scripts/f1_pack_artifacts.sh --with-ckpt  # 另含 4 个 model_best.pt，约 1.3 GB
-   ```
-3. 传输二选一：
+**重试机制已自动化**：`scripts/f1_try_reboot.py` 会调用控制台自己的重启接口并跟踪异步任务：
+
+```bash
+python3 scripts/f1_try_reboot.py --watch 2      # 尝试 + 跟踪；退出码 2=GPU 被占用(未计费) / 0=已启动
+python3 scripts/f1_try_reboot.py --status-only   # 只查状态，零费用
+```
+
+实际使用的请求体（抓自控制台前端，缺 `mission_type`/`billing_type` 会报 `mission_kind not found`）：
+
+```json
+PUT /cephalon/user-center/v1/user/missions/operate
+{"mission_id":"2121906736830234624","operate_type":2,"mission_type":"wt_time_plan",
+ "billing_type":"time_plan_hour","buy_duration":1,"auto_renewal":false,
+ "white_device_ids":[],"black_device_ids":[],"extra_service_list":[]}
+```
+
+- GPU 空闲时：该请求返回 `code 20000`（`after_task_status: doing`），随后异步任务拿到 GPU 并起机；**计费从此刻开始**（2060 脑力值/小时 ≈ ¥2.06）。
+- GPU 被占用时：异步任务 `state: failed`、`device_id: null`，**不计费**，可放心高频重试（2026-11-16 10:21 / 10:29 两次实测均如此）。
+
+**⚠️ 关键未知项：重启起来的是不是带旧磁盘的同一台机器。** 「重新开机」会新建一个 restart 任务（`old_mission_id` 指向原实例、`mission_batch_id=0`），平台可能把它当成**全新实例**（初始化过的空盘）。因此**开机后第一件事**是：
+
+```bash
+ls ~/pi/runs/f1_setgen      # 存在 = 旧磁盘挂回来了（产物可取）；不存在 = 空机，旧数据不可得
+```
+
+若为空机 → **立即停机**（别烧钱），并按 docs/52 §5.5.1 记录"云端原始产物永久丢失"。
+
+回传步骤（确认旧磁盘在之后）：
+
+1. 实例内执行 `bash scripts/f1_pack_artifacts.sh`（结论级 ~60 MB）或 `--with-ckpt`（含 4 个 `model_best.pt`，~1.3 GB）。
+2. 传输二选一：
    - **Wetty 文件协议**（已验证可用）：实例内 `bash scripts/emit.sh /tmp/f1fetch/f1_results.tgz`，浏览器侧拦截 `URL.createObjectURL` 拿 blob，再 POST 到本机 `scripts/_local_file_server.py`（`PUT /upload/<name>?dir=<sub>`）。
    - **临时 HTTP**：实例内 `bash scripts/f1_serve_artifacts.sh 18080 /tmp/f1fetch`，本机用 `wget http://<host>:18080/f1_results.tgz`（需端口可达）。
-4. 拉回后用**云端原文件覆盖本机转录版**（`runs/f1_setgen/{verdict,c1_curve,c2_r}.json`），并在 `docs/52 §5` 补记 md5 与回传时间。
+3. 拉回后用**云端原文件覆盖本机转录版**（`runs/f1_setgen/{verdict,c1_curve,c2_r}.json`），并在 `docs/52 §5` 补记 md5 与回传时间。
 
 > 提醒：`model_best.pt` 只存在于该实例。**若在 2026-11-19 01:09 前无法重开，四个 C1 checkpoint 将永久丢失**；C1/C2 的数值结论仍由本仓库的 JSON 与 docs/52 §5 固定，但不可复现、不可重跑 C2。
