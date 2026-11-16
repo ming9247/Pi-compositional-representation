@@ -1,0 +1,17 @@
+{"ts": "2026-11-16T06:41:08.019247+00:00", "exit": 2, "task": "2122218336102907904", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T06:41:32.635228+00:00", "exit": 2, "task": "2122218439429586944", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T10:21:00+00:00", "exit": 2, "task": "2122152681848700928", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T10:32:00+00:00", "exit": 2, "task": "2122154999713366016", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T10:43:00+00:00", "exit": 2, "task": "2122157668305731584", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T10:54:00+00:00", "exit": 2, "task": "2122160186058342400", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T11:05:00+00:00", "exit": 2, "task": "2122162708009451520", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T11:16:00+00:00", "exit": 2, "task": "2122165220238163968", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T11:27:00+00:00", "exit": 2, "task": "2122167745821540352", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T11:38:00+00:00", "exit": 2, "task": "2122170251389698048", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T11:49:00+00:00", "exit": 2, "task": "2122172768110510080", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T12:00:00+00:00", "exit": 2, "task": "2122180465539153920", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T12:11:00+00:00", "exit": 2, "task": "2122188014829174784", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T12:22:00+00:00", "exit": 2, "task": "2122195567847931904", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T12:33:00+00:00", "exit": 2, "task": "2122203114612981760", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T12:44:00+00:00", "exit": 2, "task": "2122210665488449536", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T12:55:00+00:00", "exit": 2, "task": "2122218222743453696", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
