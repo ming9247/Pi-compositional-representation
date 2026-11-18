@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
+import math
 import os
 import sys
 
@@ -82,10 +83,12 @@ def get_null_cond(args, npz_obj, emb, dev, cliper=None):
 
 
 @torch.no_grad()
-def gen(model, cfg, txt, mask, n, steps, seed, dev, guidance=1.0, null_txt=None, null_mask=None, pred="v"):
+def gen(model, cfg, txt, mask, n, steps, seed, dev, guidance=1.0, null_txt=None, null_mask=None, pred="v",
+        use_text_mask=False):
     """流匹配采样；guidance=1.0 时严格走原来的纯条件路径。
     pred="v"：模型输出速度 v（旧行为，严格不变）；pred="x"：模型输出干净 latent x=z1（JiT），
-    v=(x_hat−z_t)/(1−t)。"""
+    v=(x_hat−z_t)/(1−t)。use_text_mask=True 时把 padding 屏蔽传给 cross-attention
+    （仅对用 --text_mask 训练的 ckpt 打开，否则会与训练分布不一致）。"""
     g = torch.Generator(device=dev).manual_seed(int(seed))
     z = torch.randn(n, cfg.n_tokens, cfg.token_dim, device=dev, generator=g)
     txt = txt.float()
@@ -112,18 +115,20 @@ def gen(model, cfg, txt, mask, n, steps, seed, dev, guidance=1.0, null_txt=None,
                 # cond/uncond 拼成一个 batch 前向（显存换速度），再按 CFG 组合
                 z2 = torch.cat([z, z], dim=0)
                 t2 = torch.cat([t, t], dim=0)
-                o2 = model(z2, t2, txt_in, text_mask=mask_in)
+                o2 = model(z2, t2, txt_in, text_mask=(mask_in if use_text_mask else None))
                 o_cond, o_uncond = o2[:n], o2[n:]
                 o = o_uncond + float(guidance) * (o_cond - o_uncond)
             else:
-                o = model(z, t, txt, text_mask=mask)
+                o = model(z, t, txt, text_mask=(mask if use_text_mask else None))
         if pred == "x":
             denom = (1.0 - t).clamp_min(1e-3).view(n, 1, 1)
             v = (o.float() - z) / denom
         else:
             v = o.float()
         z = z + v / steps
-    return unpatchify(z), z
+    # patch 边长由 token_dim 反推：token_dim = C(4) * patch^2（64→4, 16→2）
+    _p = max(1, int(round(math.sqrt(float(cfg.token_dim) / 4.0))))
+    return unpatchify(z, C=4, H=32, W=32, patch=_p), z
 
 
 def read_caps(args):
@@ -195,8 +200,9 @@ def main():
         latents = []
         latents_meta = []
         pred_mode = args.pred or str((ck.get("args") or {}).get("pred", "v"))
+        use_text_mask = bool((ck.get("args") or {}).get("text_mask", False))
         print(f"loaded {arm} ckpt_arm={a_arm} params={sum(p.numel() for p in model.parameters())/1e6:.2f}M "
-              f"step={ck.get('steps_done')} cfg={args.cfg} pred={pred_mode}", flush=True)
+              f"step={ck.get('steps_done')} cfg={args.cfg} pred={pred_mode} text_mask={use_text_mask}", flush=True)
         man = ck.get("data_manifest") or {}
         # 合成 ckpt 没有真实 latent 统计；用 0/1 兜底只为冒烟可跑，不影响真实数据路径
         cmean = torch.tensor(man.get("latent_channel_mean", [0.0] * 4)).view(1, 4, 1, 1).to(dev)
@@ -207,7 +213,8 @@ def main():
             for seed in seeds:
                 lat, z_tok = gen(model, cfg, emb[ci:ci + 1].expand(args.n, -1, -1),
                                   mask[ci:ci + 1].expand(args.n, -1), args.n, args.steps, seed, dev,
-                                  guidance=args.cfg, null_txt=null_txt, null_mask=null_mask, pred=pred_mode)
+                                  guidance=args.cfg, null_txt=null_txt, null_mask=null_mask, pred=pred_mode,
+                                  use_text_mask=use_text_mask)
                 with torch.no_grad():
                     out = vae.decode(((lat * cstd + cmean) / sf)).sample.clamp(-1, 1)
                 out = ((out + 1) / 2).clamp(0, 1).mul(255).byte().permute(0, 2, 3, 1).cpu()

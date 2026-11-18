@@ -1,0 +1,194 @@
+{
+  "schema_version": "step01_val_flow_v1",
+  "created_utc": "2026-11-18T15:28:04+00:00",
+  "ckpt": {
+    "path": "D:\\Pi\\runs\\genfloor\\dit_mask_s0\\model_best.pt",
+    "arm": "dit",
+    "steps_done": 7000,
+    "best_val": 1.5907402783632278,
+    "best_step": 7000,
+    "patch": 4,
+    "patch_reason": "token_dim=64, C=4 → patch=4; latent_shape=[4, 32, 32] → n_tokens=64 校验通过",
+    "n_tokens": 64,
+    "token_dim": 64,
+    "pred": "v",
+    "text_mask": true,
+    "cfg": {
+      "n_tokens": 64,
+      "token_dim": 64,
+      "text_dim": 768,
+      "text_len": 77,
+      "width": 560,
+      "depth": 12,
+      "heads": 8,
+      "mlp_ratio": 4.0,
+      "n_concepts": 8,
+      "rank": 8,
+      "op_hidden": 256,
+      "dropout": 0.0,
+      "pi_v2_mode": "cross",
+      "v2_use_geo": true,
+      "v2_use_op": true,
+      "v2_use_gc": true,
+      "v2_n_op_query": 16,
+      "v2_pos": "none",
+      "v2_op_mode": "legacy",
+      "v2_geo_cap": false
+    },
+    "cfg_sha256": "78e61d20f421f0db109f83a0a4689af98e3da7263f223b5634265b6e5366c6c5",
+    "param_count": 84471584,
+    "param_sha256": "137b3775edea3f73454b16c2be4bf70377e1fe300001d0c8de44cb21abb71318",
+    "args_fingerprint": {
+      "arm": "dit",
+      "patch": null,
+      "text_mask": true,
+      "pred": "v",
+      "text_mode": "none",
+      "text_npz": "runs\\real\\qwen15k\\text_emb.npz",
+      "data": "runs\\real\\qwen15k\\latents.npy",
+      "split_json": "runs\\real\\qwen15k\\split_f1_monitor.json",
+      "val_batch": 32,
+      "batch": 16,
+      "steps": 20000,
+      "lr": 0.0001,
+      "width": 560,
+      "depth": 12,
+      "heads": 8,
+      "text_dropout": 0.1,
+      "ema_decay": 0.999,
+      "seed": 0,
+      "init_seed": 0,
+      "data_seed": 20240101,
+      "save_best": true
+    },
+    "ckpt_args": {
+      "arm": "dit",
+      "v2_pos": "none",
+      "v2_op_mode": "legacy",
+      "v2_geo_cap": false,
+      "data": "runs\\real\\qwen15k\\latents.npy",
+      "synthetic": false,
+      "limit": 0,
+      "split_json": "runs\\real\\qwen15k\\split_f1_monitor.json",
+      "val_every": 1000,
+      "val_batch": 32,
+      "save_best": true,
+      "text_mode": "none",
+      "text_dropout": 0.1,
+      "pred": "v",
+      "text_mask": true,
+      "captions_file": "",
+      "clip_model": "openai/clip-vit-large-patch14",
+      "clip_path": "",
+      "text_npz": "runs\\real\\qwen15k\\text_emb.npz",
+      "aux": "",
+      "w_con": 0.1,
+      "w_gc": 0.2,
+      "pcgrad": false,
+      "out": "runs\\genfloor\\dit_mask_s0",
+      "steps": 20000,
+      "batch": 16,
+      "lr": 0.0001,
+      "width": 560,
+      "depth": 12,
+      "heads": 8,
+      "n_concepts": 8,
+      "match_params_to": 0,
+      "seed": 0,
+      "init_seed": 0,
+      "data_seed": 20240101,
+      "shared_init_from": "",
+      "max_hours": 10.0,
+      "ema_decay": 0.999,
+      "ema_every": 10,
+      "repa": 0.0,
+      "repa_block": -1,
+      "dino_feat": "",
+      "compile": false,
+      "log_every": 1000,
+      "ckpt_every": 0,
+      "resume": ""
+    }
+  },
+  "data": {
+    "latents": "D:\\Pi\\runs\\genfloor\\_eval_smoke\\ref_data\\latents_small.npy",
+    "manifest": "D:\\Pi\\runs\\genfloor\\_eval_smoke\\ref_data\\manifest.json",
+    "split_json": "D:\\Pi\\runs\\genfloor\\_eval_smoke\\ref_data\\split_small.json",
+    "split_rule": "smoke: first 4 val of split_v2",
+    "val_offset": 0,
+    "val_limit": 4,
+    "val_n": 4,
+    "val_global_index_first_last": [
+      1,
+      18
+    ],
+    "val_batch": 2,
+    "val_seed": 20240101,
+    "latent_shape": [
+      4,
+      32,
+      32
+    ]
+  },
+  "text_source": {
+    "kind": "npz",
+    "text_npz": "D:\\Pi\\runs\\real\\qwen15k\\text_emb.npz"
+  },
+  "loss": {
+    "mean": 1.561135709285736,
+    "median": 1.4846853613853455,
+    "std": 0.15549817867950735,
+    "pooled": 1.561135709285736,
+    "min": 1.4475769996643066,
+    "max": 1.8275951147079468,
+    "q25": 1.4575555324554443,
+    "q75": 1.5882655382156372,
+    "n": 4
+  },
+  "velocity_dim_std": {
+    "p05": 0.3095944983870262,
+    "min": 0.30525360940954166,
+    "max": 0.42716273815717026,
+    "dims": 64,
+    "collapse_v_p05_le_1e-4": false
+  },
+  "bootstrap": {
+    "n_boot": 10,
+    "seed": 20240101,
+    "unit": "image",
+    "paired_note": "按图有放回重采样；重采样索引只由 val_seed 与 n 决定，两臂对同一 val slice 使用同一命令时索引矩阵完全相同，可直接做 paired Δ CI。",
+    "ci95_mean": [
+      1.4859102964401245,
+      1.7179670453071594
+    ],
+    "ci95_median": [
+      1.450570559501648,
+      1.7916956782341005
+    ]
+  },
+  "per_image": [
+    {
+      "val_pos": 0,
+      "global_index": 1,
+      "loss": 1.8275951147079468
+    },
+    {
+      "val_pos": 1,
+      "global_index": 7,
+      "loss": 1.5084890127182007
+    },
+    {
+      "val_pos": 2,
+      "global_index": 8,
+      "loss": 1.4608817100524902
+    },
+    {
+      "val_pos": 3,
+      "global_index": 18,
+      "loss": 1.4475769996643066
+    }
+  ],
+  "device": "cpu",
+  "torch_version": "2.8.0+cu128",
+  "elapsed_sec": 1.09
+}

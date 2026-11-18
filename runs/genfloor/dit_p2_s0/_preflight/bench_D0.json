@@ -1,0 +1,18 @@
+{
+  "preflight": {
+    "tier": "D0",
+    "status": "rejected",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU (8188 MiB)",
+    "steps": 20,
+    "batch": 32,
+    "grad_checkpoint": false,
+    "it_per_s": 0.104,
+    "it_per_s_source": "step 1-20 loop: 192 s / 20 steps = 0.104 it/s (final val1500 excluded)",
+    "peak_allocated_gb": 10.39,
+    "peak_reserved_gb": 10.64,
+    "wall_sec_total": 369,
+    "estimated_total_h": 133.3,
+    "estimated_total_h_source": "50000 / 0.104 it/s / 3600",
+    "notes": "未 OOM：WDDM 共享内存换页导致 peak_allocated 10.39GB > 8GB 物理显存，20 步墙钟 369s（含最终 val1500），实际 loop 9.6s/step；按 docs/55 §4.2 D0 条件 peak<7.5GB 不满足，判 D0 不可用（不是 OOM，是换页不可用级慢）。"
+  }
+}

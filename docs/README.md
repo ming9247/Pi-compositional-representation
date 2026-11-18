@@ -2,6 +2,8 @@
 
 | 文档 | 内容 | 阅读顺序 |
 |---|---|---|
+| [55 Step 1 · patch=2 / w768-d16 / 50k DiT 单臂预注册（v1.0 冻结）](55_Step1_patch2_DiT_预注册.md) | **Step 1 执行级预注册：patch 4→2（256 token×16）、w560→768、d12→16、50k、b32、DiT 单臂；判据 R≥0.30 + 盲看≥50% + seed 守卫≥1.053；20 步 preflight 选 D1（b32+gradient checkpointing，peak 6.22GB、0.8 it/s、外推 50k≈17.4h）** | 0 |
+| [54 π 训练架构「做到最优」的下一步路线](54_π训练架构最优路线.md) | **方向决策（2026-11-18）：实测发现文本 padding 从未被屏蔽——qwen15k caption 平均 15.4/77 有效、block0 cross-attn 72% 注意力落在 padding，有效 token 只拿 28%；提出四步路线：①修条件通路（--text_mask, ¥0）→②patch 4→2（256 token，标准 DiT 带宽）→③数据 15k→100k（同数据集 160k 现成）→④才做 π 真身（VAE 特征+可学习 μ/σ+集合注意力）。§2.6 已回填：text-mask A/B **R 0.1462 vs 0.1483（−1.4%）→ mask 假设否证**，直接进 Step 1** | 0 |
 | [53 生成地板前置筛查（预注册草案）](53_生成地板前置筛查_预注册.md) | **本机非正式：CFG / x-pred / REPA 三个便宜杠杆在 20k 档都只抬 latent R、不抬视觉可辨认度 → 生成地板推不倒，瓶颈=数据/预算/容量；工具链已固化（--pred/--repa/precompute_dino_feat/eval_b0_cfg_sweep）** | 0 |
 | [52 NO-GO 分支 F1 执行结果](52_NO-GO分支_本地准备结果.md) | **Phase L 全 PASS + Phase C 正式（C1/C2）**：VAE val512 参考 27.447±0.184 dB、setgen/dit 参数 +0.35%、联合置换 2.38e-7、overfit ratio 0.355、4060 full-step v2 bench；**C1 PASS**（mean Δ = −0.003786，四臂无坍塌）→ **C2 FAIL**（R_S 0.128 / R_G 0.159 < 0.30）→ 归档 **F1-NO-GO(generation)**，G 阶段 512 图按停止规则未启动 | 0 |
 | [51 NO-GO 分支 F1：VAE 特征 + 集合生成器 预注册（v1.1）](51_NO-GO分支_F1_VAE特征集合生成器_预注册.md) | **预注册（审计后冻结）：冻结 VAE 4×32×32=4096 维内容；S=连续坐标+几何 attention 的 slot-wise 生成器 vs G=learned-PE DiT；C1 2 seeds val[256:768]、C2 B0 质量地板、G 阶段 512 caption×1 seed + CMMD 主判据；17 条 must-fix 修订表** | 0 |

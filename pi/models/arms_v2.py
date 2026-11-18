@@ -61,6 +61,7 @@ class ArmConfig:
     v2_pos: str = "none"        # "none" | "fourier"：Fourier 绝对位置编码
     v2_op_mode: str = "legacy"  # "legacy" | "bounded"：PiV2Block 的算子路径
     v2_geo_cap: bool = False    # True 时 geometry_bias 的 bias_scale/σ 有界
+    grad_checkpoint: bool = False  # True 时对 block 循环用 activation checkpointing（省显存，默认关）
 
     def __post_init__(self):
         # 保证 width 能被 heads 整除（否则 reshape 报错；param-match 搜出的宽度尤其需要）
@@ -95,7 +96,12 @@ class SelfAttn(nn.Module):
 
 
 class CrossAttn(nn.Module):
-    """多头交叉注意力：query 来自 x，key/value 来自 context（文本 token）。"""
+    """多头交叉注意力：query 来自 x，key/value 来自 context（文本 token）。
+
+    ctx_mask: (B,L) bool，True=有效 token。为 None 时退化为旧行为（不做 key 屏蔽）。
+    qwen15k 的 caption 平均只有 ~15 个有效 token（77 里 80% 是 padding），若不做屏蔽，
+    padding 会分走大部分注意力质量（实测 block0 为 72%），文本条件被严重稀释。
+    """
 
     def __init__(self, width: int, heads: int):
         super().__init__()
@@ -104,14 +110,17 @@ class CrossAttn(nn.Module):
         self.kv = nn.Linear(width, width * 2)
         self.proj = nn.Linear(width, width)
 
-    def forward(self, x, ctx):
+    def forward(self, x, ctx, ctx_mask: torch.Tensor | None = None):
         b, n, c = x.shape
         m = ctx.shape[1]
         q = self.q(x).view(b, n, self.h, c // self.h).transpose(1, 2)
         k, v = self.kv(ctx).chunk(2, dim=-1)
         k = k.view(b, m, self.h, c // self.h).transpose(1, 2)
         v = v.view(b, m, self.h, c // self.h).transpose(1, 2)
-        out = F.scaled_dot_product_attention(q, k, v)
+        attn_mask = None
+        if ctx_mask is not None:
+            attn_mask = ctx_mask[:, None, None, :].expand(b, self.h, n, m)
+        out = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
         return self.proj(out.transpose(1, 2).reshape(b, n, c))
 
 
@@ -183,11 +192,11 @@ class DiTBlock(nn.Module):
         nn.init.zeros_(self.ada[1].bias)
         self.dropout = float(getattr(cfg, "dropout", 0.0))
 
-    def forward(self, x, c, ctx):
+    def forward(self, x, c, ctx, ctx_mask=None):
         s1, sc1, g1, s2, sc2, g2 = self.ada(c).chunk(6, dim=-1)
         a = self.self_attn(modulate(self.n1(x), s1, sc1))
         x = x + g1[:, None] * F.dropout(a, p=self.dropout, training=self.training)
-        x = x + self.cross_attn(self.nx(x), ctx)
+        x = x + self.cross_attn(self.nx(x), ctx, ctx_mask=ctx_mask)
         m = self.mlp(modulate(self.n2(x), s2, sc2))
         x = x + g2[:, None] * F.dropout(m, p=self.dropout, training=self.training)
         return x
@@ -212,8 +221,13 @@ class DiTBackbone(nn.Module):
         ctx = self.text_proj(text_emb)
         h = self.in_proj(x) + self.pos
         c = self.t_embed(t)
+        use_ckpt = bool(getattr(self.cfg, "grad_checkpoint", False)) and self.training
         for blk in self.blocks:
-            h = blk(h, c, ctx)
+            if use_ckpt:
+                h = torch.utils.checkpoint.checkpoint(
+                    blk, h, c, ctx, text_mask, use_reentrant=False)
+            else:
+                h = blk(h, c, ctx, ctx_mask=text_mask)
         s, sc = self.ada_out(c).chunk(2, dim=-1)
         v = self.out(modulate(self.norm_out(h), s, sc))
         return (v, {}) if return_aux else v
@@ -464,12 +478,12 @@ class PiV2Block(nn.Module):
             self.op_gate = nn.Parameter(torch.zeros(()))
             self.lr_gate = nn.Parameter(torch.zeros(()))
 
-    def forward(self, x, c, bias, film_ss, U, V, ctx, use_op):
+    def forward(self, x, c, bias, film_ss, U, V, ctx, use_op, ctx_mask=None):
         s1, sc1, g1, s2, sc2, g2 = self.ada(c).chunk(6, dim=-1)
         a = self.self_attn(modulate(self.n1(x), s1, sc1), bias=bias)   # bias=None → 关几何
         x = x + g1[:, None] * F.dropout(a, p=self.dropout, training=self.training)
         if self.use_cross and ctx is not None:
-            x = x + self.cross_attn(self.nx(x), ctx)
+            x = x + self.cross_attn(self.nx(x), ctx, ctx_mask=ctx_mask)
         if use_op and film_ss is not None:
             if self.op_mode == "bounded":
                 scale, shift = film_ss[:, 0], film_ss[:, 1]
@@ -561,9 +575,14 @@ class PiV2Backbone(nn.Module):
             ctx = None
             film, U, V = self.operator(text_emb, text_mask)
         use_op = bool(getattr(self.cfg, "v2_use_op", True))
+        use_ckpt = bool(getattr(self.cfg, "grad_checkpoint", False)) and self.training
         for i, blk in enumerate(self.blocks):
             fs = film[:, i] if (use_op and film is not None) else None
-            h = blk(h, c, bias, fs, U, V, ctx, use_op)
+            if use_ckpt:
+                h = torch.utils.checkpoint.checkpoint(
+                    blk, h, c, bias, fs, U, V, ctx, use_op, text_mask, use_reentrant=False)
+            else:
+                h = blk(h, c, bias, fs, U, V, ctx, use_op, ctx_mask=text_mask)
         s, sc = self.ada_out(c).chunk(2, dim=-1)
         h = modulate(self.norm_out(h), s, sc)
         v = self.out(h)

@@ -82,11 +82,11 @@ class FourierMuEmbed(nn.Module):
 class SetGenBlock(DiTBlock):
     """adaLN-Zero + 几何感知自注意力 + 文本 cross-attention（与 DiTBlock 参数同构）。"""
 
-    def forward(self, x, c, ctx, bias: torch.Tensor | None = None):
+    def forward(self, x, c, ctx, bias: torch.Tensor | None = None, ctx_mask=None):
         s1, sc1, g1, s2, sc2, g2 = self.ada(c).chunk(6, dim=-1)
         a = self.self_attn(modulate(self.n1(x), s1, sc1), bias=bias)   # 几何 bias
         x = x + g1[:, None] * F.dropout(a, p=self.dropout, training=self.training)
-        x = x + self.cross_attn(self.nx(x), ctx)                       # 与 DiTBlock 完全一致
+        x = x + self.cross_attn(self.nx(x), ctx, ctx_mask=ctx_mask)    # 与 DiTBlock 完全一致
         m = self.mlp(modulate(self.n2(x), s2, sc2))
         x = x + g2[:, None] * F.dropout(m, p=self.dropout, training=self.training)
         return x
@@ -193,8 +193,13 @@ class SetGenBackbone(nn.Module):
             h = h + self.fourier(mu_eff)                 # 连续坐标嵌入（共享 MLP）
         c = self.t_embed(t)
         bias = self.geometry_bias(mu_eff, sigma_eff)     # None → 退化为普通 set attention
+        use_ckpt = bool(getattr(self.cfg, "grad_checkpoint", False)) and self.training
         for blk in self.blocks:
-            h = blk(h, c, ctx, bias)
+            if use_ckpt:
+                h = torch.utils.checkpoint.checkpoint(
+                    blk, h, c, ctx, bias, text_mask, use_reentrant=False)
+            else:
+                h = blk(h, c, ctx, bias, ctx_mask=text_mask)
         s, sc = self.ada_out(c).chunk(2, dim=-1)
         v = self.out(modulate(self.norm_out(h), s, sc))
         return (v, {}) if return_aux else v

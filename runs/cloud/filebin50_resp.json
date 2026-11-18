@@ -1,0 +1,28 @@
+{
+    "bin": {
+        "id": "fbtest7461",
+        "readonly": false,
+        "bytes": 0,
+        "bytes_readable": "0 B",
+        "files": 0,
+        "updated_at": "2026-11-15T10:45:55.511615Z",
+        "updated_at_relative": "now",
+        "created_at": "2026-11-15T10:45:29.389425Z",
+        "created_at_relative": "now",
+        "expired_at": "2026-11-22T10:45:55.511615Z",
+        "expired_at_relative": "6 days from now"
+    },
+    "file": {
+        "filename": "test50.bin",
+        "content-type": "application/gzip",
+        "bytes": 50000000,
+        "bytes_readable": "50 MB",
+        "md5": "UF8k9pg0zHnQESXw0aurDg==",
+        "sha1": "f46284a681c43627e2959fbc4d15bc858112668d",
+        "sha256": "b36f137da06cb7cb2f507ca122ed9515bb70694bd8e673965829d999fc6c9785",
+        "updated_at": "2026-11-15T10:45:55.460984Z",
+        "updated_at_relative": "now",
+        "created_at": "2026-11-15T10:45:55.460984Z",
+        "created_at_relative": "now"
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "bin": {
+        "id": "f1lat5682",
+        "readonly": false,
+        "bytes": 25000000,
+        "bytes_readable": "25 MB",
+        "files": 1,
+        "updated_at": "2026-11-15T11:42:04.948151Z",
+        "updated_at_relative": "now",
+        "created_at": "2026-11-15T11:28:13.762254Z",
+        "created_at_relative": "13 minutes ago",
+        "expired_at": "2026-11-22T11:42:04.948151Z",
+        "expired_at_relative": "6 days from now"
+    },
+    "file": {
+        "filename": "lat.part02",
+        "content-type": "application/octet-stream",
+        "bytes": 25000000,
+        "bytes_readable": "25 MB",
+        "md5": "DSb0rq6s73cgypAQiMBZ1A==",
+        "sha1": "917cf9abcbec9c086f3186a53bcffa314688dde1",
+        "sha256": "e2fac6feab27533f1c92b3301699ee3b0320619e846d70a3d9b08d14bcbaa983",
+        "updated_at": "2026-11-15T11:42:04.682661Z",
+        "updated_at_relative": "now",
+        "created_at": "2026-11-15T11:42:04.682661Z",
+        "created_at_relative": "now"
+    }
+}

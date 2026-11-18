@@ -1,0 +1,7 @@
+import sys
+sys.path.insert(0, r"D:\Pi")
+from deploy.jupyter_client import Jupyter
+
+j = Jupyter("http://wp08.unicorn.org.cn:30264", password="cephalon")
+term = j.terminal()
+print(j.exec("grep 'eval' /pi/runs/c2_go_no_go/train_large_c2.log | tail -8", timeout=60, term=term))

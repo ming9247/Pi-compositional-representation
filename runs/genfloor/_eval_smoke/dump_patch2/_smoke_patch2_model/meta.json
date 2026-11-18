@@ -1,0 +1,8 @@
+{
+  "pred_mode": "v",
+  "patch": 2,
+  "n": 4,
+  "val_seed": 20240101,
+  "val_batch": 2,
+  "param_sha256": "5c003728c642fcb84cf5cfe5d0fb9a1ba8332ecfe34446a7dc6df6f744fa4bc5"
+}

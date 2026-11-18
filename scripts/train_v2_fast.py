@@ -118,6 +118,29 @@ def apply_text_dropout(txt, txt_pool, txt_mask, null_tuple, batch):
     return txt, txt_pool, txt_mask
 
 
+def apply_text_dropout_sample(txt, txt_pool, txt_mask, null_tuple, p, generator):
+    """逐样本 text dropout（CFG 训练的标准做法）：每条样本独立以概率 p 换成 null 条件。
+
+    与 apply_text_dropout 的"整 batch 一起丢"不同，这里每步约 p*B 条样本被无条件化，
+    其余样本保持真实 caption；避免 10% 的 batch 全空、90% 的 batch 全有文本的块状噪声。
+    """
+    null_emb, null_pooled, null_mask = null_tuple
+    batch = int(txt.shape[0])
+    drop = torch.rand(batch, device=txt.device, generator=generator) < float(p)  # (B,)
+    if null_emb.dim() == 2:
+        null_emb = null_emb.unsqueeze(0)
+    txt = torch.where(drop[:, None, None], null_emb.float().expand(batch, -1, -1), txt)
+    if txt_pool is not None and null_pooled is not None:
+        if null_pooled.dim() == 1:
+            null_pooled = null_pooled.unsqueeze(0)
+        txt_pool = torch.where(drop[:, None], null_pooled.float().expand(batch, -1), txt_pool)
+    if txt_mask is not None and null_mask is not None:
+        if null_mask.dim() == 1:
+            null_mask = null_mask.unsqueeze(0)
+        txt_mask = torch.where(drop[:, None], null_mask.expand(batch, -1), txt_mask)
+    return txt, txt_pool, txt_mask, int(drop.sum().item())
+
+
 def concept_targets_for(n, c, seed=0, device="cpu"):
     g = torch.Generator(device="cpu").manual_seed(seed)
     return (torch.rand(n, c, generator=g) > 0.5).float().to(device)
@@ -188,13 +211,22 @@ def main():
     ap.add_argument("--split_json", default="", help="train/val 划分 json（含 train/val 全局索引）；提供则用 train 子集训练、val 子集测泛化")
     ap.add_argument("--val_every", type=int, default=2000, help="每 N 步在 val 上算一次 val-flow-loss（0=不算）")
     ap.add_argument("--val_batch", type=int, default=64)
+    ap.add_argument("--val_max", type=int, default=0,
+                    help="val 最多用多少张（0=用 split 的全部 val；docs/54 Step0.3 要求新协议用满 1500）")
     ap.add_argument("--save_best", action="store_true",
                     help="val-flow-loss 创新低时另存 model_best.pt（EMA 权重；需 val 集）")
     ap.add_argument("--text_mode", default="none", choices=["none", "rand", "clip"])
     ap.add_argument("--text_dropout", type=float, default=0.0,
-                    help="训练时以该概率把整个 batch 的文本条件替换为 null 条件（CFG 训练；0=旧行为）")
+                    help="训练时以该概率把文本条件替换为 null 条件（CFG 训练；0=旧行为）")
+    ap.add_argument("--text_dropout_mode", choices=["batch", "sample"], default="batch",
+                    help="batch=整个 batch 一起丢（旧行为，默认）；sample=每条样本独立丢（标准 CFG 训练，docs/54 Step0.2）")
     ap.add_argument("--pred", default="v", choices=["v", "x"],
                     help="预测目标：v=速度 z1-z0（默认，旧行为）；x=直接预测干净 latent z1（JiT 思路，docs/43 E3）")
+    ap.add_argument("--text_mask", action="store_true",
+                    help="在文本 cross-attention / 集合生成器里屏蔽 padding token（key padding mask）。"
+                         "默认关=旧行为（旧 ckpt 可复现）；新协议建议开（qwen15k 80%% 文本 token 是 padding）")
+    ap.add_argument("--patch", type=int, default=4, choices=[2, 4],
+                    help="VAE latent 的 patch 边长：4=64 token×64 维（旧默认）；2=256 token×16 维（标准 DiT 配置）")
     ap.add_argument("--captions_file", default="")
     ap.add_argument("--clip_model", default="openai/clip-vit-large-patch14")
     ap.add_argument("--clip_path", default="")
@@ -229,12 +261,21 @@ def main():
     ap.add_argument("--dino_feat", default="",
                     help="预计算 DINOv2 特征 npy (N,768)，行序=全局索引；--repa>0 时必填")
     ap.add_argument("--compile", action="store_true", help="torch.compile 模型前向")
+    ap.add_argument("--grad_checkpoint", action="store_true",
+                    help="对 DiT/π 的 block 使用 activation checkpointing（省显存，约慢 20-30%%；默认关）")
+    ap.add_argument("--grad_accum", type=int, default=1,
+                    help="梯度累积的 micro-batch 数：args.batch 是每个 micro-batch 的实际 batch，"
+                         "有效 batch=batch×grad_accum；1=旧行为（每步一次 optimizer.step）")
     ap.add_argument("--log_every", type=int, default=500)
     ap.add_argument("--ckpt_every", type=int, default=0, help="每 N 步存一次可续训 checkpoint（0=不存）")
     ap.add_argument("--resume", default="", help="从 ckpt.pt 续训")
     args = ap.parse_args()
     if not 0.0 <= args.text_dropout <= 1.0:
         ap.error("--text_dropout 必须在 [0,1] 内")
+    if args.grad_accum < 1:
+        ap.error("--grad_accum 必须 >= 1")
+    if args.grad_accum > 1 and args.pcgrad:
+        ap.error("--grad_accum>1 暂不支持与 --pcgrad 同用")
     if args.shared_init_from and args.arm not in ("setgen", "setgen_nogeo"):
         ap.error("--shared_init_from 目前只支持 arm=setgen/setgen_nogeo")
     init_seed = args.seed if args.init_seed < 0 else int(args.init_seed)
@@ -248,7 +289,7 @@ def main():
         print(f"WARNING: ArmConfig 尚无字段 {_MISSING_V2}；已用 setattr 兜底（等待 model-eng 合入 arms_v2.py）", flush=True)
 
     def make_cfg(**overrides):
-        kw = dict(n_tokens=64, token_dim=64, text_dim=768, text_len=16,
+        kw = dict(n_tokens=_NTOK, token_dim=_TDIM, text_dim=768, text_len=16,
                   width=args.width, depth=args.depth, heads=args.heads,
                   n_concepts=args.n_concepts)
         kw.update({k: v for k, v in _V2_CFG.items() if k not in _MISSING_V2})
@@ -270,20 +311,23 @@ def main():
 
     if args.synthetic:
         N = args.limit or 256
-        Tok = torch.randn(N, 64, 64)
+        # 合成路径按 --patch 推断 token 形状（默认 patch=4 → 64×64，与旧冒烟一致）
+        _g = int(round((32 // args.patch) ** 2))
+        _d = 4 * args.patch * args.patch
+        Tok = torch.randn(N, _g, _d)
         man = {"synthetic": True, "n": N}
         train_idx = val_idx = None
         Tok_val = None
         if args.save_best:
             # --synthetic 没有真实留出集：造一个固定的小 val 集，供 --save_best 冒烟验证
             gv = torch.Generator().manual_seed(args.seed + 20240101)
-            Tok_val = torch.randn(min(64, N), 64, 64, generator=gv).to(dev)
+            Tok_val = torch.randn(min(64, N), _g, _d, generator=gv).to(dev)
     else:
         man = json.load(open(os.path.join(os.path.dirname(args.data), "manifest.json"), encoding="utf-8"))
         Ld = torch.from_numpy(np.load(args.data)).float()
         cmean = torch.tensor(man["latent_channel_mean"]).view(1, 4, 1, 1)
         cstd = torch.tensor(man["latent_channel_std"]).view(1, 4, 1, 1)
-        Tok_full = patchify((Ld - cmean) / cstd)
+        Tok_full = patchify((Ld - cmean) / cstd, patch=args.patch)
         train_idx = val_idx = None
         Tok_val = None
         if args.split_json and os.path.exists(args.split_json):
@@ -293,6 +337,8 @@ def main():
             val_idx = torch.tensor(vlist, dtype=torch.long) if len(vlist) else None
             Tok = Tok_full[train_idx]
             if val_idx is not None:
+                if args.val_max > 0:
+                    val_idx = val_idx[:args.val_max]
                 Tok_val = Tok_full[val_idx].to(dev)
             print(f"[split] train={int(train_idx.numel())} val={0 if val_idx is None else int(val_idx.numel())} "
                   f"(from {Tok_full.shape[0]})", flush=True)
@@ -303,7 +349,14 @@ def main():
     Tok = Tok.to(dev)
     N = Tok.shape[0]
 
+    _C, _H, _W = (list(man.get("latent_shape") or [4, 32, 32]) + [4, 32, 32])[:3]
+    _NTOK = int(_H // args.patch) * int(_W // args.patch)
+    _TDIM = int(_C) * args.patch * args.patch
+    print(f"[patch] patch={args.patch} -> n_tokens={_NTOK} token_dim={_TDIM}", flush=True)
+
     cfg = make_cfg()
+    if args.grad_checkpoint:
+        cfg.grad_checkpoint = True
     if args.match_params_to > 0:
         best_w, best_n = match_width(
             lambda w: build_arm(args.arm, make_cfg(width=w)),
@@ -327,7 +380,8 @@ def main():
     model = model.to(dev)
     print(f"arm={args.arm} params={count_params(model)/1e6:.2f}M w{cfg.width} L{cfg.depth} "
           f"text={'npz' if args.text_npz else args.text_mode}(dim{cfg.text_dim},len{cfg.text_len}) aux={args.aux or '-'} "
-          f"pcgrad={args.pcgrad} compile={args.compile} ema_every={args.ema_every} td={args.text_dropout} "
+          f"pcgrad={args.pcgrad} compile={args.compile} ema_every={args.ema_every} td={args.text_dropout}"
+          f"({args.text_dropout_mode}) accum={args.grad_accum} "
           f"v2_pos={args.v2_pos} v2_op_mode={args.v2_op_mode} v2_geo_cap={args.v2_geo_cap} "
           f"init_seed={init_seed}(arg={args.init_seed}) data_seed={args.data_seed} "
           f"shared_init_from={args.shared_init_from or '-'}")
@@ -444,7 +498,7 @@ def main():
             target = zb1 if args.pred == "x" else (zb1 - z0)
             txt, _tp, txt_mask, _n = get_text_val(list(range(s, s + m)))
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(dev.type == "cuda")):
-                v = model(zt, t, txt, text_mask=txt_mask)
+                v = model(zt, t, txt, text_mask=(txt_mask if args.text_mask else None))
             tot += float(flow_loss(v, target).detach()) * m
             cnt += m
         if was_training:
@@ -490,8 +544,13 @@ def main():
     stopped = False
     step = start_step
     last_parts = {}          # 仅在记录步转 float
-    td_batches = 0           # 被整 batch 丢文本的步数（仅日志）
-    while step < args.steps:
+    td_batches = 0           # 被整 batch 丢文本的 micro-batch 数（仅日志）
+    td_samples = 0           # 逐样本模式下被丢文本的样本数（仅日志）
+    accum = max(1, int(args.grad_accum))
+
+    def micro_forward_loss():
+        """一次 micro-batch 的前向+损失（不含 backward；梯度累积在调用方做）。"""
+        nonlocal td_batches, td_samples
         idx = torch.randint(0, N, (args.batch,), device=dev, generator=data_gen)
         z1 = Tok[idx]
         z0 = torch.randn(z1.shape, device=dev, generator=data_gen)
@@ -500,18 +559,26 @@ def main():
         zt = (1 - tt) * z0 + tt * z1
         target = z1 if args.pred == "x" else (z1 - z0)
         txt, txt_pool, txt_mask, _null = get_text(idx)
-        # CFG 训练：每 batch 用一个标量决定是否整 batch 丢文本（放在 aux/forward 之前）
-        if args.text_dropout > 0 and torch.rand(1, device=dev, generator=data_gen).item() < args.text_dropout:
-            txt, txt_pool, txt_mask = apply_text_dropout(txt, txt_pool, txt_mask, _null, args.batch)
-            td_batches += 1
+        # CFG 训练：batch=整 batch 一起丢（旧行为）；sample=每条样本独立丢（docs/54 Step0.2）
+        if args.text_dropout > 0:
+            if args.text_dropout_mode == "sample":
+                txt, txt_pool, txt_mask, _nd = apply_text_dropout_sample(
+                    txt, txt_pool, txt_mask, _null, args.text_dropout, data_gen)
+                td_samples += _nd
+            else:
+                if torch.rand(1, device=dev, generator=data_gen).item() < args.text_dropout:
+                    txt, txt_pool, txt_mask = apply_text_dropout(txt, txt_pool, txt_mask, _null, args.batch)
+                    td_batches += 1
 
         want_aux = bool(aux_on) and args.arm in ("pi", "pi_v2a", "pi_v2b")
+        _tm = txt_mask if args.text_mask else None
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(dev.type == "cuda")):
             if want_aux:
-                v, info = fwd(zt, t, txt, text_mask=txt_mask, return_aux=True)
+                v, info = fwd(zt, t, txt, text_mask=_tm, return_aux=True)
             else:
-                v = fwd(zt, t, txt, text_mask=txt_mask)
+                v = fwd(zt, t, txt, text_mask=_tm)
 
+        l_con = l_gc = None
         if want_aux:
             l_flow = flow_loss(v, target)
             loss = l_flow
@@ -536,7 +603,6 @@ def main():
             l_repa = (1.0 - (_pf * _gt).sum(-1)).mean()
             loss = loss + args.repa * l_repa
 
-        opt.zero_grad(set_to_none=True)
         if args.pcgrad and want_aux:
             ls = [flow_loss(v, target)]
             if "con" in aux_on:
@@ -544,16 +610,32 @@ def main():
             if "gc" in aux_on:
                 ls.append(args.w_gc * concept_bce(info["g"], concept_tgt[idx]))
             pcgrad_backward(ls, [p for p in model.parameters() if p.requires_grad])
-        else:
-            loss.backward()
+        return {"loss": loss, "flow": l_flow, "repa": l_repa, "con": l_con, "gc": l_gc}
+
+    while step < args.steps:
+        opt.zero_grad(set_to_none=True)
+        loss_sum = torch.zeros((), device=dev)
+        part_sums = {}
+        for _micro in range(accum):
+            r = micro_forward_loss()
+            if args.pcgrad:
+                pass  # pcgrad_backward 已在 micro_forward_loss 内完成
+            else:
+                (r["loss"] / accum).backward()
+            loss_sum = loss_sum + r["loss"].detach()
+            for _k in ("flow", "repa", "con", "gc"):
+                _v = r.get(_k)
+                if _v is not None:
+                    part_sums[_k] = part_sums.get(_k, torch.zeros((), device=dev)) + _v.detach()
+
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         sched.step()
         if step % args.ema_every == 0:      # 关键②：EMA 降频
             ema.update(model)
 
-        # 关键①：无同步写入
-        loss_buf[step] = loss.detach()
+        # 关键①：无同步写入（记录的是 micro-batch 平均 loss）
+        loss_buf[step] = loss_sum / accum
         step += 1
 
         if args.ckpt_every and step % args.ckpt_every == 0:
@@ -566,13 +648,7 @@ def main():
             its = step / el
             win = loss_buf[max(0, step - args.log_every):step].mean().item()   # 仅此处同步
             # 组件 loss 仅在此处转 float
-            parts = {"flow": float(l_flow.detach())}
-            if l_repa is not None:
-                parts["repa"] = float(l_repa.detach())
-            if want_aux and "con" in aux_on:
-                parts["con"] = float(l_con.detach())
-            if want_aux and "gc" in aux_on:
-                parts["gc"] = float(l_gc.detach())
+            parts = {k: float(v / accum) for k, v in part_sums.items()}
             print(f"step {step:7d}/{args.steps} loss {win:.4f} "
                   f"parts={ {k:round(v,3) for k,v in parts.items()} } {el:.0f}s {its:.1f}it/s "
                   f"ETA_total≈{args.steps/max(its,1e-9)/3600:.2f}h", flush=True)
@@ -591,8 +667,15 @@ def main():
             f.write(f"{i},{l:.6f}\n")
     dt = time.time() - t0
     if args.text_dropout > 0:
-        print(f"text_dropout: {td_batches}/{step} batches dropped (p={args.text_dropout})", flush=True)
+        if args.text_dropout_mode == "sample":
+            print(f"text_dropout: {td_samples} samples dropped over {step} steps "
+                  f"(p={args.text_dropout}, mode=sample, avg={td_samples/max(step,1):.2f}/{args.batch})", flush=True)
+        else:
+            print(f"text_dropout: {td_batches}/{step} batches dropped (p={args.text_dropout}, mode=batch)", flush=True)
     print(f"\nsaved {args.out}/model.pt ({step} steps, {dt:.0f}s, {step/max(dt,1e-9):.2f} it/s)")
+    if dev.type == "cuda":
+        print(f"[cuda] peak_allocated={torch.cuda.max_memory_allocated()/1e9:.2f}GB "
+              f"peak_reserved={torch.cuda.max_memory_reserved()/1e9:.2f}GB", flush=True)
     print("RESULT:", "STOPPED_OVER_TIME" if stopped else "OK")
 
 
