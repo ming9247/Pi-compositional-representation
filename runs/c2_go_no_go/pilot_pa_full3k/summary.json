@@ -1,0 +1,23 @@
+{
+  "params_total": 5433523,
+  "params_enc": 3865744,
+  "params_dec": 1567779,
+  "latent_ch": 64,
+  "width": 48,
+  "n_tokens": 64,
+  "latent_dim": 4096,
+  "steps": 3000,
+  "batch": 16,
+  "lr": 0.0005,
+  "seed": 0,
+  "train_images": 12000,
+  "val_images": 128,
+  "elapsed_sec": 653.9,
+  "it_per_s": 4.588,
+  "peak_vram_mb": 3300.2,
+  "best_val_psnr": 21.0172119140625,
+  "best_step": 3000,
+  "last_val_psnr": 21.0172119140625,
+  "last_val_psnr_std": 3.083282470703125,
+  "last_val_psnr_pooled": 19.96970829056111
+}

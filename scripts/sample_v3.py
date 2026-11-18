@@ -82,8 +82,10 @@ def get_null_cond(args, npz_obj, emb, dev, cliper=None):
 
 
 @torch.no_grad()
-def gen(model, cfg, txt, mask, n, steps, seed, dev, guidance=1.0, null_txt=None, null_mask=None):
-    """流匹配采样；guidance=1.0 时严格走原来的纯条件路径。"""
+def gen(model, cfg, txt, mask, n, steps, seed, dev, guidance=1.0, null_txt=None, null_mask=None, pred="v"):
+    """流匹配采样；guidance=1.0 时严格走原来的纯条件路径。
+    pred="v"：模型输出速度 v（旧行为，严格不变）；pred="x"：模型输出干净 latent x=z1（JiT），
+    v=(x_hat−z_t)/(1−t)。"""
     g = torch.Generator(device=dev).manual_seed(int(seed))
     z = torch.randn(n, cfg.n_tokens, cfg.token_dim, device=dev, generator=g)
     txt = txt.float()
@@ -107,15 +109,20 @@ def gen(model, cfg, txt, mask, n, steps, seed, dev, guidance=1.0, null_txt=None,
         t = torch.full((n,), i / steps, device=dev)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(dev.type == "cuda")):
             if use_cfg:
-                # cond/uncond 拼成一个 batch 前向（显存换速度），再按 CFG 组合速度
+                # cond/uncond 拼成一个 batch 前向（显存换速度），再按 CFG 组合
                 z2 = torch.cat([z, z], dim=0)
                 t2 = torch.cat([t, t], dim=0)
-                v2 = model(z2, t2, txt_in, text_mask=mask_in)
-                v_cond, v_uncond = v2[:n], v2[n:]
-                v = v_uncond + float(guidance) * (v_cond - v_uncond)
+                o2 = model(z2, t2, txt_in, text_mask=mask_in)
+                o_cond, o_uncond = o2[:n], o2[n:]
+                o = o_uncond + float(guidance) * (o_cond - o_uncond)
             else:
-                v = model(z, t, txt, text_mask=mask)
-        z = z + v.float() / steps
+                o = model(z, t, txt, text_mask=mask)
+        if pred == "x":
+            denom = (1.0 - t).clamp_min(1e-3).view(n, 1, 1)
+            v = (o.float() - z) / denom
+        else:
+            v = o.float()
+        z = z + v / steps
     return unpatchify(z), z
 
 
@@ -142,6 +149,8 @@ def main():
     ap.add_argument("--steps", type=int, default=40)
     ap.add_argument("--cfg", type=float, default=1.0,
                     help="CFG guidance：v=v_uncond+cfg*(v_cond-v_uncond)；1.0=纯条件（默认，行为不变）")
+    ap.add_argument("--pred", default="", choices=["", "v", "x"],
+                    help="预测目标；空=自动读 ckpt 的 args.pred（默认 v）。x=直接预测 z1（JiT）")
     ap.add_argument("--save_latents", action="store_true",
                     help="每个 arm 保存生成 latent：<arm_dir>/latents.npy (N,64,64) + latents_meta.json")
     ap.add_argument("--seed", type=int, default=0, help="未给 --seeds 时用")
@@ -185,8 +194,9 @@ def main():
         meta = []
         latents = []
         latents_meta = []
+        pred_mode = args.pred or str((ck.get("args") or {}).get("pred", "v"))
         print(f"loaded {arm} ckpt_arm={a_arm} params={sum(p.numel() for p in model.parameters())/1e6:.2f}M "
-              f"step={ck.get('steps_done')} cfg={args.cfg}", flush=True)
+              f"step={ck.get('steps_done')} cfg={args.cfg} pred={pred_mode}", flush=True)
         man = ck.get("data_manifest") or {}
         # 合成 ckpt 没有真实 latent 统计；用 0/1 兜底只为冒烟可跑，不影响真实数据路径
         cmean = torch.tensor(man.get("latent_channel_mean", [0.0] * 4)).view(1, 4, 1, 1).to(dev)
@@ -197,7 +207,7 @@ def main():
             for seed in seeds:
                 lat, z_tok = gen(model, cfg, emb[ci:ci + 1].expand(args.n, -1, -1),
                                   mask[ci:ci + 1].expand(args.n, -1), args.n, args.steps, seed, dev,
-                                  guidance=args.cfg, null_txt=null_txt, null_mask=null_mask)
+                                  guidance=args.cfg, null_txt=null_txt, null_mask=null_mask, pred=pred_mode)
                 with torch.no_grad():
                     out = vae.decode(((lat * cstd + cmean) / sf)).sample.clamp(-1, 1)
                 out = ((out + 1) / 2).clamp(0, 1).mul(255).byte().permute(0, 2, 3, 1).cpu()

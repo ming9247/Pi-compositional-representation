@@ -1,0 +1,435 @@
+{
+  "task": "task-2 / latent_audit",
+  "generated_at": "2026-11-15T12:29:36",
+  "inputs": {
+    "manifest": "D:\\Pi\\runs\\real\\qwen15k\\manifest.json",
+    "split": "D:\\Pi\\runs\\real\\qwen15k\\split_v2.json",
+    "latents": "D:\\Pi\\runs\\real\\qwen15k\\latents.npy",
+    "images_256": "D:\\Pi\\runs\\c2_go_no_go\\images_256.npy"
+  },
+  "latents": {
+    "path": "D:\\Pi\\runs\\real\\qwen15k\\latents.npy",
+    "shape": [
+      15000,
+      4,
+      32,
+      32
+    ],
+    "dtype": "float16",
+    "file_bytes": 122880128,
+    "expected_file_bytes": 122880128,
+    "n_rows": 15000,
+    "shape_ok": true,
+    "dtype_ok": true,
+    "file_bytes_ok": true,
+    "finite": true
+  },
+  "images_256": {
+    "path": "D:\\Pi\\runs\\c2_go_no_go\\images_256.npy",
+    "shape": [
+      15000,
+      256,
+      256,
+      3
+    ],
+    "dtype": "uint8",
+    "file_bytes": 2949120128,
+    "expected_file_bytes": 2949120128,
+    "n_rows": 15000,
+    "shape_ok": true,
+    "dtype_ok": true,
+    "file_bytes_ok": true
+  },
+  "manifest": {
+    "n": 15000,
+    "n_paths": 15000,
+    "basenames_unique": 15000,
+    "latent_shape": [
+      4,
+      32,
+      32
+    ],
+    "scaling_factor": 0.18215,
+    "recon_psnr_mean": 27.718839645385742
+  },
+  "rows_check": {
+    "manifest_n": 15000,
+    "manifest_paths_n": 15000,
+    "manifest_basenames_unique": 15000,
+    "split_n_field": 15000,
+    "latents_rows": 15000,
+    "images_rows": 15000,
+    "all_equal": true
+  },
+  "split": {
+    "sizes": {
+      "train": 12000,
+      "val": 1500,
+      "test": 1500
+    },
+    "expected_sizes": {
+      "train": 12000,
+      "val": 1500,
+      "test": 1500
+    },
+    "sizes_ok": true,
+    "unique_counts": {
+      "train": 12000,
+      "val": 1500,
+      "test": 1500
+    },
+    "min_max": {
+      "train": [
+        0,
+        14999
+      ],
+      "val": [
+        1,
+        14993
+      ],
+      "test": [
+        2,
+        14989
+      ]
+    },
+    "out_of_range": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "pairwise_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "union_size": 15000,
+    "indices_with_count_gt1": 0,
+    "indices_with_count_eq0": 0,
+    "all_unique_within_split": true,
+    "covers_0_14999_exactly": true
+  },
+  "channel_stats_method": "逐块 float16 -> float32 cast，float64 累加 sum/sumsq；std 为样本标准差 ddof=1（同时给 std_pop）",
+  "channel_stats": {
+    "train": {
+      "n_rows": 12000,
+      "n_pixels_per_channel": 12288000,
+      "channel_mean": [
+        0.1135155913522758,
+        -0.5714674746021047,
+        0.2597312161768835,
+        0.28695355698451747
+      ],
+      "channel_std": [
+        0.9027497214760909,
+        1.081077185017182,
+        0.8271461279373917,
+        0.7042954433887949
+      ],
+      "channel_std_ddof1": [
+        0.9027497214760909,
+        1.081077185017182,
+        0.8271461279373917,
+        0.7042954433887949
+      ],
+      "channel_std_pop": [
+        0.9027496847431099,
+        1.081077141028038,
+        0.8271460942807289,
+        0.7042954147309394
+      ],
+      "nonfinite_values": 0,
+      "elapsed_sec": 0.57
+    },
+    "val": {
+      "n_rows": 1500,
+      "n_pixels_per_channel": 1536000,
+      "channel_mean": [
+        0.13022309537561766,
+        -0.5588741547423027,
+        0.2467641519594472,
+        0.27753445484205924
+      ],
+      "channel_std": [
+        0.9083753209434404,
+        1.0766542914300166,
+        0.832597639322059,
+        0.7032139190026473
+      ],
+      "channel_std_ddof1": [
+        0.9083753209434404,
+        1.0766542914300166,
+        0.832597639322059,
+        0.7032139190026473
+      ],
+      "channel_std_pop": [
+        0.9083750252483009,
+        1.0766539409565574,
+        0.8325973682941374,
+        0.7032136900918291
+      ],
+      "nonfinite_values": 0,
+      "elapsed_sec": 0.07
+    },
+    "test": {
+      "n_rows": 1500,
+      "n_pixels_per_channel": 1536000,
+      "channel_mean": [
+        0.11199319142157522,
+        -0.5857391981598145,
+        0.24845983761157064,
+        0.27905205670185385
+      ],
+      "channel_std": [
+        0.9051375634691815,
+        1.0813493438579855,
+        0.8319323021603009,
+        0.7034407032559545
+      ],
+      "channel_std_ddof1": [
+        0.9051375634691815,
+        1.0813493438579855,
+        0.8319323021603009,
+        0.7034407032559545
+      ],
+      "channel_std_pop": [
+        0.9051372688279996,
+        1.0813489918561887,
+        0.8319320313489605,
+        0.7034404742713134
+      ],
+      "nonfinite_values": 0,
+      "elapsed_sec": 0.07
+    },
+    "all": {
+      "n_rows": 15000,
+      "n_pixels_per_channel": 15360000,
+      "channel_mean": [
+        0.11503410176153993,
+        -0.5716353149718955,
+        0.2573073718986086,
+        0.2852214967420053
+      ],
+      "channel_std": [
+        0.9035670168577571,
+        1.0806796186667915,
+        0.828186661194743,
+        0.7041104828147929
+      ],
+      "channel_std_ddof1": [
+        0.9035670168577571,
+        1.0806796186667915,
+        0.828186661194743,
+        0.7041104828147929
+      ],
+      "channel_std_pop": [
+        0.9035669874447677,
+        1.080679583488418,
+        0.8281866342355414,
+        0.7041104598945295
+      ],
+      "nonfinite_values": 0,
+      "elapsed_sec": 0.64
+    }
+  },
+  "manifest_comparison": {
+    "manifest_latent_channel_mean": [
+      0.11503394693136215,
+      -0.5716344118118286,
+      0.25730788707733154,
+      0.2852211594581604
+    ],
+    "manifest_latent_channel_std": [
+      0.9035677909851074,
+      1.0806792974472046,
+      0.8281871676445007,
+      0.704110860824585
+    ],
+    "global_mean_absdiff": [
+      1.5483017777595531e-07,
+      9.0316006684521e-07,
+      5.151787229595861e-07,
+      3.3728384490894214e-07
+    ],
+    "global_std_absdiff": [
+      7.741273503336643e-07,
+      3.212195869295442e-07,
+      5.064497576867666e-07,
+      3.7800979202362583e-07
+    ],
+    "max_abs_diff_mean": 9.0316006684521e-07,
+    "max_abs_diff_std": 7.741273503336643e-07,
+    "per_split_max_abs_diff_mean": {
+      "train": 0.002423329099551952,
+      "val": 0.015189148444255507,
+      "test": 0.014104786347985843
+    },
+    "per_split_max_abs_diff_std": {
+      "train": 0.0010410397071090038,
+      "val": 0.004807529958333001,
+      "test": 0.0037451345158001637
+    }
+  },
+  "patchify_roundtrip": {
+    "patch": 4,
+    "input_shape": [
+      8,
+      4,
+      32,
+      32
+    ],
+    "token_shape": [
+      8,
+      64,
+      64
+    ],
+    "output_shape": [
+      8,
+      4,
+      32,
+      32
+    ],
+    "dtype": "torch.float32",
+    "seed": 0,
+    "max_abs_diff": 0.0,
+    "exact_equal": true,
+    "allclose_atol_1e-6": true
+  },
+  "checks": [
+    {
+      "name": "latents.shape == (15000,4,32,32)",
+      "pass": true,
+      "detail": [
+        15000,
+        4,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "latents.dtype == float16",
+      "pass": true,
+      "detail": "float16"
+    },
+    {
+      "name": "latents 文件大小 == 15000*4*32*32*2+128B",
+      "pass": true,
+      "detail": {
+        "actual": 122880128,
+        "expected": 122880128
+      }
+    },
+    {
+      "name": "images_256.shape == (15000,256,256,3)",
+      "pass": true,
+      "detail": [
+        15000,
+        256,
+        256,
+        3
+      ]
+    },
+    {
+      "name": "images_256.dtype == uint8",
+      "pass": true,
+      "detail": "uint8"
+    },
+    {
+      "name": "images_256 文件大小 == 15000*256*256*3+128B",
+      "pass": true,
+      "detail": {
+        "actual": 2949120128,
+        "expected": 2949120128
+      }
+    },
+    {
+      "name": "manifest n / paths 数 / split n / latents 行 / images 行一致且=15000",
+      "pass": true,
+      "detail": {
+        "manifest_n": 15000,
+        "manifest_paths_n": 15000,
+        "manifest_basenames_unique": 15000,
+        "split_n_field": 15000,
+        "latents_rows": 15000,
+        "images_rows": 15000,
+        "all_equal": true
+      }
+    },
+    {
+      "name": "split 大小 12000/1500/1500",
+      "pass": true,
+      "detail": {
+        "train": 12000,
+        "val": 1500,
+        "test": 1500
+      }
+    },
+    {
+      "name": "split 各份内部无重复",
+      "pass": true,
+      "detail": {
+        "train": 12000,
+        "val": 1500,
+        "test": 1500
+      }
+    },
+    {
+      "name": "split 索引全部在 [0,15000)",
+      "pass": true,
+      "detail": {
+        "train": 0,
+        "val": 0,
+        "test": 0
+      }
+    },
+    {
+      "name": "split 两两不重叠",
+      "pass": true,
+      "detail": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      }
+    },
+    {
+      "name": "split 并集恰为 0..14999",
+      "pass": true,
+      "detail": {
+        "union_size": 15000,
+        "count_gt1": 0,
+        "count_eq0": 0
+      }
+    },
+    {
+      "name": "全量通道 mean 与 manifest 一致 (max|diff|<1e-4)",
+      "pass": true,
+      "detail": 9.0316006684521e-07
+    },
+    {
+      "name": "全量通道 std 与 manifest 一致 (max|diff|<1e-4)",
+      "pass": true,
+      "detail": 7.741273503336643e-07
+    },
+    {
+      "name": "patchify(4)->unpatchify 精确可逆 (max|diff|<=1e-6)",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "name": "patchify token 形状 (8,64,64)",
+      "pass": true,
+      "detail": [
+        8,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "latents 无 NaN/Inf（全量扫描）",
+      "pass": true,
+      "detail": 0
+    }
+  ],
+  "n_checks": 17,
+  "n_passed": 17,
+  "verdict": "PASS"
+}

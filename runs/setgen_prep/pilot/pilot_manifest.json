@@ -1,0 +1,84 @@
+{
+  "schema": "pilot_runs/v1",
+  "non_formal": true,
+  "note": "pilot/smoke 不得进入正式表；Phase C 前仅作链路证据",
+  "generated_utc": "2026-11-15T07:43:02.038423+00:00",
+  "runs": [
+    {
+      "arm": "setgen",
+      "non_formal": true,
+      "purpose": "300 步真实数据链路 pilot；只验证训练/保存/加载，不作架构结论",
+      "out_dir": "runs/setgen_prep/pilot/setgen_pilot",
+      "command": "D:\\Pi\\.venv\\Scripts\\python.exe scripts\\train_v2_fast.py --arm setgen --data runs\\real\\qwen15k\\latents.npy --split_json runs\\real\\qwen15k\\split_v2.json --text_npz runs\\real\\qwen15k\\text_emb.npz --steps 300 --batch 8 --lr 1e-4 --width 128 --depth 4 --heads 4 --text_dropout 0.1 --val_every 100 --val_batch 32 --save_best --out runs\\setgen_prep\\pilot\\setgen_pilot",
+      "steps": 300,
+      "batch": 8,
+      "width": 128,
+      "depth": 4,
+      "heads": 4,
+      "val_loss": [
+        {
+          "step": 100,
+          "val_loss": 2.001938
+        },
+        {
+          "step": 200,
+          "val_loss": 1.999783
+        },
+        {
+          "step": 300,
+          "val_loss": 1.997473
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "runs/setgen_prep/pilot/setgen_pilot/model.pt",
+          "bytes": 7576643,
+          "sha256": "1ca9fa3671983a4fabc2d29deca4e0fc769a640bf840442fb085ca348af49a0f"
+        },
+        {
+          "path": "runs/setgen_prep/pilot/setgen_pilot/model_best.pt",
+          "bytes": 7577088,
+          "sha256": "c6ec279e0d75b43ad08188c7a17c81d6e359cf0f26f62dab6c603acafea119ae"
+        }
+      ]
+    },
+    {
+      "arm": "dit",
+      "non_formal": true,
+      "purpose": "300 步真实数据链路 pilot；只验证训练/保存/加载，不作架构结论",
+      "out_dir": "runs/setgen_prep/pilot/dit_pilot",
+      "command": "D:\\Pi\\.venv\\Scripts\\python.exe scripts\\train_v2_fast.py --arm dit --data runs\\real\\qwen15k\\latents.npy --split_json runs\\real\\qwen15k\\split_v2.json --text_npz runs\\real\\qwen15k\\text_emb.npz --steps 300 --batch 8 --lr 1e-4 --width 128 --depth 4 --heads 4 --text_dropout 0.1 --val_every 100 --val_batch 32 --save_best --out runs\\setgen_prep\\pilot\\dit_pilot",
+      "steps": 300,
+      "batch": 8,
+      "width": 128,
+      "depth": 4,
+      "heads": 4,
+      "val_loss": [
+        {
+          "step": 100,
+          "val_loss": 2.001906
+        },
+        {
+          "step": 200,
+          "val_loss": 1.99968
+        },
+        {
+          "step": 300,
+          "val_loss": 1.997292
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "runs/setgen_prep/pilot/dit_pilot/model.pt",
+          "bytes": 7523407,
+          "sha256": "1182b3507cc4b2e4bff41f5eddda125514cc5385617a9e581656b8ff22044904"
+        },
+        {
+          "path": "runs/setgen_prep/pilot/dit_pilot/model_best.pt",
+          "bytes": 7523886,
+          "sha256": "a7d029504f499dd7f8c37e13bdbf56e6e1f99f8c939b4ee44a9b352bd5c865dc"
+        }
+      ]
+    }
+  ]
+}

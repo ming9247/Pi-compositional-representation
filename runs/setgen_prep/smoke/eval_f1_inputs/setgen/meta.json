@@ -1,0 +1,1026 @@
+[
+  {
+    "file": "setgen_c0_s0.png",
+    "arm": "setgen",
+    "caption": "A cute blue dinosaur holding a burger and a potted plant.",
+    "cap_idx": 0,
+    "seed": 0,
+    "ref_pos": 0
+  },
+  {
+    "file": "setgen_c0_s1.png",
+    "arm": "setgen",
+    "caption": "A cute blue dinosaur holding a burger and a potted plant.",
+    "cap_idx": 0,
+    "seed": 1,
+    "ref_pos": 0
+  },
+  {
+    "file": "setgen_c0_s2.png",
+    "arm": "setgen",
+    "caption": "A cute blue dinosaur holding a burger and a potted plant.",
+    "cap_idx": 0,
+    "seed": 2,
+    "ref_pos": 0
+  },
+  {
+    "file": "setgen_c0_s3.png",
+    "arm": "setgen",
+    "caption": "A cute blue dinosaur holding a burger and a potted plant.",
+    "cap_idx": 0,
+    "seed": 3,
+    "ref_pos": 0
+  },
+  {
+    "file": "setgen_c1_s0.png",
+    "arm": "setgen",
+    "caption": "A man in a Lakers jersey eating an orange cookie.",
+    "cap_idx": 1,
+    "seed": 0,
+    "ref_pos": 1
+  },
+  {
+    "file": "setgen_c1_s1.png",
+    "arm": "setgen",
+    "caption": "A man in a Lakers jersey eating an orange cookie.",
+    "cap_idx": 1,
+    "seed": 1,
+    "ref_pos": 1
+  },
+  {
+    "file": "setgen_c1_s2.png",
+    "arm": "setgen",
+    "caption": "A man in a Lakers jersey eating an orange cookie.",
+    "cap_idx": 1,
+    "seed": 2,
+    "ref_pos": 1
+  },
+  {
+    "file": "setgen_c1_s3.png",
+    "arm": "setgen",
+    "caption": "A man in a Lakers jersey eating an orange cookie.",
+    "cap_idx": 1,
+    "seed": 3,
+    "ref_pos": 1
+  },
+  {
+    "file": "setgen_c2_s0.png",
+    "arm": "setgen",
+    "caption": "A futuristic cityscape at night with neon-lit skyscrapers and dome structures on a red planet surface.",
+    "cap_idx": 2,
+    "seed": 0,
+    "ref_pos": 2
+  },
+  {
+    "file": "setgen_c2_s1.png",
+    "arm": "setgen",
+    "caption": "A futuristic cityscape at night with neon-lit skyscrapers and dome structures on a red planet surface.",
+    "cap_idx": 2,
+    "seed": 1,
+    "ref_pos": 2
+  },
+  {
+    "file": "setgen_c2_s2.png",
+    "arm": "setgen",
+    "caption": "A futuristic cityscape at night with neon-lit skyscrapers and dome structures on a red planet surface.",
+    "cap_idx": 2,
+    "seed": 2,
+    "ref_pos": 2
+  },
+  {
+    "file": "setgen_c2_s3.png",
+    "arm": "setgen",
+    "caption": "A futuristic cityscape at night with neon-lit skyscrapers and dome structures on a red planet surface.",
+    "cap_idx": 2,
+    "seed": 3,
+    "ref_pos": 2
+  },
+  {
+    "file": "setgen_c3_s0.png",
+    "arm": "setgen",
+    "caption": "A mouse wearing steampunk-style goggles.",
+    "cap_idx": 3,
+    "seed": 0,
+    "ref_pos": 3
+  },
+  {
+    "file": "setgen_c3_s1.png",
+    "arm": "setgen",
+    "caption": "A mouse wearing steampunk-style goggles.",
+    "cap_idx": 3,
+    "seed": 1,
+    "ref_pos": 3
+  },
+  {
+    "file": "setgen_c3_s2.png",
+    "arm": "setgen",
+    "caption": "A mouse wearing steampunk-style goggles.",
+    "cap_idx": 3,
+    "seed": 2,
+    "ref_pos": 3
+  },
+  {
+    "file": "setgen_c3_s3.png",
+    "arm": "setgen",
+    "caption": "A mouse wearing steampunk-style goggles.",
+    "cap_idx": 3,
+    "seed": 3,
+    "ref_pos": 3
+  },
+  {
+    "file": "setgen_c4_s0.png",
+    "arm": "setgen",
+    "caption": "A green-skinned woman in elaborate attire against a dark background.",
+    "cap_idx": 4,
+    "seed": 0,
+    "ref_pos": 4
+  },
+  {
+    "file": "setgen_c4_s1.png",
+    "arm": "setgen",
+    "caption": "A green-skinned woman in elaborate attire against a dark background.",
+    "cap_idx": 4,
+    "seed": 1,
+    "ref_pos": 4
+  },
+  {
+    "file": "setgen_c4_s2.png",
+    "arm": "setgen",
+    "caption": "A green-skinned woman in elaborate attire against a dark background.",
+    "cap_idx": 4,
+    "seed": 2,
+    "ref_pos": 4
+  },
+  {
+    "file": "setgen_c4_s3.png",
+    "arm": "setgen",
+    "caption": "A green-skinned woman in elaborate attire against a dark background.",
+    "cap_idx": 4,
+    "seed": 3,
+    "ref_pos": 4
+  },
+  {
+    "file": "setgen_c5_s0.png",
+    "arm": "setgen",
+    "caption": "A vibrant portrait painting with a scenic background.",
+    "cap_idx": 5,
+    "seed": 0,
+    "ref_pos": 5
+  },
+  {
+    "file": "setgen_c5_s1.png",
+    "arm": "setgen",
+    "caption": "A vibrant portrait painting with a scenic background.",
+    "cap_idx": 5,
+    "seed": 1,
+    "ref_pos": 5
+  },
+  {
+    "file": "setgen_c5_s2.png",
+    "arm": "setgen",
+    "caption": "A vibrant portrait painting with a scenic background.",
+    "cap_idx": 5,
+    "seed": 2,
+    "ref_pos": 5
+  },
+  {
+    "file": "setgen_c5_s3.png",
+    "arm": "setgen",
+    "caption": "A vibrant portrait painting with a scenic background.",
+    "cap_idx": 5,
+    "seed": 3,
+    "ref_pos": 5
+  },
+  {
+    "file": "setgen_c6_s0.png",
+    "arm": "setgen",
+    "caption": "An exhibition room showcasing the American Sign Museum with various photos and artworks on the walls.",
+    "cap_idx": 6,
+    "seed": 0,
+    "ref_pos": 6
+  },
+  {
+    "file": "setgen_c6_s1.png",
+    "arm": "setgen",
+    "caption": "An exhibition room showcasing the American Sign Museum with various photos and artworks on the walls.",
+    "cap_idx": 6,
+    "seed": 1,
+    "ref_pos": 6
+  },
+  {
+    "file": "setgen_c6_s2.png",
+    "arm": "setgen",
+    "caption": "An exhibition room showcasing the American Sign Museum with various photos and artworks on the walls.",
+    "cap_idx": 6,
+    "seed": 2,
+    "ref_pos": 6
+  },
+  {
+    "file": "setgen_c6_s3.png",
+    "arm": "setgen",
+    "caption": "An exhibition room showcasing the American Sign Museum with various photos and artworks on the walls.",
+    "cap_idx": 6,
+    "seed": 3,
+    "ref_pos": 6
+  },
+  {
+    "file": "setgen_c7_s0.png",
+    "arm": "setgen",
+    "caption": "A high-top sneaker with a colorful graffiti background.",
+    "cap_idx": 7,
+    "seed": 0,
+    "ref_pos": 7
+  },
+  {
+    "file": "setgen_c7_s1.png",
+    "arm": "setgen",
+    "caption": "A high-top sneaker with a colorful graffiti background.",
+    "cap_idx": 7,
+    "seed": 1,
+    "ref_pos": 7
+  },
+  {
+    "file": "setgen_c7_s2.png",
+    "arm": "setgen",
+    "caption": "A high-top sneaker with a colorful graffiti background.",
+    "cap_idx": 7,
+    "seed": 2,
+    "ref_pos": 7
+  },
+  {
+    "file": "setgen_c7_s3.png",
+    "arm": "setgen",
+    "caption": "A high-top sneaker with a colorful graffiti background.",
+    "cap_idx": 7,
+    "seed": 3,
+    "ref_pos": 7
+  },
+  {
+    "file": "setgen_c8_s0.png",
+    "arm": "setgen",
+    "caption": "Five silver cubes stacked together.",
+    "cap_idx": 8,
+    "seed": 0,
+    "ref_pos": 8
+  },
+  {
+    "file": "setgen_c8_s1.png",
+    "arm": "setgen",
+    "caption": "Five silver cubes stacked together.",
+    "cap_idx": 8,
+    "seed": 1,
+    "ref_pos": 8
+  },
+  {
+    "file": "setgen_c8_s2.png",
+    "arm": "setgen",
+    "caption": "Five silver cubes stacked together.",
+    "cap_idx": 8,
+    "seed": 2,
+    "ref_pos": 8
+  },
+  {
+    "file": "setgen_c8_s3.png",
+    "arm": "setgen",
+    "caption": "Five silver cubes stacked together.",
+    "cap_idx": 8,
+    "seed": 3,
+    "ref_pos": 8
+  },
+  {
+    "file": "setgen_c9_s0.png",
+    "arm": "setgen",
+    "caption": "A couple walking down a quiet street with a church and terraced houses in the background.",
+    "cap_idx": 9,
+    "seed": 0,
+    "ref_pos": 9
+  },
+  {
+    "file": "setgen_c9_s1.png",
+    "arm": "setgen",
+    "caption": "A couple walking down a quiet street with a church and terraced houses in the background.",
+    "cap_idx": 9,
+    "seed": 1,
+    "ref_pos": 9
+  },
+  {
+    "file": "setgen_c9_s2.png",
+    "arm": "setgen",
+    "caption": "A couple walking down a quiet street with a church and terraced houses in the background.",
+    "cap_idx": 9,
+    "seed": 2,
+    "ref_pos": 9
+  },
+  {
+    "file": "setgen_c9_s3.png",
+    "arm": "setgen",
+    "caption": "A couple walking down a quiet street with a church and terraced houses in the background.",
+    "cap_idx": 9,
+    "seed": 3,
+    "ref_pos": 9
+  },
+  {
+    "file": "setgen_c10_s0.png",
+    "arm": "setgen",
+    "caption": "A flooded bus interior with a person holding up a camera.",
+    "cap_idx": 10,
+    "seed": 0,
+    "ref_pos": 10
+  },
+  {
+    "file": "setgen_c10_s1.png",
+    "arm": "setgen",
+    "caption": "A flooded bus interior with a person holding up a camera.",
+    "cap_idx": 10,
+    "seed": 1,
+    "ref_pos": 10
+  },
+  {
+    "file": "setgen_c10_s2.png",
+    "arm": "setgen",
+    "caption": "A flooded bus interior with a person holding up a camera.",
+    "cap_idx": 10,
+    "seed": 2,
+    "ref_pos": 10
+  },
+  {
+    "file": "setgen_c10_s3.png",
+    "arm": "setgen",
+    "caption": "A flooded bus interior with a person holding up a camera.",
+    "cap_idx": 10,
+    "seed": 3,
+    "ref_pos": 10
+  },
+  {
+    "file": "setgen_c11_s0.png",
+    "arm": "setgen",
+    "caption": "Mona Lisa's smile with a hazy landscape background.",
+    "cap_idx": 11,
+    "seed": 0,
+    "ref_pos": 11
+  },
+  {
+    "file": "setgen_c11_s1.png",
+    "arm": "setgen",
+    "caption": "Mona Lisa's smile with a hazy landscape background.",
+    "cap_idx": 11,
+    "seed": 1,
+    "ref_pos": 11
+  },
+  {
+    "file": "setgen_c11_s2.png",
+    "arm": "setgen",
+    "caption": "Mona Lisa's smile with a hazy landscape background.",
+    "cap_idx": 11,
+    "seed": 2,
+    "ref_pos": 11
+  },
+  {
+    "file": "setgen_c11_s3.png",
+    "arm": "setgen",
+    "caption": "Mona Lisa's smile with a hazy landscape background.",
+    "cap_idx": 11,
+    "seed": 3,
+    "ref_pos": 11
+  },
+  {
+    "file": "setgen_c12_s0.png",
+    "arm": "setgen",
+    "caption": "A floating island amidst clouds, lush with greenery and a cascading waterfall.",
+    "cap_idx": 12,
+    "seed": 0,
+    "ref_pos": 12
+  },
+  {
+    "file": "setgen_c12_s1.png",
+    "arm": "setgen",
+    "caption": "A floating island amidst clouds, lush with greenery and a cascading waterfall.",
+    "cap_idx": 12,
+    "seed": 1,
+    "ref_pos": 12
+  },
+  {
+    "file": "setgen_c12_s2.png",
+    "arm": "setgen",
+    "caption": "A floating island amidst clouds, lush with greenery and a cascading waterfall.",
+    "cap_idx": 12,
+    "seed": 2,
+    "ref_pos": 12
+  },
+  {
+    "file": "setgen_c12_s3.png",
+    "arm": "setgen",
+    "caption": "A floating island amidst clouds, lush with greenery and a cascading waterfall.",
+    "cap_idx": 12,
+    "seed": 3,
+    "ref_pos": 12
+  },
+  {
+    "file": "setgen_c13_s0.png",
+    "arm": "setgen",
+    "caption": "A futuristic cityscape at sunset with orange flowers in the foreground.",
+    "cap_idx": 13,
+    "seed": 0,
+    "ref_pos": 13
+  },
+  {
+    "file": "setgen_c13_s1.png",
+    "arm": "setgen",
+    "caption": "A futuristic cityscape at sunset with orange flowers in the foreground.",
+    "cap_idx": 13,
+    "seed": 1,
+    "ref_pos": 13
+  },
+  {
+    "file": "setgen_c13_s2.png",
+    "arm": "setgen",
+    "caption": "A futuristic cityscape at sunset with orange flowers in the foreground.",
+    "cap_idx": 13,
+    "seed": 2,
+    "ref_pos": 13
+  },
+  {
+    "file": "setgen_c13_s3.png",
+    "arm": "setgen",
+    "caption": "A futuristic cityscape at sunset with orange flowers in the foreground.",
+    "cap_idx": 13,
+    "seed": 3,
+    "ref_pos": 13
+  },
+  {
+    "file": "setgen_c14_s0.png",
+    "arm": "setgen",
+    "caption": "In a medieval-style room, sunlight streams through the window, illuminating shelves of books and pottery, with a person standing by the table.",
+    "cap_idx": 14,
+    "seed": 0,
+    "ref_pos": 14
+  },
+  {
+    "file": "setgen_c14_s1.png",
+    "arm": "setgen",
+    "caption": "In a medieval-style room, sunlight streams through the window, illuminating shelves of books and pottery, with a person standing by the table.",
+    "cap_idx": 14,
+    "seed": 1,
+    "ref_pos": 14
+  },
+  {
+    "file": "setgen_c14_s2.png",
+    "arm": "setgen",
+    "caption": "In a medieval-style room, sunlight streams through the window, illuminating shelves of books and pottery, with a person standing by the table.",
+    "cap_idx": 14,
+    "seed": 2,
+    "ref_pos": 14
+  },
+  {
+    "file": "setgen_c14_s3.png",
+    "arm": "setgen",
+    "caption": "In a medieval-style room, sunlight streams through the window, illuminating shelves of books and pottery, with a person standing by the table.",
+    "cap_idx": 14,
+    "seed": 3,
+    "ref_pos": 14
+  },
+  {
+    "file": "setgen_c15_s0.png",
+    "arm": "setgen",
+    "caption": "A woman wearing an ornate crown, with a simple background.",
+    "cap_idx": 15,
+    "seed": 0,
+    "ref_pos": 15
+  },
+  {
+    "file": "setgen_c15_s1.png",
+    "arm": "setgen",
+    "caption": "A woman wearing an ornate crown, with a simple background.",
+    "cap_idx": 15,
+    "seed": 1,
+    "ref_pos": 15
+  },
+  {
+    "file": "setgen_c15_s2.png",
+    "arm": "setgen",
+    "caption": "A woman wearing an ornate crown, with a simple background.",
+    "cap_idx": 15,
+    "seed": 2,
+    "ref_pos": 15
+  },
+  {
+    "file": "setgen_c15_s3.png",
+    "arm": "setgen",
+    "caption": "A woman wearing an ornate crown, with a simple background.",
+    "cap_idx": 15,
+    "seed": 3,
+    "ref_pos": 15
+  },
+  {
+    "file": "setgen_c16_s0.png",
+    "arm": "setgen",
+    "caption": "A man in a suit sits in front of a fireplace with an American flag in the background.",
+    "cap_idx": 16,
+    "seed": 0,
+    "ref_pos": 16
+  },
+  {
+    "file": "setgen_c16_s1.png",
+    "arm": "setgen",
+    "caption": "A man in a suit sits in front of a fireplace with an American flag in the background.",
+    "cap_idx": 16,
+    "seed": 1,
+    "ref_pos": 16
+  },
+  {
+    "file": "setgen_c16_s2.png",
+    "arm": "setgen",
+    "caption": "A man in a suit sits in front of a fireplace with an American flag in the background.",
+    "cap_idx": 16,
+    "seed": 2,
+    "ref_pos": 16
+  },
+  {
+    "file": "setgen_c16_s3.png",
+    "arm": "setgen",
+    "caption": "A man in a suit sits in front of a fireplace with an American flag in the background.",
+    "cap_idx": 16,
+    "seed": 3,
+    "ref_pos": 16
+  },
+  {
+    "file": "setgen_c17_s0.png",
+    "arm": "setgen",
+    "caption": "Mona Lisa's smile with a hazy landscape background.",
+    "cap_idx": 17,
+    "seed": 0,
+    "ref_pos": 17
+  },
+  {
+    "file": "setgen_c17_s1.png",
+    "arm": "setgen",
+    "caption": "Mona Lisa's smile with a hazy landscape background.",
+    "cap_idx": 17,
+    "seed": 1,
+    "ref_pos": 17
+  },
+  {
+    "file": "setgen_c17_s2.png",
+    "arm": "setgen",
+    "caption": "Mona Lisa's smile with a hazy landscape background.",
+    "cap_idx": 17,
+    "seed": 2,
+    "ref_pos": 17
+  },
+  {
+    "file": "setgen_c17_s3.png",
+    "arm": "setgen",
+    "caption": "Mona Lisa's smile with a hazy landscape background.",
+    "cap_idx": 17,
+    "seed": 3,
+    "ref_pos": 17
+  },
+  {
+    "file": "setgen_c18_s0.png",
+    "arm": "setgen",
+    "caption": "A man in a brown suit and red tie, with an orange mountainous background.",
+    "cap_idx": 18,
+    "seed": 0,
+    "ref_pos": 18
+  },
+  {
+    "file": "setgen_c18_s1.png",
+    "arm": "setgen",
+    "caption": "A man in a brown suit and red tie, with an orange mountainous background.",
+    "cap_idx": 18,
+    "seed": 1,
+    "ref_pos": 18
+  },
+  {
+    "file": "setgen_c18_s2.png",
+    "arm": "setgen",
+    "caption": "A man in a brown suit and red tie, with an orange mountainous background.",
+    "cap_idx": 18,
+    "seed": 2,
+    "ref_pos": 18
+  },
+  {
+    "file": "setgen_c18_s3.png",
+    "arm": "setgen",
+    "caption": "A man in a brown suit and red tie, with an orange mountainous background.",
+    "cap_idx": 18,
+    "seed": 3,
+    "ref_pos": 18
+  },
+  {
+    "file": "setgen_c19_s0.png",
+    "arm": "setgen",
+    "caption": "A futuristic robot head with electric glow effects, accompanied by a bee.",
+    "cap_idx": 19,
+    "seed": 0,
+    "ref_pos": 19
+  },
+  {
+    "file": "setgen_c19_s1.png",
+    "arm": "setgen",
+    "caption": "A futuristic robot head with electric glow effects, accompanied by a bee.",
+    "cap_idx": 19,
+    "seed": 1,
+    "ref_pos": 19
+  },
+  {
+    "file": "setgen_c19_s2.png",
+    "arm": "setgen",
+    "caption": "A futuristic robot head with electric glow effects, accompanied by a bee.",
+    "cap_idx": 19,
+    "seed": 2,
+    "ref_pos": 19
+  },
+  {
+    "file": "setgen_c19_s3.png",
+    "arm": "setgen",
+    "caption": "A futuristic robot head with electric glow effects, accompanied by a bee.",
+    "cap_idx": 19,
+    "seed": 3,
+    "ref_pos": 19
+  },
+  {
+    "file": "setgen_c20_s0.png",
+    "arm": "setgen",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "cap_idx": 20,
+    "seed": 0,
+    "ref_pos": 20
+  },
+  {
+    "file": "setgen_c20_s1.png",
+    "arm": "setgen",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "cap_idx": 20,
+    "seed": 1,
+    "ref_pos": 20
+  },
+  {
+    "file": "setgen_c20_s2.png",
+    "arm": "setgen",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "cap_idx": 20,
+    "seed": 2,
+    "ref_pos": 20
+  },
+  {
+    "file": "setgen_c20_s3.png",
+    "arm": "setgen",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "cap_idx": 20,
+    "seed": 3,
+    "ref_pos": 20
+  },
+  {
+    "file": "setgen_c21_s0.png",
+    "arm": "setgen",
+    "caption": "A man stands in a canyon with rugged cliffs and a sky backdrop.",
+    "cap_idx": 21,
+    "seed": 0,
+    "ref_pos": 21
+  },
+  {
+    "file": "setgen_c21_s1.png",
+    "arm": "setgen",
+    "caption": "A man stands in a canyon with rugged cliffs and a sky backdrop.",
+    "cap_idx": 21,
+    "seed": 1,
+    "ref_pos": 21
+  },
+  {
+    "file": "setgen_c21_s2.png",
+    "arm": "setgen",
+    "caption": "A man stands in a canyon with rugged cliffs and a sky backdrop.",
+    "cap_idx": 21,
+    "seed": 2,
+    "ref_pos": 21
+  },
+  {
+    "file": "setgen_c21_s3.png",
+    "arm": "setgen",
+    "caption": "A man stands in a canyon with rugged cliffs and a sky backdrop.",
+    "cap_idx": 21,
+    "seed": 3,
+    "ref_pos": 21
+  },
+  {
+    "file": "setgen_c22_s0.png",
+    "arm": "setgen",
+    "caption": "A plate of fried chicken tenders and french fries.",
+    "cap_idx": 22,
+    "seed": 0,
+    "ref_pos": 22
+  },
+  {
+    "file": "setgen_c22_s1.png",
+    "arm": "setgen",
+    "caption": "A plate of fried chicken tenders and french fries.",
+    "cap_idx": 22,
+    "seed": 1,
+    "ref_pos": 22
+  },
+  {
+    "file": "setgen_c22_s2.png",
+    "arm": "setgen",
+    "caption": "A plate of fried chicken tenders and french fries.",
+    "cap_idx": 22,
+    "seed": 2,
+    "ref_pos": 22
+  },
+  {
+    "file": "setgen_c22_s3.png",
+    "arm": "setgen",
+    "caption": "A plate of fried chicken tenders and french fries.",
+    "cap_idx": 22,
+    "seed": 3,
+    "ref_pos": 22
+  },
+  {
+    "file": "setgen_c23_s0.png",
+    "arm": "setgen",
+    "caption": "A man chasing a toaster with mechanical arms and bananas in a kitchen.",
+    "cap_idx": 23,
+    "seed": 0,
+    "ref_pos": 23
+  },
+  {
+    "file": "setgen_c23_s1.png",
+    "arm": "setgen",
+    "caption": "A man chasing a toaster with mechanical arms and bananas in a kitchen.",
+    "cap_idx": 23,
+    "seed": 1,
+    "ref_pos": 23
+  },
+  {
+    "file": "setgen_c23_s2.png",
+    "arm": "setgen",
+    "caption": "A man chasing a toaster with mechanical arms and bananas in a kitchen.",
+    "cap_idx": 23,
+    "seed": 2,
+    "ref_pos": 23
+  },
+  {
+    "file": "setgen_c23_s3.png",
+    "arm": "setgen",
+    "caption": "A man chasing a toaster with mechanical arms and bananas in a kitchen.",
+    "cap_idx": 23,
+    "seed": 3,
+    "ref_pos": 23
+  },
+  {
+    "file": "setgen_c24_s0.png",
+    "arm": "setgen",
+    "caption": "A person eating McDonald's in a restroom with a bicycle nearby.",
+    "cap_idx": 24,
+    "seed": 0,
+    "ref_pos": 24
+  },
+  {
+    "file": "setgen_c24_s1.png",
+    "arm": "setgen",
+    "caption": "A person eating McDonald's in a restroom with a bicycle nearby.",
+    "cap_idx": 24,
+    "seed": 1,
+    "ref_pos": 24
+  },
+  {
+    "file": "setgen_c24_s2.png",
+    "arm": "setgen",
+    "caption": "A person eating McDonald's in a restroom with a bicycle nearby.",
+    "cap_idx": 24,
+    "seed": 2,
+    "ref_pos": 24
+  },
+  {
+    "file": "setgen_c24_s3.png",
+    "arm": "setgen",
+    "caption": "A person eating McDonald's in a restroom with a bicycle nearby.",
+    "cap_idx": 24,
+    "seed": 3,
+    "ref_pos": 24
+  },
+  {
+    "file": "setgen_c25_s0.png",
+    "arm": "setgen",
+    "caption": "A person walking on a mountain road under the aurora.",
+    "cap_idx": 25,
+    "seed": 0,
+    "ref_pos": 25
+  },
+  {
+    "file": "setgen_c25_s1.png",
+    "arm": "setgen",
+    "caption": "A person walking on a mountain road under the aurora.",
+    "cap_idx": 25,
+    "seed": 1,
+    "ref_pos": 25
+  },
+  {
+    "file": "setgen_c25_s2.png",
+    "arm": "setgen",
+    "caption": "A person walking on a mountain road under the aurora.",
+    "cap_idx": 25,
+    "seed": 2,
+    "ref_pos": 25
+  },
+  {
+    "file": "setgen_c25_s3.png",
+    "arm": "setgen",
+    "caption": "A person walking on a mountain road under the aurora.",
+    "cap_idx": 25,
+    "seed": 3,
+    "ref_pos": 25
+  },
+  {
+    "file": "setgen_c26_s0.png",
+    "arm": "setgen",
+    "caption": "A fantastical view of a futuristic city with golden skyscrapers nestled among mountains.",
+    "cap_idx": 26,
+    "seed": 0,
+    "ref_pos": 26
+  },
+  {
+    "file": "setgen_c26_s1.png",
+    "arm": "setgen",
+    "caption": "A fantastical view of a futuristic city with golden skyscrapers nestled among mountains.",
+    "cap_idx": 26,
+    "seed": 1,
+    "ref_pos": 26
+  },
+  {
+    "file": "setgen_c26_s2.png",
+    "arm": "setgen",
+    "caption": "A fantastical view of a futuristic city with golden skyscrapers nestled among mountains.",
+    "cap_idx": 26,
+    "seed": 2,
+    "ref_pos": 26
+  },
+  {
+    "file": "setgen_c26_s3.png",
+    "arm": "setgen",
+    "caption": "A fantastical view of a futuristic city with golden skyscrapers nestled among mountains.",
+    "cap_idx": 26,
+    "seed": 3,
+    "ref_pos": 26
+  },
+  {
+    "file": "setgen_c27_s0.png",
+    "arm": "setgen",
+    "caption": "A unicorn flies over a burning city.",
+    "cap_idx": 27,
+    "seed": 0,
+    "ref_pos": 27
+  },
+  {
+    "file": "setgen_c27_s1.png",
+    "arm": "setgen",
+    "caption": "A unicorn flies over a burning city.",
+    "cap_idx": 27,
+    "seed": 1,
+    "ref_pos": 27
+  },
+  {
+    "file": "setgen_c27_s2.png",
+    "arm": "setgen",
+    "caption": "A unicorn flies over a burning city.",
+    "cap_idx": 27,
+    "seed": 2,
+    "ref_pos": 27
+  },
+  {
+    "file": "setgen_c27_s3.png",
+    "arm": "setgen",
+    "caption": "A unicorn flies over a burning city.",
+    "cap_idx": 27,
+    "seed": 3,
+    "ref_pos": 27
+  },
+  {
+    "file": "setgen_c28_s0.png",
+    "arm": "setgen",
+    "caption": "A blonde woman in a white dress against a black background.",
+    "cap_idx": 28,
+    "seed": 0,
+    "ref_pos": 28
+  },
+  {
+    "file": "setgen_c28_s1.png",
+    "arm": "setgen",
+    "caption": "A blonde woman in a white dress against a black background.",
+    "cap_idx": 28,
+    "seed": 1,
+    "ref_pos": 28
+  },
+  {
+    "file": "setgen_c28_s2.png",
+    "arm": "setgen",
+    "caption": "A blonde woman in a white dress against a black background.",
+    "cap_idx": 28,
+    "seed": 2,
+    "ref_pos": 28
+  },
+  {
+    "file": "setgen_c28_s3.png",
+    "arm": "setgen",
+    "caption": "A blonde woman in a white dress against a black background.",
+    "cap_idx": 28,
+    "seed": 3,
+    "ref_pos": 28
+  },
+  {
+    "file": "setgen_c29_s0.png",
+    "arm": "setgen",
+    "caption": "A person wearing headphones operates a smoking computer in a dimly lit room.",
+    "cap_idx": 29,
+    "seed": 0,
+    "ref_pos": 29
+  },
+  {
+    "file": "setgen_c29_s1.png",
+    "arm": "setgen",
+    "caption": "A person wearing headphones operates a smoking computer in a dimly lit room.",
+    "cap_idx": 29,
+    "seed": 1,
+    "ref_pos": 29
+  },
+  {
+    "file": "setgen_c29_s2.png",
+    "arm": "setgen",
+    "caption": "A person wearing headphones operates a smoking computer in a dimly lit room.",
+    "cap_idx": 29,
+    "seed": 2,
+    "ref_pos": 29
+  },
+  {
+    "file": "setgen_c29_s3.png",
+    "arm": "setgen",
+    "caption": "A person wearing headphones operates a smoking computer in a dimly lit room.",
+    "cap_idx": 29,
+    "seed": 3,
+    "ref_pos": 29
+  },
+  {
+    "file": "setgen_c30_s0.png",
+    "arm": "setgen",
+    "caption": "A man screams in terror as a hot air balloon explodes.",
+    "cap_idx": 30,
+    "seed": 0,
+    "ref_pos": 30
+  },
+  {
+    "file": "setgen_c30_s1.png",
+    "arm": "setgen",
+    "caption": "A man screams in terror as a hot air balloon explodes.",
+    "cap_idx": 30,
+    "seed": 1,
+    "ref_pos": 30
+  },
+  {
+    "file": "setgen_c30_s2.png",
+    "arm": "setgen",
+    "caption": "A man screams in terror as a hot air balloon explodes.",
+    "cap_idx": 30,
+    "seed": 2,
+    "ref_pos": 30
+  },
+  {
+    "file": "setgen_c30_s3.png",
+    "arm": "setgen",
+    "caption": "A man screams in terror as a hot air balloon explodes.",
+    "cap_idx": 30,
+    "seed": 3,
+    "ref_pos": 30
+  },
+  {
+    "file": "setgen_c31_s0.png",
+    "arm": "setgen",
+    "caption": "A mechanical tower under a starry night, blending dreaminess with technology.",
+    "cap_idx": 31,
+    "seed": 0,
+    "ref_pos": 31
+  },
+  {
+    "file": "setgen_c31_s1.png",
+    "arm": "setgen",
+    "caption": "A mechanical tower under a starry night, blending dreaminess with technology.",
+    "cap_idx": 31,
+    "seed": 1,
+    "ref_pos": 31
+  },
+  {
+    "file": "setgen_c31_s2.png",
+    "arm": "setgen",
+    "caption": "A mechanical tower under a starry night, blending dreaminess with technology.",
+    "cap_idx": 31,
+    "seed": 2,
+    "ref_pos": 31
+  },
+  {
+    "file": "setgen_c31_s3.png",
+    "arm": "setgen",
+    "caption": "A mechanical tower under a starry night, blending dreaminess with technology.",
+    "cap_idx": 31,
+    "seed": 3,
+    "ref_pos": 31
+  }
+]

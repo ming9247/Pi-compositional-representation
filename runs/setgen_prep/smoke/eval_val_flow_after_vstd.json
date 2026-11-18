@@ -1,0 +1,383 @@
+{
+  "schema_version": "c1_val_flow_v1",
+  "created_utc": "2026-11-15T10:06:11+00:00",
+  "ckpt": "D:\\Pi\\runs\\setgen_prep\\pilot\\dit_pilot\\model.pt",
+  "arm": "dit",
+  "steps_done": 300,
+  "weight_kind": "ckpt_payload",
+  "data": {
+    "latents": "D:\\Pi\\runs\\real\\qwen15k\\latents.npy",
+    "manifest": "D:\\Pi\\runs\\real\\qwen15k\\manifest.json",
+    "split_json": "D:\\Pi\\runs\\real\\qwen15k\\split_v2.json",
+    "val_offset": 256,
+    "val_limit": 64,
+    "val_n": 64,
+    "val_global_index_first_last": [
+      2546,
+      3194
+    ],
+    "val_batch": 32,
+    "val_seed": 20240101
+  },
+  "text_source": {
+    "kind": "npz",
+    "text_npz": "D:\\Pi\\runs\\real\\qwen15k\\text_emb.npz"
+  },
+  "loss": {
+    "mean": 1.9773836135864258,
+    "median": 1.9314568638801575,
+    "std": 0.21380359574504348,
+    "pooled": 1.9773836135864258,
+    "min": 1.6007217168807983,
+    "max": 2.47127628326416,
+    "q25": 1.8244946599006653,
+    "q75": 2.1497524976730347,
+    "n": 64
+  },
+  "velocity_dim_std": {
+    "p05": 0.004335401001115259,
+    "min": 0.00406076414695706,
+    "max": 0.006142331278913827,
+    "dims": 64,
+    "collapse_v_p05_le_1e-4": false
+  },
+  "bootstrap": {
+    "n_boot": 100,
+    "seed": 20240101,
+    "unit": "image",
+    "paired_note": "按图有放回重采样；重采样索引只由 val_seed 与 n 决定，两臂对同一 val slice 使用同一命令时索引矩阵完全相同，可直接做 paired Δ CI。",
+    "ci95_mean": [
+      1.9263113547116517,
+      2.0328789270017293
+    ],
+    "ci95_median": [
+      1.8894669517874718,
+      2.042252779006958
+    ]
+  },
+  "per_image": [
+    {
+      "val_pos": 0,
+      "global_index": 2546,
+      "loss": 2.1752781867980957
+    },
+    {
+      "val_pos": 1,
+      "global_index": 2547,
+      "loss": 2.1573681831359863
+    },
+    {
+      "val_pos": 2,
+      "global_index": 2560,
+      "loss": 2.147213935852051
+    },
+    {
+      "val_pos": 3,
+      "global_index": 2575,
+      "loss": 1.7667951583862305
+    },
+    {
+      "val_pos": 4,
+      "global_index": 2594,
+      "loss": 1.8545347452163696
+    },
+    {
+      "val_pos": 5,
+      "global_index": 2595,
+      "loss": 1.7732806205749512
+    },
+    {
+      "val_pos": 6,
+      "global_index": 2601,
+      "loss": 1.8607258796691895
+    },
+    {
+      "val_pos": 7,
+      "global_index": 2602,
+      "loss": 2.1915855407714844
+    },
+    {
+      "val_pos": 8,
+      "global_index": 2606,
+      "loss": 2.1117072105407715
+    },
+    {
+      "val_pos": 9,
+      "global_index": 2611,
+      "loss": 1.6579759120941162
+    },
+    {
+      "val_pos": 10,
+      "global_index": 2614,
+      "loss": 1.8455239534378052
+    },
+    {
+      "val_pos": 11,
+      "global_index": 2616,
+      "loss": 2.2423312664031982
+    },
+    {
+      "val_pos": 12,
+      "global_index": 2617,
+      "loss": 1.8975417613983154
+    },
+    {
+      "val_pos": 13,
+      "global_index": 2619,
+      "loss": 2.1919541358947754
+    },
+    {
+      "val_pos": 14,
+      "global_index": 2622,
+      "loss": 1.7551558017730713
+    },
+    {
+      "val_pos": 15,
+      "global_index": 2630,
+      "loss": 1.8378639221191406
+    },
+    {
+      "val_pos": 16,
+      "global_index": 2633,
+      "loss": 1.8067598342895508
+    },
+    {
+      "val_pos": 17,
+      "global_index": 2635,
+      "loss": 2.4555392265319824
+    },
+    {
+      "val_pos": 18,
+      "global_index": 2636,
+      "loss": 1.9112436771392822
+    },
+    {
+      "val_pos": 19,
+      "global_index": 2648,
+      "loss": 1.7245007753372192
+    },
+    {
+      "val_pos": 20,
+      "global_index": 2665,
+      "loss": 2.47127628326416
+    },
+    {
+      "val_pos": 21,
+      "global_index": 2672,
+      "loss": 1.8889013528823853
+    },
+    {
+      "val_pos": 22,
+      "global_index": 2675,
+      "loss": 2.335826873779297
+    },
+    {
+      "val_pos": 23,
+      "global_index": 2683,
+      "loss": 1.8826379776000977
+    },
+    {
+      "val_pos": 24,
+      "global_index": 2684,
+      "loss": 2.1171982288360596
+    },
+    {
+      "val_pos": 25,
+      "global_index": 2705,
+      "loss": 1.9108779430389404
+    },
+    {
+      "val_pos": 26,
+      "global_index": 2720,
+      "loss": 1.9306650161743164
+    },
+    {
+      "val_pos": 27,
+      "global_index": 2738,
+      "loss": 2.0175538063049316
+    },
+    {
+      "val_pos": 28,
+      "global_index": 2754,
+      "loss": 2.359902858734131
+    },
+    {
+      "val_pos": 29,
+      "global_index": 2757,
+      "loss": 2.090679407119751
+    },
+    {
+      "val_pos": 30,
+      "global_index": 2761,
+      "loss": 1.6660656929016113
+    },
+    {
+      "val_pos": 31,
+      "global_index": 2771,
+      "loss": 1.6921409368515015
+    },
+    {
+      "val_pos": 32,
+      "global_index": 2782,
+      "loss": 1.6532022953033447
+    },
+    {
+      "val_pos": 33,
+      "global_index": 2790,
+      "loss": 1.9322487115859985
+    },
+    {
+      "val_pos": 34,
+      "global_index": 2798,
+      "loss": 1.9168723821640015
+    },
+    {
+      "val_pos": 35,
+      "global_index": 2811,
+      "loss": 1.8104722499847412
+    },
+    {
+      "val_pos": 36,
+      "global_index": 2812,
+      "loss": 1.9445693492889404
+    },
+    {
+      "val_pos": 37,
+      "global_index": 2826,
+      "loss": 2.2208499908447266
+    },
+    {
+      "val_pos": 38,
+      "global_index": 2849,
+      "loss": 2.2216343879699707
+    },
+    {
+      "val_pos": 39,
+      "global_index": 2867,
+      "loss": 2.0593903064727783
+    },
+    {
+      "val_pos": 40,
+      "global_index": 2901,
+      "loss": 2.0787301063537598
+    },
+    {
+      "val_pos": 41,
+      "global_index": 2960,
+      "loss": 1.6346611976623535
+    },
+    {
+      "val_pos": 42,
+      "global_index": 2961,
+      "loss": 2.324286460876465
+    },
+    {
+      "val_pos": 43,
+      "global_index": 2966,
+      "loss": 2.0134050846099854
+    },
+    {
+      "val_pos": 44,
+      "global_index": 2968,
+      "loss": 1.8870103359222412
+    },
+    {
+      "val_pos": 45,
+      "global_index": 2980,
+      "loss": 1.708609938621521
+    },
+    {
+      "val_pos": 46,
+      "global_index": 3019,
+      "loss": 2.0346508026123047
+    },
+    {
+      "val_pos": 47,
+      "global_index": 3056,
+      "loss": 1.730173110961914
+    },
+    {
+      "val_pos": 48,
+      "global_index": 3058,
+      "loss": 1.9039355516433716
+    },
+    {
+      "val_pos": 49,
+      "global_index": 3079,
+      "loss": 2.216822385787964
+    },
+    {
+      "val_pos": 50,
+      "global_index": 3080,
+      "loss": 2.336224317550659
+    },
+    {
+      "val_pos": 51,
+      "global_index": 3086,
+      "loss": 1.7451980113983154
+    },
+    {
+      "val_pos": 52,
+      "global_index": 3090,
+      "loss": 1.8878755569458008
+    },
+    {
+      "val_pos": 53,
+      "global_index": 3098,
+      "loss": 1.9747726917266846
+    },
+    {
+      "val_pos": 54,
+      "global_index": 3099,
+      "loss": 2.1787891387939453
+    },
+    {
+      "val_pos": 55,
+      "global_index": 3103,
+      "loss": 1.6007217168807983
+    },
+    {
+      "val_pos": 56,
+      "global_index": 3111,
+      "loss": 1.890658974647522
+    },
+    {
+      "val_pos": 57,
+      "global_index": 3118,
+      "loss": 1.9613754749298096
+    },
+    {
+      "val_pos": 58,
+      "global_index": 3136,
+      "loss": 1.8291687965393066
+    },
+    {
+      "val_pos": 59,
+      "global_index": 3145,
+      "loss": 2.065119504928589
+    },
+    {
+      "val_pos": 60,
+      "global_index": 3150,
+      "loss": 2.0498547554016113
+    },
+    {
+      "val_pos": 61,
+      "global_index": 3154,
+      "loss": 2.2615532875061035
+    },
+    {
+      "val_pos": 62,
+      "global_index": 3160,
+      "loss": 1.78732168674469
+    },
+    {
+      "val_pos": 63,
+      "global_index": 3194,
+      "loss": 1.9637866020202637
+    }
+  ],
+  "device": "cuda",
+  "torch_version": "2.8.0+cu128",
+  "elapsed_sec": 0.87
+}

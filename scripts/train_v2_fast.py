@@ -193,6 +193,8 @@ def main():
     ap.add_argument("--text_mode", default="none", choices=["none", "rand", "clip"])
     ap.add_argument("--text_dropout", type=float, default=0.0,
                     help="训练时以该概率把整个 batch 的文本条件替换为 null 条件（CFG 训练；0=旧行为）")
+    ap.add_argument("--pred", default="v", choices=["v", "x"],
+                    help="预测目标：v=速度 z1-z0（默认，旧行为）；x=直接预测干净 latent z1（JiT 思路，docs/43 E3）")
     ap.add_argument("--captions_file", default="")
     ap.add_argument("--clip_model", default="openai/clip-vit-large-patch14")
     ap.add_argument("--clip_path", default="")
@@ -220,6 +222,12 @@ def main():
     ap.add_argument("--max_hours", type=float, default=10.0)
     ap.add_argument("--ema_decay", type=float, default=0.999)
     ap.add_argument("--ema_every", type=int, default=10, help="每 N 步更新一次 EMA")
+    ap.add_argument("--repa", type=float, default=0.0,
+                    help="REPA 对齐损失权重（0=关闭）。把某中间 block 的池化特征对齐到冻结 DINOv2 CLS（余弦）")
+    ap.add_argument("--repa_block", type=int, default=-1,
+                    help="用第几个 block 输出做 REPA（-1 = depth//2）")
+    ap.add_argument("--dino_feat", default="",
+                    help="预计算 DINOv2 特征 npy (N,768)，行序=全局索引；--repa>0 时必填")
     ap.add_argument("--compile", action="store_true", help="torch.compile 模型前向")
     ap.add_argument("--log_every", type=int, default=500)
     ap.add_argument("--ckpt_every", type=int, default=0, help="每 N 步存一次可续训 checkpoint（0=不存）")
@@ -332,12 +340,29 @@ def main():
     if args.compile:
         fwd = torch.compile(model)
 
+    # ---- REPA（可选）：中间 block 池化特征对齐冻结 DINOv2 CLS ----
+    repa_proj = None
+    dino_t = None
+    _repa_cap = {}
+    if args.repa > 0:
+        if not args.dino_feat:
+            raise SystemExit("--repa>0 需要 --dino_feat")
+        _da = np.load(args.dino_feat)
+        dino_t = torch.from_numpy(np.asarray(_da))
+        _rb = args.repa_block if args.repa_block >= 0 else max(1, cfg.depth // 2)
+        _rb = min(_rb, len(model.blocks) - 1)
+        repa_proj = torch.nn.Linear(cfg.width, int(dino_t.shape[1])).to(dev)
+        model.blocks[_rb].register_forward_hook(lambda m, i, o: _repa_cap.__setitem__("h", o))
+        print(f"[repa] on: block={_rb} proj {cfg.width}->{dino_t.shape[1]} w={args.repa} "
+              f"feat={args.dino_feat}", flush=True)
+
     aux_on = set(x.strip() for x in args.aux.split(",") if x.strip())
     if aux_on and args.arm not in ("pi", "pi_v2a", "pi_v2b"):
         print("WARNING: aux 损失只对 π 系生效，忽略。"); aux_on = set()
     concept_tgt = concept_targets_for(N, cfg.n_concepts, seed=args.seed, device=dev)
 
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01, fused=(dev.type == "cuda"))
+    _opt_params = list(model.parameters()) + (list(repa_proj.parameters()) if repa_proj is not None else [])
+    opt = torch.optim.AdamW(_opt_params, lr=args.lr, weight_decay=0.01, fused=(dev.type == "cuda"))
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.steps)
     ema = EMA(model, decay=args.ema_decay)
 
@@ -416,7 +441,7 @@ def main():
             t = torch.rand(m, device=dev, generator=g).clamp(1e-3, 1 - 1e-3)
             tt = t[:, None, None]
             zt = (1 - tt) * z0 + tt * zb1
-            target = zb1 - z0
+            target = zb1 if args.pred == "x" else (zb1 - z0)
             txt, _tp, txt_mask, _n = get_text_val(list(range(s, s + m)))
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(dev.type == "cuda")):
                 v = model(zt, t, txt, text_mask=txt_mask)
@@ -473,7 +498,7 @@ def main():
         t = torch.sigmoid(torch.randn(args.batch, device=dev, generator=data_gen)).clamp(1e-3, 1 - 1e-3)
         tt = t[:, None, None]
         zt = (1 - tt) * z0 + tt * z1
-        target = z1 - z0
+        target = z1 if args.pred == "x" else (z1 - z0)
         txt, txt_pool, txt_mask, _null = get_text(idx)
         # CFG 训练：每 batch 用一个标量决定是否整 batch 丢文本（放在 aux/forward 之前）
         if args.text_dropout > 0 and torch.rand(1, device=dev, generator=data_gen).item() < args.text_dropout:
@@ -500,6 +525,16 @@ def main():
         else:
             loss, _parts = total_loss(v, target)
             l_flow = loss
+
+        # REPA：把中间 block 池化特征对齐到 DINOv2 CLS（全局索引取特征）
+        l_repa = None
+        if args.repa > 0:
+            _h = _repa_cap.get("h")
+            _pf = torch.nn.functional.normalize(repa_proj(_h.float().mean(dim=1)), dim=-1)
+            _gi = (train_idx[idx.cpu()] if train_idx is not None else idx.cpu())
+            _gt = torch.nn.functional.normalize(dino_t[_gi.cpu()].to(dev).float(), dim=-1)
+            l_repa = (1.0 - (_pf * _gt).sum(-1)).mean()
+            loss = loss + args.repa * l_repa
 
         opt.zero_grad(set_to_none=True)
         if args.pcgrad and want_aux:
@@ -532,6 +567,8 @@ def main():
             win = loss_buf[max(0, step - args.log_every):step].mean().item()   # 仅此处同步
             # 组件 loss 仅在此处转 float
             parts = {"flow": float(l_flow.detach())}
+            if l_repa is not None:
+                parts["repa"] = float(l_repa.detach())
             if want_aux and "con" in aux_on:
                 parts["con"] = float(l_con.detach())
             if want_aux and "gc" in aux_on:
