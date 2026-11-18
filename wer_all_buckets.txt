@@ -1,0 +1,6 @@
+﻿1b8      | 2026-11-06 19:43:19 | Bugcheck=0x         | P4=                   | Bucket=LKD_0x1B8_NV_Blackscreen_Blackbox_dxgkrnl!DxgCreateLiveDumpWithDriverBlob
+1a8      | 2026-11-06 19:43:19 | Bugcheck=0x         | P4=                   | Bucket=LKD_0x1A8_LONG_POWER_PRESS_OSContentDontKnow_dxgkrnl!DISPLAYSTATECHECKER::CreateBlackScreenLiveDump
+141      | 2026-11-08 15:56:47 | Bugcheck=0x         | P4=                   | Bucket=LKD_0x141_Tdr:6_IMAGE_nvlddmkm.sys_Ada_UserOC
+1b8      | 2026-11-15 12:56:00 | Bugcheck=0x         | P4=                   | Bucket=LKD_0x1B8_NV_Blackscreen_Blackbox_dxgkrnl!DxgCreateLiveDumpWithDriverBlob
+1a8      | 2026-11-15 12:56:01 | Bugcheck=0x         | P4=                   | Bucket=LKD_0x1A8_LONG_POWER_PRESS_OSContentDontKnow_dxgkrnl!DISPLAYSTATECHECKER::CreateBlackScreenLiveDump
+d1       | 2026-11-15 12:56:02 | Bugcheck=0x         | P4=                   | Bucket=AV_usb80236!RndisSendMessageHandler

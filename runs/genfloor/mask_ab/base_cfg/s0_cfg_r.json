@@ -1,0 +1,30 @@
+{
+  "ckpt": "dit=runs/genfloor/dit_base_s0/model_best.pt",
+  "caps_file": "runs/real/qwen15k/eval_caps_v2.json",
+  "limit_caps": 0,
+  "seeds": "0,1,2,3",
+  "steps": 40,
+  "arms": {
+    "1.0": {
+      "n_images": 128,
+      "n_captions": 32,
+      "same_caption_seed_rms": {
+        "n": 192,
+        "median": 1.1700198650360107,
+        "mean": 1.1700409625967343,
+        "p10": 1.0754998803138733,
+        "p90": 1.2674724459648132
+      },
+      "cross_caption_rms": {
+        "n": 1984,
+        "median": 0.17349865287542343,
+        "mean": 0.17902922997581622,
+        "p10": 0.12037884816527367,
+        "p90": 0.24458868354558944
+      },
+      "R": 0.1482869291882352,
+      "cfg": 1.0
+    }
+  },
+  "guard_ref_cfg1.0_same_rms": 1.1700198650360107
+}

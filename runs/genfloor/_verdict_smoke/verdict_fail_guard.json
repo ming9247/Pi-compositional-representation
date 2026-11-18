@@ -1,0 +1,218 @@
+{
+  "schema_version": "step1_verdict_v1",
+  "created_utc": "2026-11-18T15:45:20+00:00",
+  "generated_by": {
+    "script": "D:\\Pi\\scripts\\step1_verdict.py",
+    "sha256": "fbcbee8f002f77af6a1c63536218b6027752550b163d340fc813fb54ea53430f"
+  },
+  "protocol": {
+    "doc": "docs/55_Step1_patch2_DiT_预注册.md",
+    "sections": [
+      "§0.2 判定规则",
+      "§0.3 唯一归档矩阵",
+      "§5.1 R bootstrap",
+      "§5.2 盲看"
+    ],
+    "R_threshold": 0.3,
+    "guard_ratio_threshold": 0.9,
+    "guard_ref_if_not_supplied": 1.17,
+    "guard_absolute_floor_reference": 1.053,
+    "blind_threshold": 0.5,
+    "blind_images_per_arm": 64,
+    "blind_reviewers_required": 2
+  },
+  "inputs_sha256": {
+    "r_json": "4ddde72f5c9c90d7198b57f5a8731e237728d449707a29b90b2a717ca56d06a6",
+    "blind_key": "b52af6649b678b2c63a7575a205a9213d462e3620f231b037bdf5c1bc5aa0f1f",
+    "blind_scores": "7888650cce6debd00e04e1e4fb11f13c481bbf458049e8bc17b1d3f1fe1196ea",
+    "val_json": null,
+    "r_latents": null,
+    "r_meta": null
+  },
+  "inputs_paths": {
+    "r_json": "D:\\Pi\\runs\\genfloor\\_verdict_smoke\\fixtures\\r_guardfail.json",
+    "blind_key": "D:\\Pi\\runs\\genfloor\\_verdict_smoke\\fixtures\\blind_key.csv",
+    "blind_scores": "D:\\Pi\\runs\\genfloor\\_verdict_smoke\\fixtures\\blind_scores_pass.csv",
+    "val_json": null,
+    "r_latents_dir": null
+  },
+  "r": {
+    "cfg1.0": {
+      "available": true,
+      "cfg": 1.0,
+      "n_images": 128,
+      "n_captions": 32,
+      "R": 0.35,
+      "same_caption_seed_rms": {
+        "n": 192,
+        "median": 1.0,
+        "mean": 1.0,
+        "p10": 0.9,
+        "p90": 1.1,
+        "min": 0.8,
+        "max": 1.2
+      },
+      "cross_caption_rms": {
+        "n": 1984,
+        "median": 0.35,
+        "mean": 0.35,
+        "p10": 0.315,
+        "p90": 0.385,
+        "min": 0.27999999999999997,
+        "max": 0.42
+      },
+      "same_caption_seed_rms_median": 1.0,
+      "cross_caption_rms_median": 0.35,
+      "R_pass": true,
+      "R_error": null,
+      "threshold": 0.3,
+      "role": "主判据（唯一）"
+    },
+    "cfg2.5": {
+      "available": true,
+      "cfg": 2.5,
+      "n_images": 128,
+      "n_captions": 32,
+      "R": 0.42,
+      "same_caption_seed_rms": {
+        "n": 192,
+        "median": 1.0,
+        "mean": 1.0,
+        "p10": 0.9,
+        "p90": 1.1,
+        "min": 0.8,
+        "max": 1.2
+      },
+      "cross_caption_rms": {
+        "n": 1984,
+        "median": 0.42,
+        "mean": 0.42,
+        "p10": 0.378,
+        "p90": 0.462,
+        "min": 0.336,
+        "max": 0.504
+      },
+      "same_caption_seed_rms_median": 1.0,
+      "cross_caption_rms_median": 0.42,
+      "role": "辅助报告：只报数，不参与过门（docs/55 §0.2）",
+      "would_pass_if_used": true
+    },
+    "formula": "R = median(同 seed 跨 caption latent RMS) / median(同 caption 换 seed latent RMS)",
+    "bootstrap_by_caption": {
+      "available": false,
+      "latents_dir": null,
+      "n_boot": 1000,
+      "seed": 20240101,
+      "group": "caption",
+      "reason": "未提供 --r_latents_dir，且未能从 s0_cfg_r.json 同目录自动定位 cfg1.0/<arm>"
+    }
+  },
+  "guard": {
+    "same_caption_seed_rms_median_cfg1.0": 1.0,
+    "guard_ref": 1.17,
+    "guard_ref_source": "s0_cfg_r.guard_ref_cfg1.0_same_rms",
+    "ratio": 0.8547008547008548,
+    "threshold_ratio": 0.9,
+    "Guard_pass": false,
+    "error_same_rms_lt_1e-6": false,
+    "same_rms_ge_1.053_reference": false,
+    "note": "Guard 防退化换分；比值口径按 task-3/docs/55 §0.2（0.90×guard_ref）"
+  },
+  "blind": {
+    "available": true,
+    "Blind_pass": true,
+    "threshold": 0.5,
+    "expected_images_per_arm": 64,
+    "min_reviewers_required": 2,
+    "arms_in_key": {
+      "dit": 64,
+      "base": 64
+    },
+    "arms_order": [
+      "dit",
+      "base"
+    ],
+    "target_arm": "dit",
+    "n_key_images_target": 64,
+    "counts": {
+      "target_key_images": 64,
+      "score_rows_for_target_arm": 128,
+      "invalid_recognition_values": 0,
+      "duplicate_score_rows": 0,
+      "score_rows_unknown_image_id": 0,
+      "reviewers": 2,
+      "complete_reviewers": 2,
+      "partial_reviewers": 0
+    },
+    "reviewers": [
+      {
+        "reviewer": "revA",
+        "n_scored": 64,
+        "n_expected": 64,
+        "n_missing": 0,
+        "complete_64": true,
+        "recognizable": 40,
+        "proportion": 0.625,
+        "wilson95": [
+          0.502503786840045,
+          0.7333401982117536
+        ],
+        "pass_ge_0.50": true
+      },
+      {
+        "reviewer": "revB",
+        "n_scored": 64,
+        "n_expected": 64,
+        "n_missing": 0,
+        "complete_64": true,
+        "recognizable": 42,
+        "proportion": 0.65625,
+        "wilson95": [
+          0.5340364020991819,
+          0.7607685792155665
+        ],
+        "pass_ge_0.50": true
+      }
+    ],
+    "combined": {
+      "n_judgments": 128,
+      "recognizable": 82,
+      "proportion": 0.640625,
+      "wilson95": [
+        0.5545225368033344,
+        0.7185326942447414
+      ]
+    },
+    "reason": "2 名评审各自完成 64 图，比例均 ≥ 0.5"
+  },
+  "checks": {
+    "R_pass": true,
+    "Guard_pass": false,
+    "Blind_pass": true
+  },
+  "counts": {
+    "r_cfg1.0_images": 128,
+    "r_cfg1.0_captions": 32,
+    "r_cfg2.5_images": 128,
+    "blind_key_images_target": 64,
+    "blind_reviewers_total": 2,
+    "blind_reviewers_complete": 2,
+    "blind_valid_judgments": 128
+  },
+  "verdict": "FAIL",
+  "verdict_reason": "任一 False: ['Guard_pass']",
+  "protocol_verdict": "STEP1-FAIL",
+  "non_formal": false,
+  "execution_tier": null,
+  "stop_reason": null,
+  "invalid_reason": null,
+  "val_flow_aux": null,
+  "warnings": [
+    "R bootstrap CI 不可用：未提供 --r_latents_dir，且未能从 s0_cfg_r.json 同目录自动定位 cfg1.0/<arm>"
+  ],
+  "notes": [
+    "PASS 只授权正式复现（4090 b32）+ 下一阶段预注册，不授权任何架构主张（docs/55 §0.4）。",
+    "D2 结果一律 non_formal；本脚本 protocol_verdict 会加 LOCAL- 前缀（docs/55 §0.3）。",
+    "R 的 bootstrap CI 只报告、不改变阈值；CFG2.5 的 R 不能替代 CFG1.0（docs/55 §0.2）。"
+  ]
+}

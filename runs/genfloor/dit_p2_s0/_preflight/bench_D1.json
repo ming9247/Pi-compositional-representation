@@ -1,0 +1,18 @@
+{
+  "preflight": {
+    "tier": "D1",
+    "status": "ok",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU (8188 MiB)",
+    "steps": 20,
+    "batch": 32,
+    "grad_checkpoint": true,
+    "it_per_s": 0.8,
+    "it_per_s_source": "step 1-20 loop: 16 s / 20 steps = 0.8 it/s (final val1500 excluded)",
+    "peak_allocated_gb": 6.22,
+    "peak_reserved_gb": 6.56,
+    "wall_sec_total": 27,
+    "estimated_total_h": 17.36,
+    "estimated_total_h_source": "50000 / 0.8 it/s / 3600",
+    "notes": "D1 PASS：true b32（不改 batch 数学），gradient checkpointing 只省激活显存；peak 6.22GB < 7.5GB；外推 50k ≈ 17.4h（不含每 1000 步 val1500 的约 10s 开销）。"
+  }
+}
