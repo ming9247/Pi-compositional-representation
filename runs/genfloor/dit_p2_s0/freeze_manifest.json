@@ -1,0 +1,93 @@
+{
+  "schema_version": "step1_freeze_v1",
+  "generated_utc": "2026-11-18T16:08:04+00:00",
+  "protocol": {
+    "path": "docs/55_Step1_patch2_DiT_预注册.md",
+    "version": "v1.0",
+    "detected_version": "v1.0",
+    "draft_marker": false,
+    "sha256": "5bfbe3242b97db7198fdf36e53d2b7d11af4d27f7f7eee8d8e169c543060513e",
+    "bytes": 47522
+  },
+  "git_commit": "4e88a4fd55c6512d0a5102371a73468f603fa5b3",
+  "git_status_clean": true,
+  "git_status_porcelain": [],
+  "execution_tier": "D1",
+  "non_formal": false,
+  "command": "$py = D:\\Pi\\.venv\\Scripts\\python.exe ; cd D:\\Pi ; & $py -u scripts\\train_v2_fast.py --arm dit --data runs\\real\\qwen15k\\latents.npy --split_json runs\\real\\qwen15k\\split_v2.json --text_npz runs\\real\\qwen15k\\text_emb.npz --patch 2 --text_mask --text_dropout 0.1 --text_dropout_mode sample --steps 50000 --batch 32 --lr 1e-4 --width 768 --depth 16 --heads 8 --val_every 1000 --val_batch 32 --val_max 0 --save_best --ema_decay 0.999 --ema_every 10 --seed 0 --init_seed 0 --data_seed 20240101 --log_every 1000 --ckpt_every 5000 --max_hours 60 --grad_checkpoint --out runs\\genfloor\\dit_p2_s0 ;  ; ",
+  "files_sha256": {
+    "scripts/train_v2_fast.py": "a5d8a80f957f3713698513932d169a46e16621d84fe4b08eb01e0d479097e500",
+    "pi/models/arms_v2.py": "93eccaf4bdf5ea7c1542548ecb1027de6c706f0e0e7f1728406d19c369b8e22f",
+    "pi/models/latent_patch.py": "4836f0f2ee875bddc91181264bc5dd1e687571e3b49d2be081bf080b61ecc9cf",
+    "pi/train/losses_v2.py": "298847bd7aca4d7d165b7d9658d3c0dc17fc13dd36dda90f9fb02054f00b62d0",
+    "pi/utils/common.py": "e2fd42f26cfebd48e0da2fc95ccabae85d1d2113b85e61d985be112c47331fb9",
+    "scripts/eval_step01.py": "a7945b1556de4d8575eb81c38b2858e0449d2853f9e888e0eb0a078581968122",
+    "scripts/eval_b0_cfg_sweep.py": "2a278502a4e41d24538e9392c1fedb4871f1393ad749465304eb95905a57ebfc",
+    "scripts/sample_v3.py": "9552d66f689581c5997ace28abe056b816510f611080052ee6598d10b345bd32",
+    "scripts/make_blind_sheet.py": "8cda1f1475e8eccc0f0afa9f73fba50697f3bd48f6e95868ed8e4ded4a5a189f",
+    "scripts/step1_verdict.py": "a2251dad2b598449a5bd76d6465e684de7ce2e998aa991be298cae5c5eea6c43",
+    "runs/real/qwen15k/latents.npy": "0b53b6ff2b844f04497917e513824072ee285abf916dce16067288a4a9140a7d",
+    "runs/real/qwen15k/manifest.json": "2a75f5359e1e01f8f304c45b5a29c863e635acbef07752ad0857620dee326e73",
+    "runs/real/qwen15k/split_v2.json": "f6299de75f0bd82dc63fd8c6dabba38d197ba64028e296dfb68b794d2abff441",
+    "runs/real/qwen15k/text_emb.npz": "716a8bb26763a5e82e97ee8fb8b7113e8461728b2877f9651b8daba3d59a0cc4",
+    "runs/real/qwen15k/eval_caps_v2.json": "c13f21d5ac61577665481cb9a53ecc64f8b428a6d2af226a67e4c450e48ef488"
+  },
+  "environment": {
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "vram_mib": 8188,
+    "driver": "595.79",
+    "nvidia_smi_raw": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 595.79",
+    "cuda": "12.8",
+    "torch": "2.8.0+cu128",
+    "python": "3.11.13",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "executable": "D:\\Pi\\.venv\\Scripts\\python.exe",
+    "bf16": null,
+    "bf16_note": "not probed by CPU-only manifest generator; fill from environment record if required"
+  },
+  "preflight": {
+    "tier": "D1",
+    "status": "ok",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU (8188 MiB)",
+    "steps": 20,
+    "batch": 32,
+    "grad_checkpoint": true,
+    "it_per_s": 0.8,
+    "it_per_s_source": "step 1-20 loop: 16 s / 20 steps = 0.8 it/s (final val1500 excluded)",
+    "peak_allocated_gb": 6.22,
+    "peak_reserved_gb": 6.56,
+    "wall_sec_total": 27,
+    "estimated_total_h": 17.36,
+    "estimated_total_h_source": "50000 / 0.8 it/s / 3600",
+    "notes": "D1 PASS：true b32（不改 batch 数学），gradient checkpointing 只省激活显存；peak 6.22GB < 7.5GB；外推 50k ≈ 17.4h（不含每 1000 步 val1500 的约 10s 开销）。",
+    "source": "runs/genfloor/dit_p2_s0/_preflight/bench_D1.json",
+    "sha256": "25d9f604ac85f4a863e3dbe01c7b33327f76799b5c28e77ad433f97ce5c0f0d0"
+  },
+  "formal_start_utc": "2026-11-18T16:08:04+00:00",
+  "smoke_runs": [
+    {
+      "preflight": {
+        "tier": "D1",
+        "status": "ok",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU (8188 MiB)",
+        "steps": 20,
+        "batch": 32,
+        "grad_checkpoint": true,
+        "it_per_s": 0.8,
+        "it_per_s_source": "step 1-20 loop: 16 s / 20 steps = 0.8 it/s (final val1500 excluded)",
+        "peak_allocated_gb": 6.22,
+        "peak_reserved_gb": 6.56,
+        "wall_sec_total": 27,
+        "estimated_total_h": 17.36,
+        "estimated_total_h_source": "50000 / 0.8 it/s / 3600",
+        "notes": "D1 PASS：true b32（不改 batch 数学），gradient checkpointing 只省激活显存；peak 6.22GB < 7.5GB；外推 50k ≈ 17.4h（不含每 1000 步 val1500 的约 10s 开销）。"
+      },
+      "non_formal": true
+    }
+  ],
+  "generator": {
+    "path": "scripts/step1_freeze_manifest.py",
+    "schema_version": "step1_freeze_v1"
+  },
+  "note": "生成器只读；冻结前请确认 git_status_clean=true 且协议为 v1.0 冻结版。"
+}

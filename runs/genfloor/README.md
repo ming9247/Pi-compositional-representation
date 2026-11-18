@@ -68,3 +68,30 @@ $py = "D:\Pi\.venv\Scripts\python.exe"; cd D:\Pi
 
 - 复核点：正式 DiT CFG1.0 的 R 是否 ≈0.159（验证本机 0.148 代理成立）；CFG≥2.5 是否同样把 R 抬过 0.30 而视觉仍不可辨认。
 - 正式 ckpt 是 b32，本机基线是 b16；数字可能有小差异，**结论以正式 ckpt 为准**。
+
+---
+
+## Step 0 · text-mask A/B（docs/54 §2.5–§2.6，2026-11-18 夜，本机非正式）
+
+| 路径 | 内容 | 结果 |
+|---|---|---|
+| `dit_mask_s0/` | 与 `dit_base_s0` 同数据/同 split/同 seed/同超参（w560/d12/patch4/b16/20k），唯一差异 `--text_mask` | 20k 完成，2,581 s，7.75 it/s，best val=1.10162 |
+| `mask_ab/base_cfg/` | 基线 CFG1.0 R | **R=0.1483**、sameRMS=1.1700 |
+| `mask_ab/mask_cfg/` | mask CFG1.0 R | **R=0.1462**（−1.4%）、sameRMS=1.1854 |
+| `s0_cfg_mask/` | mask CFG1.0+2.5（外部/既有产物） | R@2.5=0.3554（基线 0.3499，+1.6%） |
+| `eval_mask_vs_base_val1500.json` | 全量 val1500 逐图配对 | mask 1.090787 vs base 1.092983（−0.0022，CI [0.0016,0.0028]） |
+
+**判定：mask 假设否证**（远低于 +20% 门槛）→ 直接进 Step 1。
+
+## Step 1 · patch=2 / w768-d16 / 50k DiT 单臂（docs/55 v1.0，D1）
+
+| 路径 | 内容 |
+|---|---|
+| `dit_p2_s0/freeze_manifest.json` | 冻结 manifest（D1、non_formal=false、15 个文件 SHA256） |
+| `dit_p2_s0/_preflight/bench_D0.json` / `bench_D1.json` | D0（10.39GB、0.104 it/s，拒绝）/ D1（6.22GB、0.8 it/s，选中） |
+| `dit_p2_s0/preflight/eval_step01_align.json` | P1 对齐（mean 1.103572 vs best_val 1.10357186，<1e-6） |
+| `dit_p2_s0/train.log` / `val_loss.csv` / `model*.pt` | 50k 训练产物（运行中） |
+| `dit_p2_s0/eval_step01/`、`eval_cfg/`、`blind/` | 训练完成后的评测产物（规划见 docs/55 §9） |
+
+- 训练命令（逐字）：`dit_p2_s0/train_cmd.txt`；环境：4060 8GB，D1 = b32 + `--grad_checkpoint`，外推 50k ≈17.4h。
+- 协议判据：R@CFG1.0 ≥0.30 + 盲看 ≥50%（两名评审均）+ seed 守卫 ≥0.90×1.1700；唯一出口 `step1_verdict.json`。
