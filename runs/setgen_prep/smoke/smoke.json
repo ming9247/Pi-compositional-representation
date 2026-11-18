@@ -1,0 +1,148 @@
+{
+  "generated_at": "2026-11-15T12:32:38+0800",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.8.0+cu128",
+  "checks": [
+    {
+      "name": "L3a forward/backward shape + finite",
+      "status": "PASS",
+      "detail": {
+        "x_shape": [
+          2,
+          64,
+          64
+        ],
+        "v_shape": [
+          2,
+          64,
+          64
+        ],
+        "v_dtype": "torch.bfloat16",
+        "output_finite": true,
+        "init_output_absmax": 0.0,
+        "init_zero_ok": true,
+        "grad_tensors": 83,
+        "grad_all_finite": true,
+        "grad_norm": 0.25142326254243536,
+        "return_aux_is_dict": true,
+        "aux_shape": [
+          2,
+          64,
+          64
+        ]
+      }
+    },
+    {
+      "name": "L3b param match vs dit (±2%)",
+      "status": "PASS",
+      "detail": {
+        "configs": [
+          {
+            "width": 128,
+            "depth": 4,
+            "heads": 4,
+            "dit_params": 1640768,
+            "setgen_params": 1653569,
+            "rel_diff_pct": 0.7801834262979287,
+            "status": "PASS"
+          },
+          {
+            "width": 384,
+            "depth": 8,
+            "heads": 6,
+            "dit_params": 26873152,
+            "setgen_params": 27009345,
+            "rel_diff_pct": 0.5067995001107426,
+            "status": "PASS"
+          },
+          {
+            "width": 560,
+            "depth": 12,
+            "heads": 8,
+            "dit_params": 84471584,
+            "setgen_params": 84768641,
+            "rel_diff_pct": 0.35166500488495633,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "name": "L4 joint permutation equivariance (x, μ, σ)",
+      "status": "PASS",
+      "detail": {
+        "threshold": 0.0001,
+        "max_abs_diff_shared_mu_sigma": 2.384185791015625e-07,
+        "max_abs_diff_batched_mu_sigma": 2.384185791015625e-07,
+        "fourier_absmax": 0.17503789067268372,
+        "output_absmax_nonzero": 1.5588139295578003
+      }
+    },
+    {
+      "name": "L5 geometry health (bias finite/symmetric/diag0, σ & bias_scale ranges)",
+      "status": "PASS",
+      "detail": {
+        "bias_shape": [
+          1,
+          1,
+          64,
+          64
+        ],
+        "bias_finite": true,
+        "bias_symmetry_max_abs": 0.0,
+        "bias_diag_max_abs": 0.0,
+        "sigma_min": 0.5,
+        "sigma_max": 0.5,
+        "mu_min": -1.0,
+        "mu_max": 1.0,
+        "bias_scale": 0.10000000149011612,
+        "bias_scale_in_(0,0.2]": true,
+        "init_mu_equals_grid": true,
+        "clamp_behavior_ok": true
+      }
+    },
+    {
+      "name": "L6 tiny overfit on real qwen15k train[:8] (300 steps)",
+      "status": "PASS",
+      "detail": {
+        "train_indices": [
+          0,
+          4,
+          5,
+          6,
+          9,
+          12,
+          13,
+          14
+        ],
+        "steps": 300,
+        "batch": 8,
+        "lr": 0.002,
+        "width": 128,
+        "depth": 4,
+        "first10_mean": 1.7426138281822205,
+        "last50_mean": 0.6526529145240784,
+        "ratio_last50_over_first10": 0.3745252700105581,
+        "threshold_ratio": 0.5,
+        "first_loss": 1.9858596324920654,
+        "last_loss": 0.48035353422164917,
+        "loss_all_finite": true,
+        "elapsed_sec": 6.118630647659302,
+        "curve": {
+          "30": 1.569518804550171,
+          "60": 1.4817085266113281,
+          "90": 1.3666304349899292,
+          "120": 1.2651329040527344,
+          "150": 1.0253721475601196,
+          "180": 1.0231447219848633,
+          "210": 0.9180732369422913,
+          "240": 1.0329704284667969,
+          "270": 0.5660526752471924,
+          "300": 0.48035353422164917
+        }
+      }
+    }
+  ],
+  "all_pass": true
+}

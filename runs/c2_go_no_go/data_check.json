@@ -1,0 +1,145 @@
+{
+  "npy_path": "D:\\Pi\\runs\\c2_go_no_go\\images_256.npy",
+  "shape": [
+    15000,
+    256,
+    256,
+    3
+  ],
+  "dtype": "uint8",
+  "expected_shape": [
+    15000,
+    256,
+    256,
+    3
+  ],
+  "file_size_bytes": 2949120128,
+  "file_size_gib": 2.7466,
+  "manifest_n": 15000,
+  "manifest_paths": 15000,
+  "shape_ok": true,
+  "dtype_ok": true,
+  "random_sample": [
+    {
+      "index": 6311,
+      "path": "D:\\Pi\\data\\qwen_image\\images\\diffusion_db\\006359.png",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pixel_exact_equal": true,
+      "cached_shape": [
+        256,
+        256,
+        3
+      ],
+      "rebuilt_shape": [
+        256,
+        256,
+        3
+      ]
+    },
+    {
+      "index": 6890,
+      "path": "D:\\Pi\\data\\qwen_image\\images\\diffusion_db\\006945.png",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pixel_exact_equal": true,
+      "cached_shape": [
+        256,
+        256,
+        3
+      ],
+      "rebuilt_shape": [
+        256,
+        256,
+        3
+      ]
+    },
+    {
+      "index": 12418,
+      "path": "D:\\Pi\\data\\qwen_image\\images\\diffusion_db\\012508.png",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pixel_exact_equal": true,
+      "cached_shape": [
+        256,
+        256,
+        3
+      ],
+      "rebuilt_shape": [
+        256,
+        256,
+        3
+      ]
+    },
+    {
+      "index": 13835,
+      "path": "D:\\Pi\\data\\qwen_image\\images\\diffusion_db\\013941.png",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pixel_exact_equal": true,
+      "cached_shape": [
+        256,
+        256,
+        3
+      ],
+      "rebuilt_shape": [
+        256,
+        256,
+        3
+      ]
+    },
+    {
+      "index": 14585,
+      "path": "D:\\Pi\\data\\qwen_image\\images\\diffusion_db\\014698.png",
+      "max_abs_diff": 0,
+      "mean_abs_diff": 0.0,
+      "pixel_exact_equal": true,
+      "cached_shape": [
+        256,
+        256,
+        3
+      ],
+      "rebuilt_shape": [
+        256,
+        256,
+        3
+      ]
+    }
+  ],
+  "random_sample_max_abs_diff": 0,
+  "all_pixel_exact_equal": true,
+  "split": {
+    "train": {
+      "count": 12000,
+      "min": 0,
+      "max": 14999,
+      "all_in_0_15000": true,
+      "unique": true
+    },
+    "val": {
+      "count": 1500,
+      "min": 1,
+      "max": 14993,
+      "all_in_0_15000": true,
+      "unique": true
+    },
+    "test": {
+      "count": 1500,
+      "min": 2,
+      "max": 14989,
+      "all_in_0_15000": true,
+      "unique": true
+    },
+    "total": 15000,
+    "all_unique_across_splits": true,
+    "covers_0_14999_exactly": true
+  },
+  "split_all_in_range": true,
+  "pixel_stats_500_sample": {
+    "mean": 0.36182901263237,
+    "std": 0.3048230707645416,
+    "min": 0.0,
+    "max": 1.0
+  },
+  "ok": true
+}

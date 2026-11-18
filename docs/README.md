@@ -2,6 +2,7 @@
 
 | 文档 | 内容 | 阅读顺序 |
 |---|---|---|
+| [53 生成地板前置筛查（预注册草案）](53_生成地板前置筛查_预注册.md) | **本机非正式：CFG / x-pred / REPA 三个便宜杠杆在 20k 档都只抬 latent R、不抬视觉可辨认度 → 生成地板推不倒，瓶颈=数据/预算/容量；工具链已固化（--pred/--repa/precompute_dino_feat/eval_b0_cfg_sweep）** | 0 |
 | [52 NO-GO 分支 F1 执行结果](52_NO-GO分支_本地准备结果.md) | **Phase L 全 PASS + Phase C 正式（C1/C2）**：VAE val512 参考 27.447±0.184 dB、setgen/dit 参数 +0.35%、联合置换 2.38e-7、overfit ratio 0.355、4060 full-step v2 bench；**C1 PASS**（mean Δ = −0.003786，四臂无坍塌）→ **C2 FAIL**（R_S 0.128 / R_G 0.159 < 0.30）→ 归档 **F1-NO-GO(generation)**，G 阶段 512 图按停止规则未启动 | 0 |
 | [51 NO-GO 分支 F1：VAE 特征 + 集合生成器 预注册（v1.1）](51_NO-GO分支_F1_VAE特征集合生成器_预注册.md) | **预注册（审计后冻结）：冻结 VAE 4×32×32=4096 维内容；S=连续坐标+几何 attention 的 slot-wise 生成器 vs G=learned-PE DiT；C1 2 seeds val[256:768]、C2 B0 质量地板、G 阶段 512 caption×1 seed + CMMD 主判据；17 条 must-fix 修订表** | 0 |
 | [50 C2 重建-only Go/No-Go 结果](50_C2重建GoNoGo_结果.md) | **执行结果：G1 FAIL（K=256、4096 总维 C2=24.264 dB ≪30）、G2 FAIL（同 4096 维 patch AE=25.154，C2 −0.890 dB，CI [−0.967,−0.764]）、G3 PASS（4090 实测 6.549ms）→ NO-GO：退回“VAE 特征+集合生成器”，不启动 C3；4× 参数 C2-large 仅 25.046 dB，仍打不过 5.4M patch AE** | 0 |

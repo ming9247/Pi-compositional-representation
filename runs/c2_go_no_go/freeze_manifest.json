@@ -1,0 +1,31 @@
+{
+  "frozen_at": "2026-11-15T05:35:41.532964+08:00",
+  "git_commit": "578634e9ce059f5854d6a881a0e976a651479e2d",
+  "note": "v1.1; formal training code; post-freeze changes are portability (ROOT path) and logging only; training math unchanged",
+  "files": {
+    "docs\\49_C2重建GoNoGo_预注册.md": {
+      "sha256": "350c223d4390e57fe1430ee10e60b055b0c38d63576c7e278194ca1c52a192e0",
+      "bytes": 10867
+    },
+    "pi\\models\\gaussian_tokenizer.py": {
+      "sha256": "247c62b0d1e444c48b163b6ab77c80a6804a0e75202b0fdfff0cd7f95c385ee4",
+      "bytes": 9541
+    },
+    "pi\\models\\patch_ae_256.py": {
+      "sha256": "7234f1b0df5961df0278922a0ea3a1bab10ce1091d8bfbb9b2ae4ef291656127",
+      "bytes": 6313
+    },
+    "scripts\\train_c2_tokenizer.py": {
+      "sha256": "5a55ada001b52404355de71aca035662030ed129bca8f6246f49196a22947f96",
+      "bytes": 10385
+    },
+    "scripts\\train_patch_ae_256.py": {
+      "sha256": "abe523d3b83e20a7050be73e83773a1b31f939a3aae912464af04b1aa868a484",
+      "bytes": 17182
+    },
+    "scripts\\eval_c2_go_no_go.py": {
+      "sha256": "caac75d665bd08434ccb4647063ae1d29d55dc9fb35cffc30b8688b0c673c2c2",
+      "bytes": 23864
+    }
+  }
+}

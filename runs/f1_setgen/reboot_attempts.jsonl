@@ -15,3 +15,41 @@
 {"ts": "2026-11-16T12:33:00+00:00", "exit": 2, "task": "2122203114612981760", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
 {"ts": "2026-11-16T12:44:00+00:00", "exit": 2, "task": "2122210665488449536", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
 {"ts": "2026-11-16T12:55:00+00:00", "exit": 2, "task": "2122218222743453696", "task_state": "failed", "gpu_busy": true, "booted": false, "note": "manual/scheduled retry; GPU occupied, no billing"}
+{"ts": "2026-11-16T07:27:01.431820+00:00", "exit": 2, "task": "2122229884552740864", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T07:57:03.619633+00:00", "exit": 2, "task": "2122237443858759680", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T08:27:01.419265+00:00", "exit": 2, "task": "2122244984709840896", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T08:57:02.798713+00:00", "exit": 2, "task": "2122252540421341184", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T09:27:01.284903+00:00", "exit": 2, "task": "2122260083608649728", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T09:57:02.970932+00:00", "exit": 2, "task": "2122267640146427904", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T10:27:02.935586+00:00", "exit": 2, "task": "2122275189444837376", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T10:57:00.333725+00:00", "exit": 2, "task": "2122282729515778048", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T11:27:04.449047+00:00", "exit": 2, "task": "2122290296283463680", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T11:57:00.982466+00:00", "exit": 2, "task": "2122297831946190848", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T12:27:05.241042+00:00", "exit": 2, "task": "2122305388785958912", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T12:57:03.237709+00:00", "exit": 2, "task": "2122312929423130624", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T13:27:02.586338+00:00", "exit": 2, "task": "2122320477081567232", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T13:57:04.366453+00:00", "exit": 2, "task": "2122328034898608128", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T14:27:05.960125+00:00", "exit": 2, "task": "2122335590815629312", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T14:57:02.584128+00:00", "exit": 2, "task": "2122343126188949504", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T15:27:04.740828+00:00", "exit": 2, "task": "2122350685453025280", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T15:57:02.261223+00:00", "exit": 2, "task": "2122358225083564032", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T16:27:03.272681+00:00", "exit": 2, "task": "2122365777921966080", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T16:57:01.806037+00:00", "exit": 2, "task": "2122373323122540544", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T17:27:01.411266+00:00", "exit": 2, "task": "2122380871825358848", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T17:57:02.532389+00:00", "exit": 2, "task": "2122388423158005760", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T18:27:02.041466+00:00", "exit": 2, "task": "2122395974016696320", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T18:56:59.143658+00:00", "exit": 2, "task": "2122403512271503360", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T19:27:00.191066+00:00", "exit": 2, "task": "2122411066452082688", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T19:57:01.179059+00:00", "exit": 2, "task": "2122418620636856320", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T20:27:00.301333+00:00", "exit": 2, "task": "2122426166735011840", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T20:56:59.747633+00:00", "exit": 2, "task": "2122433714594775040", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T21:27:00.222758+00:00", "exit": 2, "task": "2122441266451709952", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T21:57:00.655705+00:00", "exit": 2, "task": "2122448818174427136", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T22:26:59.680271+00:00", "exit": 2, "task": "2122456364029313024", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T22:56:59.141121+00:00", "exit": 2, "task": "2122463911536754688", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T23:27:01.363844+00:00", "exit": 2, "task": "2122471470805024768", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-16T23:56:59.963308+00:00", "exit": 2, "task": "2122479014927663104", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-17T00:27:02.798933+00:00", "exit": 2, "task": "2122486576708321280", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-17T00:57:00.098958+00:00", "exit": 2, "task": "2122494115294478336", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-17T01:27:01.713797+00:00", "exit": 2, "task": "2122501671538655232", "task_state": "failed", "gpu_busy": true, "booted": false}
+{"ts": "2026-11-17T01:57:02.543736+00:00", "exit": 2, "task": "2122509225224306688", "task_state": "failed", "gpu_busy": true, "booted": false}

@@ -1,39 +1,48 @@
 {
   "schema_version": "f1_freeze_manifest/v1",
-  "generated_utc": "2026-11-15T08:08:49.908065+00:00",
+  "generated_utc": "2026-11-15T11:08:11.301620+00:00",
   "phase_requested": "draft",
   "phase_c_ready": false,
-  "blocking_reasons": [
-    "git_status_dirty=49"
-  ],
+  "blocking_reasons": [],
   "protocol": {
     "path": "docs/51_NO-GO分支_F1_VAE特征集合生成器_预注册.md",
-    "sha256": "9751ba85d897bb325c9a84be36dd985be92dcd7ee3974087fe3837a29882d1a7",
-    "bytes": 30538
+    "sha256": "6461bb73438f48db3b3b19d56b4eba9b7670354193495bef5758f85d9661efa7",
+    "bytes": 30597
   },
   "git": {
-    "commit": "9b518079b5d63d1fde03e355fe256b05b5e9b90d",
+    "commit": "5f81173749c680e29772bca2fbb70770572bf52b",
     "branch": "main",
-    "git_status_clean": false,
-    "status_porcelain": [
-      "M README.md",
-      " M docs/06_版本进度.md",
-      " M docs/43_架构下一步路线图.md",
-      " M docs/50_C2重建GoNoGo_结果.md",
-      " M docs/README.md",
-      " M pi/models/arms_v2.py",
-      " M scripts/train_v2_fast.py",
+    "git_status_clean": true,
+    "git_status_scope": "required_files",
+    "status_porcelain_required": [],
+    "git_status_all_clean": false,
+    "status_porcelain_all": [
+      "M runs/cloud/cephalon_state.json",
       "?? _read_wer.ps1",
       "?? _read_wer_all.ps1",
       "?? crash_dumps/",
-      "?? docs/51_NO-GO分支_F1_VAE特征集合生成器_预注册.md",
-      "?? docs/52_NO-GO分支_本地准备结果.md",
-      "?? pi/models/set_gen.py",
       "?? planA_admin_check.ps1",
       "?? planA_系统驱动自检报告.md",
       "?? runs/c2_go_no_go/",
-      "?? runs/f1_setgen/",
-      "?? runs/real/qwen15k/split_f1_monitor.json",
+      "?? runs/cloud/fb_bin.html",
+      "?? runs/cloud/fb_bin2.html",
+      "?? runs/cloud/filebin50_resp.json",
+      "?? runs/cloud/filebin_status.html",
+      "?? runs/cloud/gofile_core_config.js",
+      "?? runs/cloud/gofile_files_capabilities.js",
+      "?? runs/cloud/gofile_files_listing.js",
+      "?? runs/cloud/gofile_files_manager.js",
+      "?? runs/cloud/gofile_page2.html",
+      "?? runs/cloud/gofile_pages_files.js",
+      "?? runs/cloud/gofile_services_api.js",
+      "?? runs/cloud/gofile_services_contents.js",
+      "?? runs/cloud/gofile_test.json",
+      "?? runs/cloud/gofile_wt.js",
+      "?? runs/cloud/gofile_wt2.js",
+      "?? runs/cloud/wetty.js",
+      "?? runs/cloud/wetty_download.js",
+      "?? runs/cloud/wetty_socket.js",
+      "?? runs/cloud/wetty_term.js",
       "?? runs/setgen_prep/",
       "?? scripts/_cloud_bench_large.py",
       "?? scripts/_cloud_concat.py",
@@ -55,14 +64,6 @@
       "?? scripts/_cloud_status_all.py",
       "?? scripts/_cloud_upload_chunks.py",
       "?? scripts/_cloud_upload_test.py",
-      "?? scripts/_setgen_bench.py",
-      "?? scripts/_setgen_fairness.py",
-      "?? scripts/_setgen_smoke.py",
-      "?? scripts/audit_vae_fallback.py",
-      "?? scripts/eval_f1_generator.py",
-      "?? scripts/eval_val_flow.py",
-      "?? scripts/make_blind_sheet.py",
-      "?? scripts/make_freeze_manifest.py",
       "?? wer_all_buckets.txt",
       "?? wer_d1_report.txt"
     ]
@@ -84,8 +85,8 @@
       "path": "docs/51_NO-GO分支_F1_VAE特征集合生成器_预注册.md",
       "required": true,
       "exists": true,
-      "bytes": 30538,
-      "sha256": "9751ba85d897bb325c9a84be36dd985be92dcd7ee3974087fe3837a29882d1a7"
+      "bytes": 30597,
+      "sha256": "6461bb73438f48db3b3b19d56b4eba9b7670354193495bef5758f85d9661efa7"
     },
     {
       "path": "pi/models/set_gen.py",
@@ -161,8 +162,8 @@
       "path": "scripts/eval_val_flow.py",
       "required": true,
       "exists": true,
-      "bytes": 17024,
-      "sha256": "08ad04741980849a69dcad1522261d021edebb6a045f2c185bd1aecc99b8e9d8"
+      "bytes": 17952,
+      "sha256": "c6ba126b227026320328685b355658a0c403a6eeaa0960cc2bb76910f87923d3"
     },
     {
       "path": "scripts/eval_f1_generator.py",
@@ -177,6 +178,13 @@
       "exists": true,
       "bytes": 10988,
       "sha256": "8cda1f1475e8eccc0f0afa9f73fba50697f3bd48f6e95868ed8e4ded4a5a189f"
+    },
+    {
+      "path": "scripts/f1_verdict.py",
+      "required": true,
+      "exists": true,
+      "bytes": 10580,
+      "sha256": "a73961d1483ca3b0404dccc6458f76e2218c2d17437dc46283035085729a74de"
     },
     {
       "path": "scripts/_b0_quality_floor.py",

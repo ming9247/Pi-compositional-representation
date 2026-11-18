@@ -1,0 +1,33 @@
+{
+  "old_manifest": {
+    "n": 500,
+    "recon_psnr_mean": 23.190723419189453,
+    "folder": "D:\\图片\\古风",
+    "size": 256,
+    "seed": 0
+  },
+  "path_resolution": {
+    "old_n": 500,
+    "resolved": 500,
+    "missing": 0,
+    "ambiguous": 338,
+    "missing_examples": []
+  },
+  "first16_recheck": {
+    "n": 16,
+    "mean": 23.190722107887268,
+    "median": 23.23627471923828,
+    "std": 1.2524368616059702,
+    "min": 21.12678337097168,
+    "max": 25.02269744873047
+  },
+  "first16_minus_old_db": -1.3113021850585938e-06,
+  "all_resolved_recheck": {
+    "n": 500,
+    "mean": 23.413514614105225,
+    "median": 23.57768440246582,
+    "std": 1.8032650265957875,
+    "min": 19.214244842529297,
+    "max": 29.31220054626465
+  }
+}

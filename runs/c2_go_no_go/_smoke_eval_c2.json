@@ -1,0 +1,118 @@
+{
+  "schema": "c2_go_no_go_eval/v1",
+  "generated_at": "2026-11-15T03:00:26.473872+08:00",
+  "protocol": "docs/49_C2重建GoNoGo_预注册.md §4",
+  "ckpt": "D:\\Pi\\runs\\c2_go_no_go\\ckpt_c2_k256_d16\\model_best.pt",
+  "type": "c2",
+  "model": {
+    "n_params_total": 6376979,
+    "n_params_encoder": 4273488,
+    "n_params_decoder": 2103491,
+    "n_params_total_million": 6.377,
+    "cfg": {
+      "image_size": 256,
+      "in_ch": 3,
+      "n_primitives": 256,
+      "feat_dim": 11,
+      "enc_width": 64,
+      "enc_grid": 16,
+      "enc_blocks": 2,
+      "splat_grid": 16,
+      "dec_width": 128,
+      "dec_blocks": 2,
+      "prior_width": 0.12,
+      "comp_temp": 0.1,
+      "sigma_min": 0.015,
+      "sigma_max": 0.5
+    },
+    "dimension_accounting": {
+      "K": 256,
+      "d": 11,
+      "content_dims": 2816,
+      "geom_dims": 1280,
+      "total_dims": 4096,
+      "note": "content=K*d; geometry mu(2)+sigma(2)+alpha(1)=5 per primitive"
+    },
+    "checkpoint_meta": {
+      "step": 16000,
+      "val_psnr": 24.19263792037964
+    }
+  },
+  "data": {
+    "npy": "D:\\Pi\\runs\\c2_go_no_go\\images_256.npy",
+    "split": "D:\\Pi\\runs\\real\\qwen15k\\split_v2.json",
+    "split_key": "val",
+    "n_val_total": 1500,
+    "limit": 8,
+    "val_offset": 0,
+    "n_eval": 8,
+    "indices": [
+      1,
+      7,
+      8,
+      18,
+      26,
+      55,
+      63,
+      67
+    ]
+  },
+  "env": {
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "python": "3.11.13",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.22631-SP0"
+  },
+  "args": {
+    "ckpt": "runs\\c2_go_no_go\\ckpt_c2_k256_d16\\model_best.pt",
+    "type": "c2",
+    "data": "D:\\Pi\\runs\\c2_go_no_go\\images_256.npy",
+    "split": "D:\\Pi\\runs\\real\\qwen15k\\split_v2.json",
+    "limit": 8,
+    "val_offset": 0,
+    "batch_size": 4,
+    "warmup": 20,
+    "iters": 50,
+    "device": "",
+    "json": "runs\\c2_go_no_go\\_smoke_eval_c2.json",
+    "grid": "runs\\c2_go_no_go\\_smoke_eval_c2.png",
+    "grid_n": 8,
+    "skip_latency": true,
+    "skip_grid": false,
+    "allow_tf32": false
+  },
+  "psnr": {
+    "n": 8,
+    "mean": 24.891590118408203,
+    "std": 3.2092944529659824,
+    "median": 24.374125480651855,
+    "min": 20.59686279296875,
+    "max": 30.66605567932129,
+    "pooled_mse_psnr": 23.978672356744024,
+    "pooled_mse": 0.004000670320237987,
+    "per_image_psnr": [
+      21.834476470947266,
+      26.2047176361084,
+      24.27189064025879,
+      27.520729064941406,
+      23.561628341674805,
+      20.59686279296875,
+      24.476360321044922,
+      30.66605567932129
+    ],
+    "elapsed_sec": 0.479,
+    "batch_size": 4,
+    "precision": "fp32"
+  },
+  "latency": {
+    "skipped": true
+  },
+  "grid": {
+    "path": "D:\\Pi\\runs\\c2_go_no_go\\_smoke_eval_c2.png",
+    "n": 8,
+    "source": "first N eval images, GT | Recon"
+  }
+}
