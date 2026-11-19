@@ -1,0 +1,65 @@
+{
+  "schema_version": "c2_blind_sheet_v1",
+  "arms": [
+    {
+      "arm": "dit",
+      "dir": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\cfg1.0\\dit",
+      "n_meta": 128,
+      "n_captions_total": 32
+    },
+    {
+      "arm": "base",
+      "dir": "D:\\Pi\\runs\\genfloor\\s0_cfg\\cfg1.0\\dit",
+      "n_meta": 128,
+      "n_captions_total": 32
+    }
+  ],
+  "selection": {
+    "n_captions": 16,
+    "caption_rule": "按 meta cap_idx 顺序（缺失则首次出现顺序）取前 N 条",
+    "captions": [
+      "A man sitting in a bar, holding a drink with a bird perched on his shoulder.",
+      "A warrior holding a curved sword with intricate tattoos on his body.",
+      "A person enveloped in colorful wires, exuding a high-tech vibe.",
+      "A half-human, half-mechanical being with a mystical halo in the background.",
+      "A colorful peacock stands on a synthesizer, with its tail connected to wires.",
+      "A robot in high-tech armor stands in a mining environment.",
+      "A scale with a woman on one side and a stack of money on the other.",
+      "A vibrant mandala pattern, full of mystery and harmony.",
+      "A girl is eating ice cream with a blurred background.",
+      "A boy holding a small gray mouse, with a dark background.",
+      "A seal wearing an astronaut suit with a warm glow in the background.",
+      "A child wearing headphones singing.",
+      "An angel flying over the city of Rome.",
+      "A woman in black sits alone on an empty bus at sunset.",
+      "Strawberry cream dessert",
+      "A tarot card next to a man wearing glasses."
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "n_images_per_arm": 64,
+    "n_images_total": 128
+  },
+  "shuffle": {
+    "seed": 20240101
+  },
+  "sheet": {
+    "path": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_sheet.png",
+    "width": 1338,
+    "height": 2666,
+    "cols": 8,
+    "rows": 16,
+    "cell": 160,
+    "gap": 6,
+    "margin": 8,
+    "sha256": "2007463f38cdd3af31848bbad71553aa32096e8cd91f6b1552b84fefd6ae5a82"
+  },
+  "outputs": {
+    "blind_key": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_key.csv",
+    "blind_scores_template": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_scores.csv"
+  }
+}

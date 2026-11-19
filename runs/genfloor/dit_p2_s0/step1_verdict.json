@@ -1,0 +1,242 @@
+{
+  "schema_version": "step1_verdict_v1",
+  "created_utc": "2026-11-19T08:01:24+00:00",
+  "generated_by": {
+    "script": "D:\\Pi\\scripts\\step1_verdict.py",
+    "sha256": "a2251dad2b598449a5bd76d6465e684de7ce2e998aa991be298cae5c5eea6c43"
+  },
+  "protocol": {
+    "doc": "docs/55_Step1_patch2_DiT_预注册.md",
+    "doc_sha256": "5bfbe3242b97db7198fdf36e53d2b7d11af4d27f7f7eee8d8e169c543060513e",
+    "sections": [
+      "§0.2 判定规则",
+      "§0.3 唯一归档矩阵",
+      "§5.1 R bootstrap",
+      "§5.2 盲看"
+    ],
+    "R_threshold": 0.3,
+    "guard_ratio_threshold": 0.9,
+    "guard_ref_reference_constant": 1.17,
+    "guard_absolute_floor_reference": 1.053,
+    "blind_threshold": 0.5,
+    "blind_images_per_arm": 64,
+    "blind_reviewers_required": 2
+  },
+  "inputs_sha256": {
+    "r_json": "1124494e6fe74a7bc771a014d119e8f36dd809c5da9e3b2ee2a25f74b8e00db4",
+    "blind_key": "296209c3fe2d6a8a5084d2e72838b1a347e1946ad9dd6df9c9153a47c4009b6d",
+    "blind_scores": "247c6fc0d0f73ecb228eb5c79bd106b1a7f4160692030611ea5ffb27f4dfef4d",
+    "val_json": "261c95c81bfb1dfa36e94a55bab2d6b4097225a932f7cf1331a1174429a9ae8c",
+    "r_latents": "c95882f53bb7a3c63c5ec7d98cdd2310365252bd99a1b6343062cbccf8e530c4",
+    "r_meta": "7f44e554b80a225e4a693c5858f783da26a183cf5f3c043591310fa422d202f7"
+  },
+  "inputs_paths": {
+    "r_json": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\s0_cfg_r.json",
+    "blind_key": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_key.csv",
+    "blind_scores": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_scores.csv",
+    "val_json": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_step01\\val1500_vs_base.json",
+    "r_latents_dir": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\cfg1.0\\dit"
+  },
+  "r": {
+    "cfg1.0": {
+      "available": true,
+      "cfg": 1.0,
+      "n_images": 128,
+      "n_captions": 32,
+      "R": 0.6582018491511935,
+      "same_caption_seed_rms": {
+        "n": 192,
+        "median": 1.0619138479232788,
+        "mean": 1.0991153763607144,
+        "p10": 0.9224226653575898,
+        "p90": 1.317962908744812
+      },
+      "cross_caption_rms": {
+        "n": 1984,
+        "median": 0.6989536583423615,
+        "mean": 0.7176116010204198,
+        "p10": 0.5282966077327729,
+        "p90": 0.9340308248996735
+      },
+      "same_caption_seed_rms_median": 1.0619138479232788,
+      "cross_caption_rms_median": 0.6989536583423615,
+      "R_pass": true,
+      "R_error": null,
+      "threshold": 0.3,
+      "role": "主判据（唯一）"
+    },
+    "cfg2.5": {
+      "available": true,
+      "cfg": 2.5,
+      "n_images": 128,
+      "n_captions": 32,
+      "R": 1.0356907185150117,
+      "same_caption_seed_rms": {
+        "n": 192,
+        "median": 1.0644951462745667,
+        "mean": 1.0787196488430102,
+        "p10": 0.8828391075134278,
+        "p90": 1.3014636039733887
+      },
+      "cross_caption_rms": {
+        "n": 1984,
+        "median": 1.1024877429008484,
+        "mean": 1.1229293080527456,
+        "p10": 0.8849283397197724,
+        "p90": 1.3854559302330016
+      },
+      "same_caption_seed_rms_median": 1.0644951462745667,
+      "cross_caption_rms_median": 1.1024877429008484,
+      "role": "辅助报告：只报数，不参与过门（docs/55 §0.2）",
+      "would_pass_if_used": true
+    },
+    "formula": "R = median(同 seed 跨 caption latent RMS) / median(同 caption 换 seed latent RMS)",
+    "bootstrap_by_caption": {
+      "available": true,
+      "latents_dir": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\cfg1.0\\dit",
+      "n_boot": 1000,
+      "seed": 20240101,
+      "group": "caption",
+      "n_images": 128,
+      "n_captions": 32,
+      "n_seeds": 4,
+      "same_pairs_n": 192,
+      "cross_pairs_n": 1984,
+      "same_caption_seed_rms_median_recomputed": 1.0619138479232788,
+      "cross_caption_rms_median_recomputed": 0.6989536583423615,
+      "R_point_recomputed": 0.6582018491511935,
+      "n_boot_effective": 1000,
+      "ci95_R": [
+        0.609154726042304,
+        0.7070198483671403
+      ],
+      "abs_diff_vs_reported_R": 0.0
+    }
+  },
+  "guard": {
+    "same_caption_seed_rms_median_cfg1.0": 1.0619138479232788,
+    "guard_ref": 1.17,
+    "guard_ref_source": "--guard_ref",
+    "ratio": 0.9076186734386998,
+    "threshold_ratio": 0.9,
+    "Guard_pass": true,
+    "error_same_rms_lt_1e-6": false,
+    "same_rms_ge_1.053_reference": true,
+    "note": "Guard 防退化换分；比值口径按 task-3/docs/55 §0.2（0.90×guard_ref）"
+  },
+  "blind": {
+    "available": true,
+    "Blind_pass": true,
+    "threshold": 0.5,
+    "expected_images_per_arm": 64,
+    "min_reviewers_required": 2,
+    "arms_in_key": {
+      "dit": 64,
+      "base": 64
+    },
+    "arms_order": [
+      "dit",
+      "base"
+    ],
+    "target_arm": "dit",
+    "n_key_images_target": 64,
+    "counts": {
+      "target_key_images": 64,
+      "score_rows_for_target_arm": 128,
+      "score_rows_non_target_arm": 128,
+      "invalid_recognition_values": 0,
+      "duplicate_score_rows": 0,
+      "score_rows_unknown_image_id": 0,
+      "reviewers": 2,
+      "complete_reviewers": 2,
+      "partial_reviewers": 0
+    },
+    "reviewers": [
+      {
+        "reviewer": "AI-reviewer-A",
+        "n_scored": 64,
+        "n_expected": 64,
+        "n_missing": 0,
+        "complete_64": true,
+        "recognizable": 44,
+        "proportion": 0.6875,
+        "wilson95": [
+          0.5660766429725185,
+          0.7876893346051795
+        ],
+        "pass_ge_0.50": true
+      },
+      {
+        "reviewer": "AI-reviewer-B",
+        "n_scored": 64,
+        "n_expected": 64,
+        "n_missing": 0,
+        "complete_64": true,
+        "recognizable": 54,
+        "proportion": 0.84375,
+        "wilson95": [
+          0.7357193822745122,
+          0.912851576617934
+        ],
+        "pass_ge_0.50": true
+      }
+    ],
+    "combined": {
+      "n_judgments": 128,
+      "recognizable": 98,
+      "proportion": 0.765625,
+      "wilson95": [
+        0.6851645688917714,
+        0.8306064230879273
+      ]
+    },
+    "reason": "2 名评审各自完成 64 图，比例均 ≥ 0.5"
+  },
+  "checks": {
+    "R_pass": true,
+    "Guard_pass": true,
+    "Blind_pass": true
+  },
+  "counts": {
+    "r_cfg1.0_images": 128,
+    "r_cfg1.0_captions": 32,
+    "r_cfg2.5_images": 128,
+    "blind_key_images_target": 64,
+    "blind_reviewers_total": 2,
+    "blind_reviewers_complete": 2,
+    "blind_valid_judgments": 128
+  },
+  "verdict": "PASS",
+  "verdict_reason": "R_pass / Guard_pass / Blind_pass 全部 True",
+  "protocol_verdict": "STEP1-PASS",
+  "non_formal": false,
+  "execution_tier": "D1",
+  "stop_reason": null,
+  "invalid_reason": null,
+  "val_flow_aux": {
+    "path": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_step01\\val1500_vs_base.json",
+    "sha256": "261c95c81bfb1dfa36e94a55bab2d6b4097225a932f7cf1331a1174429a9ae8c",
+    "loss": {
+      "mean": 0.9222854507168134,
+      "median": 0.9458551108837128,
+      "std": 0.19724780757623328,
+      "pooled": 0.9222854507168134,
+      "min": 0.18437302112579346,
+      "max": 1.4978466033935547,
+      "n": 1500
+    },
+    "val_n": 1500,
+    "val_batch": 32,
+    "val_seed": 20240101,
+    "steps_done": 34000,
+    "param_sha256": "c0f581ed6048ee1c25c6213d7c4d221827aecc950c2caa5ccae933c147608e38",
+    "device": "cuda",
+    "note": "辅助报告：val-flow 不作生成质量/过门判据（docs/55 §5.4）"
+  },
+  "warnings": [],
+  "notes": [
+    "PASS 只授权正式复现（4090 b32）+ 下一阶段预注册，不授权任何架构主张（docs/55 §0.4）。",
+    "D2 结果一律 non_formal；本脚本 protocol_verdict 会加 LOCAL- 前缀（docs/55 §0.3）。",
+    "R 的 bootstrap CI 只报告、不改变阈值；CFG2.5 的 R 不能替代 CFG1.0（docs/55 §0.2）。"
+  ]
+}

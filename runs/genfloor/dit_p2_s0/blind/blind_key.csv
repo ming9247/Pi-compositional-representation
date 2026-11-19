@@ -1,0 +1,129 @@
+image_id,arm,caption,seed,file
+img_001,dit,A warrior holding a curved sword with intricate tattoos on his body.,1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c1_s1_0.png
+img_002,dit,"A half-human, half-mechanical being with a mystical halo in the background.",0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c3_s0_0.png
+img_003,base,A child wearing headphones singing.,2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c11_s2_0.png
+img_004,dit,A tarot card next to a man wearing glasses.,0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c15_s0_0.png
+img_005,base,A warrior holding a curved sword with intricate tattoos on his body.,2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c1_s2_0.png
+img_006,dit,"A colorful peacock stands on a synthesizer, with its tail connected to wires.",0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c4_s0_0.png
+img_007,base,An angel flying over the city of Rome.,0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c12_s0_0.png
+img_008,dit,A girl is eating ice cream with a blurred background.,2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c8_s2_0.png
+img_009,base,A warrior holding a curved sword with intricate tattoos on his body.,1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c1_s1_0.png
+img_010,dit,A child wearing headphones singing.,0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c11_s0_0.png
+img_011,dit,A tarot card next to a man wearing glasses.,3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c15_s3_0.png
+img_012,base,A warrior holding a curved sword with intricate tattoos on his body.,0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c1_s0_0.png
+img_013,dit,A girl is eating ice cream with a blurred background.,0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c8_s0_0.png
+img_014,base,A tarot card next to a man wearing glasses.,1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c15_s1_0.png
+img_015,dit,A woman in black sits alone on an empty bus at sunset.,0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c13_s0_0.png
+img_016,base,A scale with a woman on one side and a stack of money on the other.,0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c6_s0_0.png
+img_017,dit,A scale with a woman on one side and a stack of money on the other.,0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c6_s0_0.png
+img_018,dit,A scale with a woman on one side and a stack of money on the other.,3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c6_s3_0.png
+img_019,dit,"A person enveloped in colorful wires, exuding a high-tech vibe.",0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c2_s0_0.png
+img_020,dit,"A colorful peacock stands on a synthesizer, with its tail connected to wires.",2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c4_s2_0.png
+img_021,base,"A vibrant mandala pattern, full of mystery and harmony.",3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c7_s3_0.png
+img_022,dit,A tarot card next to a man wearing glasses.,1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c15_s1_0.png
+img_023,base,"A boy holding a small gray mouse, with a dark background.",0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c9_s0_0.png
+img_024,base,"A colorful peacock stands on a synthesizer, with its tail connected to wires.",2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c4_s2_0.png
+img_025,dit,A woman in black sits alone on an empty bus at sunset.,3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c13_s3_0.png
+img_026,base,A seal wearing an astronaut suit with a warm glow in the background.,1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c10_s1_0.png
+img_027,dit,An angel flying over the city of Rome.,2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c12_s2_0.png
+img_028,base,A scale with a woman on one side and a stack of money on the other.,1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c6_s1_0.png
+img_029,dit,Strawberry cream dessert,0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c14_s0_0.png
+img_030,base,A tarot card next to a man wearing glasses.,2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c15_s2_0.png
+img_031,base,A woman in black sits alone on an empty bus at sunset.,3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c13_s3_0.png
+img_032,dit,"A person enveloped in colorful wires, exuding a high-tech vibe.",3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c2_s3_0.png
+img_033,dit,"A boy holding a small gray mouse, with a dark background.",1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c9_s1_0.png
+img_034,base,"A boy holding a small gray mouse, with a dark background.",1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c9_s1_0.png
+img_035,base,A child wearing headphones singing.,0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c11_s0_0.png
+img_036,base,A scale with a woman on one side and a stack of money on the other.,2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c6_s2_0.png
+img_037,dit,A child wearing headphones singing.,3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c11_s3_0.png
+img_038,base,A woman in black sits alone on an empty bus at sunset.,1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c13_s1_0.png
+img_039,base,A child wearing headphones singing.,1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c11_s1_0.png
+img_040,dit,"A person enveloped in colorful wires, exuding a high-tech vibe.",2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c2_s2_0.png
+img_041,dit,"A vibrant mandala pattern, full of mystery and harmony.",2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c7_s2_0.png
+img_042,base,A woman in black sits alone on an empty bus at sunset.,2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c13_s2_0.png
+img_043,dit,A seal wearing an astronaut suit with a warm glow in the background.,3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c10_s3_0.png
+img_044,base,"A person enveloped in colorful wires, exuding a high-tech vibe.",3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c2_s3_0.png
+img_045,base,An angel flying over the city of Rome.,2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c12_s2_0.png
+img_046,base,"A half-human, half-mechanical being with a mystical halo in the background.",3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c3_s3_0.png
+img_047,base,"A vibrant mandala pattern, full of mystery and harmony.",1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c7_s1_0.png
+img_048,base,"A person enveloped in colorful wires, exuding a high-tech vibe.",2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c2_s2_0.png
+img_049,base,A woman in black sits alone on an empty bus at sunset.,0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c13_s0_0.png
+img_050,dit,A warrior holding a curved sword with intricate tattoos on his body.,2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c1_s2_0.png
+img_051,dit,A scale with a woman on one side and a stack of money on the other.,2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c6_s2_0.png
+img_052,base,"A colorful peacock stands on a synthesizer, with its tail connected to wires.",3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c4_s3_0.png
+img_053,dit,A woman in black sits alone on an empty bus at sunset.,2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c13_s2_0.png
+img_054,base,"A boy holding a small gray mouse, with a dark background.",2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c9_s2_0.png
+img_055,base,A girl is eating ice cream with a blurred background.,0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c8_s0_0.png
+img_056,base,"A man sitting in a bar, holding a drink with a bird perched on his shoulder.",3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c0_s3_0.png
+img_057,dit,A scale with a woman on one side and a stack of money on the other.,1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c6_s1_0.png
+img_058,dit,Strawberry cream dessert,1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c14_s1_0.png
+img_059,base,"A colorful peacock stands on a synthesizer, with its tail connected to wires.",0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c4_s0_0.png
+img_060,dit,"A vibrant mandala pattern, full of mystery and harmony.",1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c7_s1_0.png
+img_061,base,"A boy holding a small gray mouse, with a dark background.",3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c9_s3_0.png
+img_062,dit,"A man sitting in a bar, holding a drink with a bird perched on his shoulder.",0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c0_s0_0.png
+img_063,base,"A vibrant mandala pattern, full of mystery and harmony.",2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c7_s2_0.png
+img_064,dit,"A person enveloped in colorful wires, exuding a high-tech vibe.",1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c2_s1_0.png
+img_065,base,An angel flying over the city of Rome.,3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c12_s3_0.png
+img_066,base,"A man sitting in a bar, holding a drink with a bird perched on his shoulder.",0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c0_s0_0.png
+img_067,dit,A girl is eating ice cream with a blurred background.,3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c8_s3_0.png
+img_068,dit,"A half-human, half-mechanical being with a mystical halo in the background.",3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c3_s3_0.png
+img_069,dit,A seal wearing an astronaut suit with a warm glow in the background.,0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c10_s0_0.png
+img_070,dit,A warrior holding a curved sword with intricate tattoos on his body.,0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c1_s0_0.png
+img_071,dit,A seal wearing an astronaut suit with a warm glow in the background.,1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c10_s1_0.png
+img_072,dit,A woman in black sits alone on an empty bus at sunset.,1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c13_s1_0.png
+img_073,dit,A tarot card next to a man wearing glasses.,2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c15_s2_0.png
+img_074,dit,A girl is eating ice cream with a blurred background.,1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c8_s1_0.png
+img_075,base,A child wearing headphones singing.,3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c11_s3_0.png
+img_076,base,A seal wearing an astronaut suit with a warm glow in the background.,0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c10_s0_0.png
+img_077,base,"A person enveloped in colorful wires, exuding a high-tech vibe.",1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c2_s1_0.png
+img_078,dit,A child wearing headphones singing.,2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c11_s2_0.png
+img_079,base,A girl is eating ice cream with a blurred background.,2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c8_s2_0.png
+img_080,dit,"A man sitting in a bar, holding a drink with a bird perched on his shoulder.",1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c0_s1_0.png
+img_081,base,A scale with a woman on one side and a stack of money on the other.,3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c6_s3_0.png
+img_082,base,"A colorful peacock stands on a synthesizer, with its tail connected to wires.",1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c4_s1_0.png
+img_083,base,An angel flying over the city of Rome.,1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c12_s1_0.png
+img_084,base,A robot in high-tech armor stands in a mining environment.,2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c5_s2_0.png
+img_085,base,"A half-human, half-mechanical being with a mystical halo in the background.",2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c3_s2_0.png
+img_086,dit,A robot in high-tech armor stands in a mining environment.,2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c5_s2_0.png
+img_087,dit,"A boy holding a small gray mouse, with a dark background.",3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c9_s3_0.png
+img_088,base,A girl is eating ice cream with a blurred background.,1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c8_s1_0.png
+img_089,dit,An angel flying over the city of Rome.,0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c12_s0_0.png
+img_090,dit,"A colorful peacock stands on a synthesizer, with its tail connected to wires.",3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c4_s3_0.png
+img_091,base,A robot in high-tech armor stands in a mining environment.,1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c5_s1_0.png
+img_092,dit,A robot in high-tech armor stands in a mining environment.,1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c5_s1_0.png
+img_093,dit,"A half-human, half-mechanical being with a mystical halo in the background.",2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c3_s2_0.png
+img_094,dit,"A half-human, half-mechanical being with a mystical halo in the background.",1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c3_s1_0.png
+img_095,dit,A robot in high-tech armor stands in a mining environment.,3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c5_s3_0.png
+img_096,base,"A person enveloped in colorful wires, exuding a high-tech vibe.",0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c2_s0_0.png
+img_097,base,A seal wearing an astronaut suit with a warm glow in the background.,3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c10_s3_0.png
+img_098,dit,"A vibrant mandala pattern, full of mystery and harmony.",0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c7_s0_0.png
+img_099,base,"A vibrant mandala pattern, full of mystery and harmony.",0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c7_s0_0.png
+img_100,dit,Strawberry cream dessert,3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c14_s3_0.png
+img_101,base,Strawberry cream dessert,3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c14_s3_0.png
+img_102,dit,"A man sitting in a bar, holding a drink with a bird perched on his shoulder.",2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c0_s2_0.png
+img_103,dit,"A man sitting in a bar, holding a drink with a bird perched on his shoulder.",3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c0_s3_0.png
+img_104,base,A robot in high-tech armor stands in a mining environment.,0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c5_s0_0.png
+img_105,dit,A robot in high-tech armor stands in a mining environment.,0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c5_s0_0.png
+img_106,base,"A man sitting in a bar, holding a drink with a bird perched on his shoulder.",1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c0_s1_0.png
+img_107,base,"A man sitting in a bar, holding a drink with a bird perched on his shoulder.",2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c0_s2_0.png
+img_108,dit,A child wearing headphones singing.,1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c11_s1_0.png
+img_109,base,A robot in high-tech armor stands in a mining environment.,3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c5_s3_0.png
+img_110,base,Strawberry cream dessert,0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c14_s0_0.png
+img_111,base,A girl is eating ice cream with a blurred background.,3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c8_s3_0.png
+img_112,base,Strawberry cream dessert,1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c14_s1_0.png
+img_113,dit,"A boy holding a small gray mouse, with a dark background.",0,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c9_s0_0.png
+img_114,dit,A seal wearing an astronaut suit with a warm glow in the background.,2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c10_s2_0.png
+img_115,dit,A warrior holding a curved sword with intricate tattoos on his body.,3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c1_s3_0.png
+img_116,dit,"A vibrant mandala pattern, full of mystery and harmony.",3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c7_s3_0.png
+img_117,base,A seal wearing an astronaut suit with a warm glow in the background.,2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c10_s2_0.png
+img_118,dit,"A colorful peacock stands on a synthesizer, with its tail connected to wires.",1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c4_s1_0.png
+img_119,base,"A half-human, half-mechanical being with a mystical halo in the background.",1,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c3_s1_0.png
+img_120,dit,"A boy holding a small gray mouse, with a dark background.",2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c9_s2_0.png
+img_121,base,Strawberry cream dessert,2,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c14_s2_0.png
+img_122,base,A warrior holding a curved sword with intricate tattoos on his body.,3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c1_s3_0.png
+img_123,base,"A half-human, half-mechanical being with a mystical halo in the background.",0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c3_s0_0.png
+img_124,dit,An angel flying over the city of Rome.,1,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c12_s1_0.png
+img_125,base,A tarot card next to a man wearing glasses.,3,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c15_s3_0.png
+img_126,base,A tarot card next to a man wearing glasses.,0,D:\Pi\runs\genfloor\s0_cfg\cfg1.0\dit\dit_c15_s0_0.png
+img_127,dit,Strawberry cream dessert,2,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c14_s2_0.png
+img_128,dit,An angel flying over the city of Rome.,3,D:\Pi\runs\genfloor\dit_p2_s0\eval_cfg\cfg1.0\dit\dit_c12_s3_0.png

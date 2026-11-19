@@ -1,0 +1,165 @@
+{
+  "schema_version": "step1_eval_all_status_v1",
+  "created_utc": "2026-11-19T07:30:49+00:00",
+  "dry_run": false,
+  "skip_blind": false,
+  "workdir": "D:\\Pi",
+  "ckpt": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\model_best.pt",
+  "base_ckpt": "D:\\Pi\\runs\\genfloor\\dit_base_s0\\model_best.pt",
+  "outdir": "D:\\Pi\\runs\\genfloor\\dit_p2_s0",
+  "python": "D:\\Pi\\.venv\\Scripts\\python.exe",
+  "steps": [
+    {
+      "name": "eval_step01",
+      "cwd": "D:\\Pi",
+      "command": [
+        "D:\\Pi\\.venv\\Scripts\\python.exe",
+        "D:\\Pi\\scripts\\eval_step01.py",
+        "--ckpt",
+        "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\model_best.pt",
+        "--compare",
+        "D:\\Pi\\runs\\genfloor\\dit_base_s0\\model_best.pt",
+        "--split_json",
+        "D:\\Pi\\runs\\real\\qwen15k\\split_v2.json",
+        "--val_batch",
+        "32",
+        "--val_limit",
+        "0",
+        "--out",
+        "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_step01\\val1500_vs_base.json"
+      ],
+      "command_display": "D:\\Pi\\.venv\\Scripts\\python.exe D:\\Pi\\scripts\\eval_step01.py --ckpt D:\\Pi\\runs\\genfloor\\dit_p2_s0\\model_best.pt --compare D:\\Pi\\runs\\genfloor\\dit_base_s0\\model_best.pt --split_json D:\\Pi\\runs\\real\\qwen15k\\split_v2.json --val_batch 32 --val_limit 0 --out D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_step01\\val1500_vs_base.json",
+      "started_utc": "2026-11-19T07:30:49+00:00",
+      "ended_utc": "2026-11-19T07:31:15+00:00",
+      "returncode": 0,
+      "skipped": false,
+      "error": null,
+      "expected_outputs": [
+        {
+          "path": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_step01\\val1500_vs_base.json",
+          "exists": true,
+          "bytes": 447701
+        }
+      ],
+      "elapsed_sec": 26.027
+    },
+    {
+      "name": "eval_b0_cfg_sweep",
+      "cwd": "D:\\Pi",
+      "command": [
+        "D:\\Pi\\.venv\\Scripts\\python.exe",
+        "D:\\Pi\\scripts\\eval_b0_cfg_sweep.py",
+        "--ckpt",
+        "dit=D:\\Pi\\runs\\genfloor\\dit_p2_s0\\model_best.pt",
+        "--caps_file",
+        "D:\\Pi\\runs\\real\\qwen15k\\eval_caps_v2.json",
+        "--seeds",
+        "0,1,2,3",
+        "--n",
+        "1",
+        "--steps",
+        "40",
+        "--cfgs",
+        "1.0,2.5",
+        "--out",
+        "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg"
+      ],
+      "command_display": "D:\\Pi\\.venv\\Scripts\\python.exe D:\\Pi\\scripts\\eval_b0_cfg_sweep.py --ckpt dit=D:\\Pi\\runs\\genfloor\\dit_p2_s0\\model_best.pt --caps_file D:\\Pi\\runs\\real\\qwen15k\\eval_caps_v2.json --seeds 0,1,2,3 --n 1 --steps 40 --cfgs 1.0,2.5 --out D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg",
+      "started_utc": "2026-11-19T07:31:15+00:00",
+      "ended_utc": "2026-11-19T07:35:06+00:00",
+      "returncode": 0,
+      "skipped": false,
+      "error": null,
+      "expected_outputs": [
+        {
+          "path": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\s0_cfg_r.json",
+          "exists": true,
+          "bytes": 1340
+        }
+      ],
+      "elapsed_sec": 231.024
+    },
+    {
+      "name": "make_blind_sheet",
+      "cwd": "D:\\Pi",
+      "command": [
+        "D:\\Pi\\.venv\\Scripts\\python.exe",
+        "D:\\Pi\\scripts\\make_blind_sheet.py",
+        "--gen",
+        "dit=D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\cfg1.0\\dit",
+        "--gen",
+        "base=D:\\Pi\\runs\\genfloor\\s0_cfg\\cfg1.0\\dit",
+        "--n_captions",
+        "16",
+        "--seeds",
+        "0,1,2,3",
+        "--seed",
+        "20240101",
+        "--out",
+        "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind"
+      ],
+      "command_display": "D:\\Pi\\.venv\\Scripts\\python.exe D:\\Pi\\scripts\\make_blind_sheet.py --gen dit=D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\cfg1.0\\dit --gen base=D:\\Pi\\runs\\genfloor\\s0_cfg\\cfg1.0\\dit --n_captions 16 --seeds 0,1,2,3 --seed 20240101 --out D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind",
+      "started_utc": "2026-11-19T07:35:06+00:00",
+      "ended_utc": "2026-11-19T07:35:08+00:00",
+      "returncode": 0,
+      "skipped": false,
+      "error": null,
+      "expected_outputs": [
+        {
+          "path": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_key.csv",
+          "exists": true,
+          "bytes": 17256
+        },
+        {
+          "path": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_sheet.png",
+          "exists": true,
+          "bytes": 6257563
+        },
+        {
+          "path": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_manifest.json",
+          "exists": true,
+          "bytes": 2282
+        }
+      ],
+      "elapsed_sec": 2.114
+    },
+    {
+      "name": "step1_verdict",
+      "cwd": "D:\\Pi",
+      "command": [
+        "D:\\Pi\\.venv\\Scripts\\python.exe",
+        "D:\\Pi\\scripts\\step1_verdict.py",
+        "--r_json",
+        "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\s0_cfg_r.json",
+        "--guard_ref",
+        "1.1700",
+        "--blind_key",
+        "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_key.csv",
+        "--val_json",
+        "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_step01\\val1500_vs_base.json",
+        "--execution_tier",
+        "D1",
+        "--out",
+        "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\step1_verdict.json"
+      ],
+      "command_display": "D:\\Pi\\.venv\\Scripts\\python.exe D:\\Pi\\scripts\\step1_verdict.py --r_json D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\s0_cfg_r.json --guard_ref 1.1700 --blind_key D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_key.csv --val_json D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_step01\\val1500_vs_base.json --execution_tier D1 --out D:\\Pi\\runs\\genfloor\\dit_p2_s0\\step1_verdict.json",
+      "started_utc": "2026-11-19T07:35:08+00:00",
+      "ended_utc": "2026-11-19T07:35:08+00:00",
+      "returncode": 0,
+      "skipped": false,
+      "error": null,
+      "expected_outputs": [
+        {
+          "path": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\step1_verdict.json",
+          "exists": true,
+          "bytes": 6225
+        }
+      ],
+      "elapsed_sec": 0.385
+    }
+  ],
+  "overall": "OK",
+  "failed_step": null,
+  "updated_utc": "2026-11-19T07:35:08+00:00",
+  "elapsed_sec": 259.551
+}

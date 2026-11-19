@@ -1,0 +1,47 @@
+{
+  "schema": "step0_text_mask_ab_v1",
+  "date": "2026-11-19",
+  "non_formal": true,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU 8GB (b16, patch=4)",
+  "baseline_ckpt": "runs/genfloor/dit_base_s0/model_best.pt",
+  "mask_ckpt": "runs/genfloor/dit_mask_s0/model_best.pt",
+  "training": {
+    "steps": 20000,
+    "same_data_split_seed": true,
+    "only_difference": "--text_mask",
+    "baseline_wall_sec": 1971,
+    "mask_wall_sec": 2581,
+    "mask_final_val256": 1.101625,
+    "baseline_final_val256": 1.103572
+  },
+  "R_cfg1_0": {
+    "baseline": {"R": 0.1482869291882352, "same_caption_seed_rms_median": 1.1700198650360107, "cross_caption_rms_median": 0.17349865287542343},
+    "mask": {"R": 0.14622321845470432, "same_caption_seed_rms_median": 1.185386300086975, "cross_caption_rms_median": 0.17333099991083145},
+    "delta_R": -0.0020637107335309,
+    "relative_change": -0.013917
+  },
+  "R_cfg2_5": {
+    "baseline": {"R": 0.3499},
+    "mask": {"R": 0.3554219455294911},
+    "relative_change": 0.0158
+  },
+  "val_flow_full_1500": {
+    "baseline_mean": 1.092983010927836,
+    "mask_mean": 1.0907870016892751,
+    "paired_delta_base_minus_mask": 0.0021960092385609944,
+    "ci95": [0.001634853029747804, 0.002804591783384482]
+  },
+  "criterion": {
+    "needed_R": 0.22245,
+    "needed_relative_gain": 0.5,
+    "observed_relative_gain": -0.0139,
+    "verdict": "MASK-HYPOTHESIS-REJECTED",
+    "action": "proceed to Step 1 (token bandwidth)"
+  },
+  "artifacts": {
+    "base_cfg": "runs/genfloor/mask_ab/base_cfg/s0_cfg_r.json",
+    "mask_cfg": "runs/genfloor/mask_ab/mask_cfg/s0_cfg_r.json",
+    "mask_cfg25": "runs/genfloor/s0_cfg_mask/s0_cfg_r.json",
+    "val1500_compare": "runs/genfloor/eval_mask_vs_base_val1500.json"
+  }
+}
