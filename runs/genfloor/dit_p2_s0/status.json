@@ -1,0 +1,50 @@
+{
+  "run": "dit_p2_s0",
+  "protocol": "docs/55_Step1_patch2_DiT_预注册.md v1.0",
+  "execution_tier": "D1",
+  "config": "patch=2/256token x16 / w768 / d16 / heads8 / 50k / b32 / text_mask on / sample text dropout 0.1 / grad_checkpoint",
+  "started_utc": "2026-11-18T16:08:14+00:00",
+  "status": "completed",
+  "last_update_local": "2026-11-19T15:32:39+08:00",
+  "note": "OS sleep paused training ~03:44-10:02; powercfg standby/hibernate disabled at 10:03; training resumed.",
+  "progress": {
+    "step": 50000,
+    "total": 50000,
+    "it_per_s_recent": 1.4,
+    "eta_hours_recent": 5.4
+  },
+  "val_loss": {
+    "20000": 1.090561,
+    "21000": 1.064096,
+    "22000": 1.03938,
+    "23000": 1.0164
+  },
+  "early_probes_cpu_nonformal": {
+    "8k": {
+      "R": 0.0549,
+      "same_caption_seed_rms_median": 1.1427,
+      "cross_caption_rms_median": 0.0628,
+      "caps": 8,
+      "steps": 40,
+      "path": "runs/genfloor/dit_p2_s0/_r_probe_cpu_8k/s0_cfg_r.json"
+    },
+    "22k": {
+      "R": 0.3183,
+      "same_caption_seed_rms_median": 0.9527,
+      "cross_caption_rms_median": 0.3033,
+      "caps": 8,
+      "steps": 20,
+      "path": "runs/genfloor/dit_p2_s0/_r_probe_cpu_22k/s0_cfg_r.json"
+    }
+  },
+  "last_val_loss": 0.97078,
+  "wall_sec": 54966,
+  "it_per_s": 0.91,
+  "result": "OK",
+  "ended_utc": "2026-11-19T07:26:47+00:00",
+  "final_val_loss": 0.97078,
+  "best_step": 34000,
+  "best_val_loss": 0.922285,
+  "peak_allocated_gb": 6.23,
+  "peak_reserved_gb": 6.56
+}
