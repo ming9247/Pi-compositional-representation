@@ -1,0 +1,53 @@
+{
+  "schema_version": "step1_blind_paired_v1",
+  "role": "辅助分析（非过门判据；协议 §5.2 的绝对门未被改写）",
+  "n_pairs": 64,
+  "note": "同一评审对同一 (caption, seed) 的 dit vs base 配对比较；评审自身严格度在配对内抵消。",
+  "reviewers": {
+    "111": {
+      "target_recognizable": 11,
+      "base_recognizable": 0,
+      "n": 64,
+      "diff_pp": 17.1875,
+      "target_wins": 11,
+      "base_wins": 0,
+      "both_recognizable": 0,
+      "neither_recognizable": 53,
+      "mcnemar_exact_p_two_sided": 0.0009765625
+    },
+    "oh": {
+      "target_recognizable": 59,
+      "base_recognizable": 8,
+      "n": 64,
+      "diff_pp": 79.6875,
+      "target_wins": 51,
+      "base_wins": 0,
+      "both_recognizable": 8,
+      "neither_recognizable": 5,
+      "mcnemar_exact_p_two_sided": 1.1786127629420662e-12
+    },
+    "zzy": {
+      "target_recognizable": 57,
+      "base_recognizable": 5,
+      "n": 64,
+      "diff_pp": 81.25,
+      "target_wins": 53,
+      "base_wins": 1,
+      "both_recognizable": 4,
+      "neither_recognizable": 6,
+      "mcnemar_exact_p_two_sided": 1.6497914145929826e-13
+    },
+    "张三": {
+      "target_recognizable": 1,
+      "base_recognizable": 0,
+      "n": 64,
+      "diff_pp": 1.5625,
+      "target_wins": 1,
+      "base_wins": 0,
+      "both_recognizable": 0,
+      "neither_recognizable": 63,
+      "mcnemar_exact_p_two_sided": 1.0
+    }
+  },
+  "all_reviewers_prefer_target": true
+}

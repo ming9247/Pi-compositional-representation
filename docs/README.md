@@ -2,8 +2,10 @@
 
 | 文档 | 内容 | 阅读顺序 |
 |---|---|---|
-| [57 Step 2 数据 100k 准备（只准备，不执行付费）](57_Step2_数据100k_准备.md) | **Step 2 的前置盘点：本机 15,451 图/20GB tar；目标 100k（同数据集 160k）；VAE/CLIP 预计算存储粗估（latents 0.8GB、text_emb 11.8GB）；Cephalon load-balance 当前为空；放行条件与失败退路** | 1 |
-| [56 Step 1 结果（patch=2 / w768-d16 / 50k DiT）](56_Step1_patch2_DiT_结果.md) | **STEP1-PASS（AI-assisted 预筛）：50k 完成（15.27h，best 34k val 0.9223）；CFG1.0 **R=0.6582**（CI [0.609,0.707]，基线 0.148，4.4×）、CFG2.5 R=1.0357；seed 守卫 0.9076 PASS；盲看 AI 评审 44/64、54/64（基线 0/64）→ PASS；**正式人工盲评待复核**；组合升级不可归因单变量** | 1 |
+| [59 Step 1 负结果与方法学收口（B 路线）](59_Step1_负结果与方法学收口.md) | **用户 2026-11-21 决定走 B：维持 STEP1-FAIL，不启动 Step 1R/Step 2/新训练；归档负结果、质量分级与方法学资产** | 1 |
+| [58 Step 1 人工盲评后的下一步计划](58_Step1人工盲评后_下一步计划.md) | **决策记录（已走 B）：Step 1 唯一 verdict = STEP1-FAIL（R/守卫 PASS、人工盲看 FAIL）；用户确认 4 名评审独立、目视整体效果差；负结果归档见 docs/59** | 1 |
+| [57 Step 2 数据 100k 准备（只准备，不执行付费）](57_Step2_数据100k_准备.md) | **Step 2 的前置盘点：本机 15,451 图/20GB tar；目标 100k（同数据集 160k）；VAE/CLIP 预计算存储粗估（latents 0.8GB、text_emb 11.8GB）；Cephalon load-balance 当前为空；放行条件与失败退路；2026-11-21 起因 STEP1-FAIL 未获放行** | 1 |
+| [56 Step 1 结果（patch=2 / w768-d16 / 50k DiT）](56_Step1_patch2_DiT_结果.md) | **STEP1-FAIL（人工盲评）：50k 完成（日历 15.309h/0.907 it/s、有效 12.904h/1.076 it/s，best 34k val 0.9223）；CFG1.0 **R=0.6582**（CI [0.609,0.707]，基线 0.148，4.4×）、CFG2.5 R=1.0357；seed 守卫 0.9076 PASS；4 名人工评审 111 11/64、oh 59/64、zzy 57/64、张三 1/64（基线 0/8/5/0）→ **盲看 FAIL**；配对辅助 4/4 偏好 target（3 显著，不过门）；组合升级不可归因单变量** | 1 |
 | [55 Step 1 · patch=2 / w768-d16 / 50k DiT 单臂预注册（v1.0 冻结）](55_Step1_patch2_DiT_预注册.md) | **Step 1 执行级预注册：patch 4→2（256 token×16）、w560→768、d12→16、50k、b32、DiT 单臂；判据 R≥0.30 + 盲看≥50% + seed 守卫≥1.053；20 步 preflight 选 D1（b32+gradient checkpointing，peak 6.22GB、0.8 it/s、外推 50k≈17.4h）** | 0 |
 | [54 π 训练架构「做到最优」的下一步路线](54_π训练架构最优路线.md) | **方向决策（2026-11-18）：实测发现文本 padding 从未被屏蔽——qwen15k caption 平均 15.4/77 有效、block0 cross-attn 72% 注意力落在 padding，有效 token 只拿 28%；提出四步路线：①修条件通路（--text_mask, ¥0）→②patch 4→2（256 token，标准 DiT 带宽）→③数据 15k→100k（同数据集 160k 现成）→④才做 π 真身（VAE 特征+可学习 μ/σ+集合注意力）。§2.6 已回填：text-mask A/B **R 0.1462 vs 0.1483（−1.4%）→ mask 假设否证**，直接进 Step 1** | 0 |
 | [53 生成地板前置筛查（预注册草案）](53_生成地板前置筛查_预注册.md) | **本机非正式：CFG / x-pred / REPA 三个便宜杠杆在 20k 档都只抬 latent R、不抬视觉可辨认度 → 生成地板推不倒，瓶颈=数据/预算/容量；工具链已固化（--pred/--repa/precompute_dino_feat/eval_b0_cfg_sweep）** | 0 |

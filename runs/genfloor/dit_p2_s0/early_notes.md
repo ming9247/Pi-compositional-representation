@@ -2,7 +2,7 @@
 
 - 配置：patch=2（256 token×16）/ w768 / d16 / heads8 / 50k / b32 / text_mask on / 逐样本 text dropout 0.1 / gradient checkpointing（D1）。
 - 训练日志：`train.log`、`val_loss.csv`；冻结 manifest：`freeze_manifest.json`。
-- 2026-11-19 凌晨约 03:44–10:02 主机睡眠导致训练暂停；10:03 已 `powercfg` 关闭 standby/hibernate，训练恢复。
+- 2026-11-19 训练日志 gap 为 step 21000（elapsed 25930s，本地 07:20:24）→ step 22000（elapsed 35727s，本地 10:03:41）；其中 OS 睡眠为 07:39:08–10:01:00（2h21m52s≈2.36h），训练约 10:03 恢复；`powercfg` 记录见 10:10 系统事件。原“03:44–10:02（6.3h）”为记录错误（2026-11-21 更正）。
 
 ## 观察时间线（采样均为 CPU 非正式，仅用于过程判断）
 

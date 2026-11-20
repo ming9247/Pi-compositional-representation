@@ -1,6 +1,6 @@
 {
   "schema_version": "step1_verdict_v1",
-  "created_utc": "2026-11-19T08:01:24+00:00",
+  "created_utc": "2026-11-20T15:47:58+00:00",
   "generated_by": {
     "script": "D:\\Pi\\scripts\\step1_verdict.py",
     "sha256": "a2251dad2b598449a5bd76d6465e684de7ce2e998aa991be298cae5c5eea6c43"
@@ -25,7 +25,7 @@
   "inputs_sha256": {
     "r_json": "1124494e6fe74a7bc771a014d119e8f36dd809c5da9e3b2ee2a25f74b8e00db4",
     "blind_key": "296209c3fe2d6a8a5084d2e72838b1a347e1946ad9dd6df9c9153a47c4009b6d",
-    "blind_scores": "247c6fc0d0f73ecb228eb5c79bd106b1a7f4160692030611ea5ffb27f4dfef4d",
+    "blind_scores": "dace1975e59a72abb241bce042d1e68d854f5619c077363a6966fd2e2ed53f5f",
     "val_json": "261c95c81bfb1dfa36e94a55bab2d6b4097225a932f7cf1331a1174429a9ae8c",
     "r_latents": "c95882f53bb7a3c63c5ec7d98cdd2310365252bd99a1b6343062cbccf8e530c4",
     "r_meta": "7f44e554b80a225e4a693c5858f783da26a183cf5f3c043591310fa422d202f7"
@@ -33,7 +33,7 @@
   "inputs_paths": {
     "r_json": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\s0_cfg_r.json",
     "blind_key": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_key.csv",
-    "blind_scores": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_scores.csv",
+    "blind_scores": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\blind\\blind_scores_human.csv",
     "val_json": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_step01\\val1500_vs_base.json",
     "r_latents_dir": "D:\\Pi\\runs\\genfloor\\dit_p2_s0\\eval_cfg\\cfg1.0\\dit"
   },
@@ -126,7 +126,7 @@
   },
   "blind": {
     "available": true,
-    "Blind_pass": true,
+    "Blind_pass": false,
     "threshold": 0.5,
     "expected_images_per_arm": 64,
     "min_reviewers_required": 2,
@@ -142,73 +142,101 @@
     "n_key_images_target": 64,
     "counts": {
       "target_key_images": 64,
-      "score_rows_for_target_arm": 128,
-      "score_rows_non_target_arm": 128,
+      "score_rows_for_target_arm": 256,
+      "score_rows_non_target_arm": 256,
       "invalid_recognition_values": 0,
       "duplicate_score_rows": 0,
       "score_rows_unknown_image_id": 0,
-      "reviewers": 2,
-      "complete_reviewers": 2,
+      "reviewers": 4,
+      "complete_reviewers": 4,
       "partial_reviewers": 0
     },
     "reviewers": [
       {
-        "reviewer": "AI-reviewer-A",
+        "reviewer": "111",
         "n_scored": 64,
         "n_expected": 64,
         "n_missing": 0,
         "complete_64": true,
-        "recognizable": 44,
-        "proportion": 0.6875,
+        "recognizable": 11,
+        "proportion": 0.171875,
         "wilson95": [
-          0.5660766429725185,
-          0.7876893346051795
+          0.09877742301244645,
+          0.282132116226582
+        ],
+        "pass_ge_0.50": false
+      },
+      {
+        "reviewer": "oh",
+        "n_scored": 64,
+        "n_expected": 64,
+        "n_missing": 0,
+        "complete_64": true,
+        "recognizable": 59,
+        "proportion": 0.921875,
+        "wilson95": [
+          0.8298046264583709,
+          0.9661688230914496
         ],
         "pass_ge_0.50": true
       },
       {
-        "reviewer": "AI-reviewer-B",
+        "reviewer": "zzy",
         "n_scored": 64,
         "n_expected": 64,
         "n_missing": 0,
         "complete_64": true,
-        "recognizable": 54,
-        "proportion": 0.84375,
+        "recognizable": 57,
+        "proportion": 0.890625,
         "wilson95": [
-          0.7357193822745122,
-          0.912851576617934
+          0.7910135867310387,
+          0.945998866555832
         ],
         "pass_ge_0.50": true
+      },
+      {
+        "reviewer": "张三",
+        "n_scored": 64,
+        "n_expected": 64,
+        "n_missing": 0,
+        "complete_64": true,
+        "recognizable": 1,
+        "proportion": 0.015625,
+        "wilson95": [
+          0.002763541923337505,
+          0.08334101600094265
+        ],
+        "pass_ge_0.50": false
       }
     ],
     "combined": {
-      "n_judgments": 128,
-      "recognizable": 98,
-      "proportion": 0.765625,
+      "n_judgments": 256,
+      "recognizable": 128,
+      "proportion": 0.5,
       "wilson95": [
-        0.6851645688917714,
-        0.8306064230879273
+        0.43920555858906296,
+        0.560794441410937
       ]
     },
-    "reason": "2 名评审各自完成 64 图，比例均 ≥ 0.5"
+    "reason": "评审 ['111', '张三'] 的可辨认比例 < 0.5"
   },
   "checks": {
     "R_pass": true,
     "Guard_pass": true,
-    "Blind_pass": true
+    "Blind_pass": false
   },
   "counts": {
     "r_cfg1.0_images": 128,
     "r_cfg1.0_captions": 32,
     "r_cfg2.5_images": 128,
     "blind_key_images_target": 64,
-    "blind_reviewers_total": 2,
-    "blind_reviewers_complete": 2,
-    "blind_valid_judgments": 128
+    "blind_reviewers_total": 4,
+    "blind_reviewers_complete": 4,
+    "blind_valid_judgments": 256
   },
-  "verdict": "PASS",
-  "verdict_reason": "R_pass / Guard_pass / Blind_pass 全部 True",
-  "protocol_verdict": "STEP1-PASS",
+  "verdict": "FAIL",
+  "verdict_reason": "任一 False: ['Blind_pass']",
+  "protocol_verdict": "STEP1-FAIL",
   "non_formal": false,
   "execution_tier": "D1",
   "stop_reason": null,

@@ -90,11 +90,12 @@ $py = "D:\Pi\.venv\Scripts\python.exe"; cd D:\Pi
 | `dit_p2_s0/freeze_manifest.json` | 冻结 manifest（D1、non_formal=false、15 个文件 SHA256） |
 | `dit_p2_s0/_preflight/bench_D0.json` / `bench_D1.json` | D0（10.39GB、0.104 it/s，拒绝）/ D1（6.22GB、0.8 it/s，选中） |
 | `dit_p2_s0/preflight/eval_step01_align.json` | P1 对齐（mean 1.103572 vs best_val 1.10357186，<1e-6） |
-| `dit_p2_s0/train.log` / `val_loss.csv` / `model*.pt` | 50k 训练完成（15.27h，0.91 it/s，best_step=34k val=0.922285，final 50k val=0.970780） |
+| `dit_p2_s0/train.log` / `val_loss.csv` / `model*.pt` | 50k 训练完成（日历 15.309h / 日志累计 15.268h / 有效 12.904h（1.076 it/s）；best_step=34k val=0.922285，final 50k val=0.970780） |
 | `dit_p2_s0/eval_step01/` | 全量 val1500：Step1 mean=0.922285 vs base 1.092983；配对 Δ=0.170698（CI [0.1650,0.1764]） |
 | `dit_p2_s0/eval_cfg/s0_cfg_r.json` | **R@1.0=0.6582**（same 1.0619 / cross 0.6990；基线 0.1483，4.4×）、R@2.5=1.0357 |
-| `dit_p2_s0/blind/` | 盲看 sheet + 两 AI 评审：A 44/64、B 54/64（基线 0/64）→ PASS（AI-assisted 预筛） |
-| `dit_p2_s0/step1_verdict.json` | **STEP1-PASS（AI-assisted 预筛）**；正式人工盲评待复核 |
+| `dit_p2_s0/blind/` | 盲看 sheet + 4 名人工评审：111 11/64、oh 59/64、zzy 57/64、张三 1/64（基线臂 0/8/5/0）→ **FAIL**（至少一名完整评审 <50%；配对辅助 4/4 偏好 target、3 人显著，不过门） |
+| `dit_p2_s0/step1_verdict.json` | **STEP1-FAIL**（R/守卫 PASS、盲看 FAIL）；AI 预筛评分与裁决存档于 `blind_scores_AI_prescreen.bak.csv` / `step1_verdict_AI_prescreen.bak.json` |
 
 - 训练命令（逐字）：`dit_p2_s0/train_cmd.txt`；环境：4060 8GB，D1 = b32 + `--grad_checkpoint`，外推 50k ≈17.4h。
 - 协议判据：R@CFG1.0 ≥0.30 + 盲看 ≥50%（两名评审均）+ seed 守卫 ≥0.90×1.1700；唯一出口 `step1_verdict.json`。
+- 2026-11-21 用户决定按 B 路线收口：维持 `STEP1-FAIL`，不启动 Step 1R/Step 2/新训练；负结果与方法学归档见 [docs/59](../../docs/59_Step1_负结果与方法学收口.md)。
