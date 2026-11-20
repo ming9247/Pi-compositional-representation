@@ -1,0 +1,314 @@
+{
+  "description": "交互型 systematicity 任务：色×形共现相关。canonical=每色与 2 个形状共现；counter 在 train/val/test_seen 一律不出现，仅在 test_heldout 出现。",
+  "seed": 0,
+  "res": 128,
+  "shapes_per_hue": 2,
+  "prefix": "mo2_128",
+  "factor_names": [
+    "left_hue",
+    "left_shape",
+    "right_hue",
+    "right_shape",
+    "scale",
+    "orientation"
+  ],
+  "factor_sizes": [
+    10,
+    4,
+    10,
+    4,
+    1,
+    1
+  ],
+  "hue_names": [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "mint",
+    "cyan",
+    "blue",
+    "purple",
+    "magenta",
+    "pink"
+  ],
+  "shape_names": [
+    "cube",
+    "cylinder",
+    "sphere",
+    "capsule"
+  ],
+  "geometry": {
+    "mo_scale": 7,
+    "mo_orient": 7,
+    "bg_grad_amp": 0.1
+  },
+  "canonical_pairs": [
+    {
+      "hue": 0,
+      "shape": 0,
+      "color": "red",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 0,
+      "shape": 1,
+      "color": "red",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 1,
+      "shape": 1,
+      "color": "orange",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 1,
+      "shape": 2,
+      "color": "orange",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 2,
+      "shape": 2,
+      "color": "yellow",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 2,
+      "shape": 3,
+      "color": "yellow",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 3,
+      "shape": 3,
+      "color": "green",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 3,
+      "shape": 0,
+      "color": "green",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 4,
+      "shape": 0,
+      "color": "mint",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 4,
+      "shape": 1,
+      "color": "mint",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 5,
+      "shape": 1,
+      "color": "cyan",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 5,
+      "shape": 2,
+      "color": "cyan",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 6,
+      "shape": 2,
+      "color": "blue",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 6,
+      "shape": 3,
+      "color": "blue",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 7,
+      "shape": 3,
+      "color": "purple",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 7,
+      "shape": 0,
+      "color": "purple",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 8,
+      "shape": 0,
+      "color": "magenta",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 8,
+      "shape": 1,
+      "color": "magenta",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 9,
+      "shape": 1,
+      "color": "pink",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 9,
+      "shape": 2,
+      "color": "pink",
+      "shape_name": "sphere"
+    }
+  ],
+  "counter_pairs": [
+    {
+      "hue": 0,
+      "shape": 2,
+      "color": "red",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 0,
+      "shape": 3,
+      "color": "red",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 1,
+      "shape": 0,
+      "color": "orange",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 1,
+      "shape": 3,
+      "color": "orange",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 2,
+      "shape": 0,
+      "color": "yellow",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 2,
+      "shape": 1,
+      "color": "yellow",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 3,
+      "shape": 1,
+      "color": "green",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 3,
+      "shape": 2,
+      "color": "green",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 4,
+      "shape": 2,
+      "color": "mint",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 4,
+      "shape": 3,
+      "color": "mint",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 5,
+      "shape": 0,
+      "color": "cyan",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 5,
+      "shape": 3,
+      "color": "cyan",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 6,
+      "shape": 0,
+      "color": "blue",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 6,
+      "shape": 1,
+      "color": "blue",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 7,
+      "shape": 1,
+      "color": "purple",
+      "shape_name": "cylinder"
+    },
+    {
+      "hue": 7,
+      "shape": 2,
+      "color": "purple",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 8,
+      "shape": 2,
+      "color": "magenta",
+      "shape_name": "sphere"
+    },
+    {
+      "hue": 8,
+      "shape": 3,
+      "color": "magenta",
+      "shape_name": "capsule"
+    },
+    {
+      "hue": 9,
+      "shape": 0,
+      "color": "pink",
+      "shape_name": "cube"
+    },
+    {
+      "hue": 9,
+      "shape": 3,
+      "color": "pink",
+      "shape_name": "capsule"
+    }
+  ],
+  "n_canonical": 20,
+  "n_counter": 20,
+  "n_scenes_unique": 400,
+  "sizes": {
+    "train": 600,
+    "val": 80,
+    "test_seen": 40,
+    "test_heldout": 40
+  },
+  "coverage": {
+    "train_has_only_canonical": true,
+    "n_canonical_covered_train": 20,
+    "n_counter_in_train": 0,
+    "left_hue_covered": 10,
+    "left_shape_covered": 4,
+    "right_hue_covered": 10,
+    "right_shape_covered": 4
+  },
+  "files": {
+    "train": "mo2_128_train",
+    "val": "mo2_128_val",
+    "test_seen": "mo2_128_test_seen",
+    "test_heldout": "mo2_128_test_heldout"
+  }
+}

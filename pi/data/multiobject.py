@@ -427,12 +427,15 @@ def build_multiobject_split(heldout_pairs=None, n_train: int = 1024, n_val: int 
 # --------------------------------------------------------------------------
 # Oracle judge：用同一渲染器生成候选参考图，做物体区域近邻判级
 # --------------------------------------------------------------------------
-def _lr_boxes(res: int, cy_norm: float = MO_CY, half_y: int = BOX_HALF_Y):
+def _lr_boxes(res: int, cy_norm: float = MO_CY, half_y: int | None = None):
     """左右物体的判级框：在画面中线 x=res/2 处切开，上下以 cy 为中心 ±half_y。
 
     左右框**互不重叠**（左 x∈[0,res/2)，右 x∈[res/2,res)），且覆盖 scale7 下两个物体
-    的全部水平/垂直跨度。返回 (left_box, right_box)，每个 = (y0,y1,x0,x1)。
+    的全部水平/垂直跨度。half_y 默认按 64² 的 21px 等比缩放到目标分辨率。
+    返回 (left_box, right_box)，每个 = (y0,y1,x0,x1)。
     """
+    if half_y is None:
+        half_y = max(8, int(round(BOX_HALF_Y * res / 64.0)))
     mid = res // 2
     cy = cy_norm * res
     y0 = max(0, int(round(cy - half_y)))

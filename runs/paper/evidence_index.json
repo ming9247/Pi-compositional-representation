@@ -1,0 +1,202 @@
+{
+  "schema_version": "paper_evidence_index_v1",
+  "generated_utc": "2026-11-21T00:00:00Z",
+  "note": "Paper/technical-report evidence pack. Paths relative to D:\\Pi. Every headline number in docs/61 should map to an entry here.",
+  "headline_results": {
+    "mo2_G2": {
+      "pi_B0_mean": 0.615,
+      "B2_64_mean": 0.1365,
+      "B2_32f_mean": 0.0485,
+      "T_VAE_mean": 0.329,
+      "T_1D_mean": 0.284,
+      "n_seeds_per_arm": 5,
+      "source": "runs/p3/final_stats.json"
+    },
+    "step1": {
+      "R_cfg1.0": 0.6582018491511935,
+      "R_ci95": [0.609154726042304, 0.7070198483671403],
+      "guard_ratio": 0.9076186734386998,
+      "blind_pass": false,
+      "verdict": "FAIL",
+      "protocol_verdict": "STEP1-FAIL",
+      "source": "runs/genfloor/dit_p2_s0/step1_verdict.json"
+    }
+  },
+  "files": [
+    {
+      "id": "E1",
+      "path": "runs/p3/final_stats.json",
+      "bytes": 3053,
+      "sha256": "4A58AE70607A4983F30C781B929CCBCD47F80863A4D873FB6BE309F33A5D1266",
+      "role": "mo2 5-seed final statistics (per-run G2, means, ranges, Welch tests)"
+    },
+    {
+      "id": "E1-fig",
+      "path": "runs/p3/final_summary.png",
+      "bytes": 36048,
+      "sha256": "86F8AE9429868F73E4FB45F9AD34700BFDF3E7C4E6C7E8B006B3A66AB110949A",
+      "role": "mo2 final summary figure"
+    },
+    {
+      "id": "E2",
+      "path": "runs/p2/b2_ae_check.json",
+      "bytes": 242,
+      "sha256": "703481601038CFE36EF8DF1231FB171C2CA73902DA4DA973280C4AA0248D155F",
+      "role": "T-Patch 64-token AE counter-shape roundtrip"
+    },
+    {
+      "id": "E2b",
+      "path": "runs/p2/b2t32_ae_check.json",
+      "bytes": 272,
+      "sha256": "87186E2C06F3799C74B65B26D195A462BD9AEEBC37CA6BF4BD61424873E1AEAA",
+      "role": "clean 32-token AE counter-shape roundtrip = 1.00"
+    },
+    {
+      "id": "E2c",
+      "path": "runs/p2/b2_64_eval/summary.json",
+      "bytes": 47645,
+      "sha256": "E3223C3B3403B56849679417CD3D44AA51A134EF11B63FDAB01B03C8EA3012C7",
+      "role": "T-Patch 64 eval summary"
+    },
+    {
+      "id": "E2d",
+      "path": "runs/p2/b2_32f_eval/summary.json",
+      "bytes": 47704,
+      "sha256": "C37784629B482698E2419FA6B5C98F136B4EE55F03614468AB2262E7B84487D7",
+      "role": "clean 32-token AE eval summary"
+    },
+    {
+      "id": "E2e",
+      "path": "runs/p2/tvae_eval/summary.json",
+      "bytes": 47619,
+      "sha256": "7278D2D4979265AD28BFCCA14D2A37327D57E85D6CF0594B293DF07CAD2EDD0F",
+      "role": "T-VAE eval summary"
+    },
+    {
+      "id": "E2f",
+      "path": "runs/p2/t1d_eval/summary.json",
+      "bytes": 47603,
+      "sha256": "0407CDAE921A0FB074C0AEE52898BAAB5EA13AF0E029F3AD61012F858A4839B3",
+      "role": "T-1D eval summary"
+    },
+    {
+      "id": "E3",
+      "path": "runs/p2/advantage_stats.json",
+      "bytes": 1167,
+      "sha256": "7CF2BD82FFFCEE22BEFAE742F68CFD23326C28FF819146CFD0E662338B43BCF1",
+      "role": "advantage statistics for early 2-seed comparison (historical)"
+    },
+    {
+      "id": "E4",
+      "path": "runs/genfloor/dit_p2_s0/status.json",
+      "bytes": 2431,
+      "sha256": "8187A0151B754406FA6BDA6097B9C571936126AD778989FF04807050824D5762",
+      "role": "Step 1 training status and wall-clock accounting"
+    },
+    {
+      "id": "E4b",
+      "path": "runs/genfloor/dit_p2_s0/val_loss.csv",
+      "bytes": 806,
+      "sha256": "0F11B6944D0BA2CE31CBDADF329A6C16A10957C4909E7CB390384D72A8EE2BB2",
+      "role": "Step 1 val-loss curve"
+    },
+    {
+      "id": "E5",
+      "path": "runs/genfloor/dit_p2_s0/step1_verdict.json",
+      "bytes": 8349,
+      "sha256": "35976BC00B0EC289107B382232857DFFB665B6827A85CBD2AFD72B1ABEE0B572",
+      "role": "Step 1 unique verdict: R/guard/blind"
+    },
+    {
+      "id": "E5b",
+      "path": "runs/genfloor/dit_p2_s0/eval_cfg/s0_cfg_r.json",
+      "bytes": 1340,
+      "sha256": "1124494E6FE74A7BC771A014D119E8F36DD809C5DA9E3B2EE2A25F74B8E00DB4",
+      "role": "Step 1 CFG R computation"
+    },
+    {
+      "id": "E5c",
+      "path": "runs/genfloor/dit_p2_s0/eval_step01/val1500_vs_base.json",
+      "bytes": 447701,
+      "sha256": "261C95C81BFB1DFA36E94A55BAB2D6B4097225A932F7CF1331A1174429A9AE8C",
+      "role": "Step 1 val1500 comparison"
+    },
+    {
+      "id": "E6",
+      "path": "runs/genfloor/dit_p2_s0/blind/blind_scores_human.csv",
+      "bytes": 8490,
+      "sha256": "DACE1975E59A72ABB241BCE042D1E68D854F5619C077363A6966FD2E2ED53F5F",
+      "role": "4 human reviewers, 512 judgments"
+    },
+    {
+      "id": "E6b",
+      "path": "runs/genfloor/dit_p2_s0/blind/blind_sheet.png",
+      "bytes": 6257563,
+      "sha256": "2007463F38CDD3AF31848BBAD71553AA32096E8CD91F6B1552B84FEFD6AE5A82",
+      "role": "frozen blind sheet"
+    },
+    {
+      "id": "E6c",
+      "path": "runs/genfloor/dit_p2_s0/blind/blind_key.csv",
+      "bytes": 17256,
+      "sha256": "296209C3FE2D6A8A5084D2E72838B1A347E1946AD9DD6DF9C9153A47C4009B6D",
+      "role": "frozen blind key"
+    },
+    {
+      "id": "E7",
+      "path": "runs/genfloor/dit_p2_s0/blind/review_audit.json",
+      "bytes": 6298,
+      "sha256": "38EB714FA54D64E4CB2A1A24D2FA9279B7C1E9FFB4B828A3DE5216F9978FE801",
+      "role": "reviewer audit + user visual review"
+    },
+    {
+      "id": "E8",
+      "path": "runs/genfloor/dit_p2_s0/blind/paired_analysis.json",
+      "bytes": 1475,
+      "sha256": "8B91D911A7B83666B7BD6F6797102C1ABEC3BC7E55DC85B76AC03B7391F29C56",
+      "role": "paired auxiliary analysis (non-gating)"
+    },
+    {
+      "id": "E9",
+      "path": "runs/genfloor/dit_p2_s0/step1r/archive_manifest.json",
+      "bytes": 1671,
+      "sha256": "05B6F12E947C53579E07AF1A9365F68994BF77A2E39204003FDFA437037649B0",
+      "role": "SHA256 archive for original Step 1 evidence"
+    },
+    {
+      "id": "E10",
+      "path": "runs/genfloor/dit_p2_s0/deviation_log.md",
+      "bytes": 7088,
+      "sha256": "FDD97939265C1AE8766892CDA8F7B2806D4BD31F2734B8558549FDD0AB840D4E",
+      "role": "D1-D5 deviations"
+    },
+    {
+      "id": "E11",
+      "path": "docs/27_π组合优势_证据节.md",
+      "bytes": 18689,
+      "sha256": "912EDE9D471315400D96FF74D14814B33301726513C24DA377F272E25543BEB5",
+      "role": "mo2 formal evidence write-up"
+    },
+    {
+      "id": "E12",
+      "path": "docs/43_架构下一步路线图.md",
+      "bytes": 47467,
+      "sha256": "C5D174FCD13FDC295452B102BA6F0527327434C07D9671ECD532F3E9FD3A2371",
+      "role": "dedup / true holdout / memorization control evidence"
+    },
+    {
+      "id": "E13",
+      "path": "docs/56_Step1_patch2_DiT_结果.md",
+      "bytes": 11162,
+      "sha256": "455F14106DFD65EB065C661007972110D11F981FBAB169D8B9E0B61DDEEF22A2",
+      "role": "Step 1 result document"
+    },
+    {
+      "id": "E14",
+      "path": "docs/59_Step1_负结果与方法学收口.md",
+      "bytes": 11588,
+      "sha256": "8D9437858A3C7CBB6C52758BC9FE75B489E77C3FD1A69875A39B8CE7D625678B",
+      "role": "negative-result closeout"
+    }
+  ]
+}

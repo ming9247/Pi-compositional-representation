@@ -37,6 +37,7 @@ def main():
     ap.add_argument("--width", type=int, default=64)
     ap.add_argument("--grid_h", type=int, default=8)
     ap.add_argument("--grid_w", type=int, default=8)
+    ap.add_argument("--res", type=int, default=64, help="输入图像分辨率（64/128/256）")
     ap.add_argument("--grad_w", type=float, default=0.5)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
@@ -50,7 +51,7 @@ def main():
     xva = load_imgs(args.prep, args.prefix, "val")
     print(f"train {tuple(xtr.shape)} val {tuple(xva.shape)}")
 
-    cfg = PatchAEConfig(latent_ch=args.latent_ch, width=args.width,
+    cfg = PatchAEConfig(image_size=args.res, latent_ch=args.latent_ch, width=args.width,
                         grid_h=args.grid_h, grid_w=args.grid_w)
     model = PatchAE(cfg).to(dev)
     nparam = sum(p.numel() for p in model.parameters()) / 1e6

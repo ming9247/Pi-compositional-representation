@@ -33,6 +33,15 @@ def _gn(c: int) -> nn.GroupNorm:
     return nn.GroupNorm(g, c)
 
 
+def _downsample_steps(image_size: int, latent_size: int = 8) -> int:
+    if image_size < latent_size or image_size % latent_size != 0:
+        raise ValueError(f"image_size={image_size} 不能被 latent_size={latent_size} 整除")
+    ratio = image_size // latent_size
+    if ratio & (ratio - 1):
+        raise ValueError(f"image_size/latent_size={ratio} 必须是 2 的幂")
+    return int(ratio.bit_length() - 1)
+
+
 class TVAE(nn.Module):
     def __init__(self, cfg: TVAEConfig):
         super().__init__()
@@ -41,21 +50,38 @@ class TVAE(nn.Module):
         self.gw = int(cfg.grid_w)
         w = int(cfg.width)
         c = int(cfg.latent_ch)
+        if (self.gh, self.gw) != (8, 8):
+            raise ValueError("TVAE 目前只支持 8x8 latent grid")
 
-        self.enc = nn.Sequential(
-            nn.Conv2d(cfg.in_ch, w, 4, 2, 1), _gn(w), nn.SiLU(),        # 64->32
-            nn.Conv2d(w, w * 2, 4, 2, 1), _gn(w * 2), nn.SiLU(),        # 32->16
-            nn.Conv2d(w * 2, w * 4, 4, 2, 1), _gn(w * 4), nn.SiLU(),    # 16->8
-        )
-        self.head_mu = nn.Conv2d(w * 4, c, 3, 1, 1)
-        self.head_logvar = nn.Conv2d(w * 4, c, 3, 1, 1)
+        if cfg.image_size == 64:
+            enc = [
+                nn.Conv2d(cfg.in_ch, w, 4, 2, 1), _gn(w), nn.SiLU(),        # 64->32
+                nn.Conv2d(w, w * 2, 4, 2, 1), _gn(w * 2), nn.SiLU(),        # 32->16
+                nn.Conv2d(w * 2, w * 4, 4, 2, 1), _gn(w * 4), nn.SiLU(),    # 16->8
+            ]
+            cur = w * 4
+            dec_channels = [w * 4, w * 2, w]
+        else:
+            n_down = _downsample_steps(cfg.image_size, 8)
+            enc = []
+            prev = cfg.in_ch
+            for i in range(n_down):
+                out = min(w * (2 ** i), w * 4)
+                enc += [nn.Conv2d(prev, out, 4, 2, 1), _gn(out), nn.SiLU()]
+                prev = out
+            cur = prev
+            dec_channels = [w * 4, w * 2] + [w] * max(1, n_down - 2)
+        self.enc = nn.Sequential(*enc)
+        self.head_mu = nn.Conv2d(cur, c, 3, 1, 1)
+        self.head_logvar = nn.Conv2d(cur, c, 3, 1, 1)
 
-        self.dec = nn.Sequential(
-            nn.ConvTranspose2d(c, w * 4, 4, 2, 1), _gn(w * 4), nn.SiLU(),   # 8->16
-            nn.ConvTranspose2d(w * 4, w * 2, 4, 2, 1), _gn(w * 2), nn.SiLU(),  # 16->32
-            nn.ConvTranspose2d(w * 2, w, 4, 2, 1), _gn(w), nn.SiLU(),        # 32->64
-            nn.Conv2d(w, cfg.in_ch, 3, 1, 1),
-        )
+        dec = []
+        cur = c
+        for outc in dec_channels:
+            dec += [nn.ConvTranspose2d(cur, outc, 4, 2, 1), _gn(outc), nn.SiLU()]
+            cur = outc
+        dec += [nn.Conv2d(cur, cfg.in_ch, 3, 1, 1)]
+        self.dec = nn.Sequential(*dec)
 
     @property
     def n_tokens(self) -> int:
