@@ -1,0 +1,53 @@
+{
+  "schema_version": "step1r_archive_manifest_v1",
+  "created_local": "2026-11-21T01:33:36+08:00",
+  "role": "只读归档清单：为 Step 1R/外部审计记录原始证据 SHA256；不修改任何原文件",
+  "run_dir": "runs/genfloor/dit_p2_s0",
+  "files": [
+    {
+      "path": "step1_verdict.json",
+      "sha256": "35976bc00b0ec289107b382232857dffb665b6827a85cbd2afd72b1abee0b572",
+      "bytes": 8349
+    },
+    {
+      "path": "blind/blind_scores_human.csv",
+      "sha256": "dace1975e59a72abb241bce042d1e68d854f5619c077363a6966fd2e2ed53f5f",
+      "bytes": 8490
+    },
+    {
+      "path": "blind/blind_scores.csv",
+      "sha256": "dace1975e59a72abb241bce042d1e68d854f5619c077363a6966fd2e2ed53f5f",
+      "bytes": 8490
+    },
+    {
+      "path": "blind/blind_sheet.png",
+      "sha256": "2007463f38cdd3af31848bbad71553aa32096e8cd91f6b1552b84fefd6ae5a82",
+      "bytes": 6257563
+    },
+    {
+      "path": "blind/blind_key.csv",
+      "sha256": "296209c3fe2d6a8a5084d2e72838b1a347e1946ad9dd6df9c9153a47c4009b6d",
+      "bytes": 17256
+    },
+    {
+      "path": "blind/paired_analysis.json",
+      "sha256": "8b91d911a7b83666b7bd6f6797102c1abec3bc7e55dc85b76ac03b7391f29c56",
+      "bytes": 1475
+    },
+    {
+      "path": "blind/review_audit.json",
+      "sha256": "38eb714fa54d64e4cb2a1a24d2fa9279b7c1e9ffb4b828a3de5216f9978fe801",
+      "bytes": 6298
+    },
+    {
+      "path": "status.json",
+      "sha256": "8187a0151b754406fa6bda6097b9c571936126ad778989ff04807050824d5762",
+      "bytes": 2431
+    },
+    {
+      "path": "deviation_log.md",
+      "sha256": "fdd97939265c1ae8766892cda8f7b2806d4bd31f2734b8558549fdd0ab840d4e",
+      "bytes": 7088
+    }
+  ]
+}

@@ -423,6 +423,26 @@ def read_verdict(run_dir: str):
     return d, None
 
 
+def read_paired(run_dir: str):
+    """读取同评审内横向配对辅助分析（非过门判据）；缺失则返回 None。"""
+    rel = "blind/paired_analysis.json"
+    p = os.path.join(run_dir, rel)
+    if not os.path.isfile(p):
+        return None
+    d = _load_json(p)
+    return d if isinstance(d, dict) else None
+
+
+def read_review_audit(run_dir: str):
+    """读取盲评只读审计（含用户目视复核补充）；缺失则返回 None。"""
+    rel = "blind/review_audit.json"
+    p = os.path.join(run_dir, rel)
+    if not os.path.isfile(p):
+        return None
+    d = _load_json(p)
+    return d if isinstance(d, dict) else None
+
+
 # ---------------------------------------------------------------------------
 # report body
 # ---------------------------------------------------------------------------
@@ -468,6 +488,8 @@ def build_report(run_dir: str, protocol_path: str, target_arm: str = "") -> tupl
     verdict, verdict_pending = read_verdict(run_dir)
     if verdict_pending:
         pending_all.append(verdict_pending)
+    paired = read_paired(run_dir)
+    review_audit = read_review_audit(run_dir)
 
     # ---- header ----
     generated = _dt.datetime.now().astimezone().isoformat(timespec="seconds")
@@ -501,16 +523,25 @@ def build_report(run_dir: str, protocol_path: str, target_arm: str = "") -> tupl
                 end = status[key]
                 break
     wall_h = None
+    wall_sec_raw = None
     if isinstance(status, dict):
         for key in ("wall_sec_total", "wall_sec", "train_wall_sec"):
             if status.get(key) is not None:
                 try:
-                    wall_h = float(status[key]) / 3600.0
+                    wall_sec_raw = float(status[key])
+                    wall_h = wall_sec_raw / 3600.0
                 except (TypeError, ValueError):
                     pass
                 break
     if wall_h is None:
         wall_h = _hours_between(start, end)
+    wall_sec_calendar = status.get("wall_sec_calendar") if isinstance(status, dict) else None
+    if wall_sec_calendar is None and isinstance(status, dict):
+        try:
+            wall_sec_calendar = (_dt.datetime.fromisoformat(str(end)) - _dt.datetime.fromisoformat(str(start))).total_seconds()
+        except (TypeError, ValueError):
+            wall_sec_calendar = None
+    wall_h_calendar = (float(wall_sec_calendar) / 3600.0) if wall_sec_calendar is not None else wall_h
     progress = status.get("progress", {}) if isinstance(status, dict) and isinstance(status.get("progress"), dict) else {}
     steps_status = progress.get("step")
     total_steps = progress.get("total")
@@ -522,6 +553,36 @@ def build_report(run_dir: str, protocol_path: str, target_arm: str = "") -> tupl
         if observed_steps is None or last_val_step > int(observed_steps):
             observed_steps = last_val_step
     status_name = (status or {}).get("status") if isinstance(status, dict) else None
+    it_s_calendar = status.get("it_per_s_calendar") if isinstance(status, dict) else None
+    if it_s_calendar is None and wall_sec_calendar and observed_steps:
+        try:
+            it_s_calendar = float(observed_steps) / float(wall_sec_calendar)
+        except (TypeError, ValueError, ZeroDivisionError):
+            it_s_calendar = None
+
+    # 睡眠/停顿口径（可选字段；旧 status.json 缺失时静默降级）
+    sleep_info = status.get("sleep") if isinstance(status, dict) and isinstance(status.get("sleep"), dict) else {}
+    pause_sec = sleep_info.get("pause_sec")
+    if pause_sec is None and isinstance(status, dict):
+        pause_sec = status.get("pause_sec")
+    wall_sec_active = status.get("wall_sec_active") if isinstance(status, dict) else None
+    if wall_sec_active is None and wall_sec_raw is not None and pause_sec is not None:
+        try:
+            wall_sec_active = wall_sec_raw - float(pause_sec)
+        except (TypeError, ValueError):
+            wall_sec_active = None
+    it_s_active = status.get("it_per_s_active") if isinstance(status, dict) else None
+    if it_s_active is None and wall_sec_active and observed_steps:
+        try:
+            it_s_active = float(observed_steps) / float(wall_sec_active)
+        except (TypeError, ValueError, ZeroDivisionError):
+            it_s_active = None
+    pause_hours = None
+    if pause_sec is not None:
+        try:
+            pause_hours = float(pause_sec) / 3600.0
+        except (TypeError, ValueError):
+            pause_hours = None
 
     peak_alloc = None
     peak_reserved = None
@@ -541,9 +602,23 @@ def build_report(run_dir: str, protocol_path: str, target_arm: str = "") -> tupl
     if status_name in ("running", "in_progress"):
         end_display = f"PENDING（训练尚未结束：{status_rel} status={status_name}）"
         wall_display = f"PENDING（训练尚未结束：{status_rel} status={status_name}）"
+        calendar_wall_display = wall_display
+        active_wall_display = wall_display
+        sleep_window_display = wall_display
     else:
         end_display = _fmt_iso(end)
-        wall_display = f"{wall_h:.3f} h" if wall_h is not None else f"PENDING（字段缺失：{status_rel}:finished_utc）"
+        wall_display = (f"{wall_h:.3f} h（{int(wall_sec_raw)} s）" if wall_h is not None and wall_sec_raw is not None
+                        else (f"{wall_h:.3f} h" if wall_h is not None else f"PENDING（字段缺失：{status_rel}:finished_utc）"))
+        calendar_wall_display = (f"{wall_h_calendar:.3f} h（{int(wall_sec_calendar)} s）"
+                                 if wall_h_calendar is not None and wall_sec_calendar is not None
+                                 else f"PENDING（字段缺失：{status_rel}:wall_sec_calendar）")
+        active_wall_display = (f"{wall_sec_active / 3600.0:.3f} h（{int(wall_sec_active)} s）" if wall_sec_active is not None
+                               else f"PENDING（字段缺失：{status_rel}:sleep/wall_sec_active）")
+        if sleep_info.get("start_local") and sleep_info.get("end_local") and pause_hours is not None:
+            sleep_window_display = (f"{sleep_info['start_local']} → {sleep_info['end_local']}"
+                                    f"（{pause_hours:.3f} h / {int(pause_sec)} s）")
+        else:
+            sleep_window_display = f"PENDING（字段缺失：{status_rel}:sleep）"
 
     exec_rows = [
         ["执行档位", tier or f"PENDING（字段缺失：{freeze_rel}:execution_tier）", "freeze_manifest.json / status.json"],
@@ -555,8 +630,13 @@ def build_report(run_dir: str, protocol_path: str, target_arm: str = "") -> tupl
         ["训练结束 (UTC)", end_display, status_rel],
         ["实际步数（截至生成）", _fmt_int(observed_steps), status_rel + " progress.step / val_loss.csv 末点"],
         ["计划步数", _fmt_int(total_steps), status_rel + " progress.total"],
-        ["墙钟", wall_display, status_rel],
-        ["平均 it/s（status）", _fmt_num(it_s, 3), status_rel + " progress.it_per_s"],
+        ["墙钟（日历，含睡眠）", calendar_wall_display, status_rel + ":wall_sec_calendar"],
+        ["训练日志累计（含睡眠，非日历）", wall_display, status_rel + ":wall_sec"],
+        ["睡眠停顿（本地）", sleep_window_display, status_rel + ":sleep / Windows Kernel-Power 506/507"],
+        ["有效训练墙钟（剔除睡眠）", active_wall_display, status_rel + ":wall_sec_active"],
+        ["平均 it/s（日历，含睡眠）", _fmt_num(it_s_calendar, 3), status_rel + ":it_per_s_calendar"],
+        ["平均 it/s（训练日志累计，含睡眠）", _fmt_num(it_s, 3), status_rel + " progress.it_per_s"],
+        ["平均 it/s（有效训练，剔除睡眠）", _fmt_num(it_s_active, 3), status_rel + ":it_per_s_active"],
         ["preflight it/s（参考）", _fmt_num(preflight_it, 3), freeze_rel + " preflight"],
         ["preflight 50k 估算（参考）", f"{_fmt_num(preflight_est, 2)} h" if preflight_est is not None else "PENDING", freeze_rel + " preflight"],
         ["峰值显存 allocated", f"{_fmt_num(peak_alloc, 2)} GB" if peak_alloc is not None else "PENDING", "status.json / freeze_manifest.preflight"],
@@ -565,6 +645,16 @@ def build_report(run_dir: str, protocol_path: str, target_arm: str = "") -> tupl
     ]
     out.append(_table(["项", "值", "来源"], exec_rows))
     out.append("")
+    if sleep_info:
+        note_original = status.get("note_original") if isinstance(status, dict) else None
+        old_note_display = f"（原记录：`{note_original}`）" if note_original else ""
+        out.append("- **口径更正（2026-11-21）**：`status.json:note` 曾把睡眠记为 “~03:44–10:02”（约 6.3 h），为记录错误"
+                   + old_note_display
+                   + "。Windows Kernel-Power 事件显示实际睡眠为 **2026-11-19 07:39:08 → 10:01:00（2h21m52s = 8,512 s = 2.364 h）**；"
+                   + "`train.log` step 21000（elapsed 25,930 s = 本地 07:20:24）→ step 22000（elapsed 35,727 s = 本地 10:03:41）的 9,797 s gap 可精确拆为 1,124 s 睡前计算 + 8,512 s 睡眠 + 161 s 醒后计算。"
+                   + "日历墙钟（`ended_utc − started_utc`）= 55,113 s = **15.309 h / 0.907 it/s**；`train.log` 累计（含睡眠）= 54,966 s = 15.268 h / 0.910 it/s；有效训练（54,966 − 8,512）= 46,454 s = **12.904 h / 1.076 it/s**。"
+                   + "此项**不影响任何过门数字或 verdict**；详见 `deviation_log.md` D3。")
+        out.append("")
     cmd = (freeze or {}).get("command") if isinstance(freeze, dict) else None
     out.append("**冻结启动命令**")
     out.append("")
@@ -679,6 +769,37 @@ def build_report(run_dir: str, protocol_path: str, target_arm: str = "") -> tupl
         out.append(f"- 盲看判定：**PENDING**（{blind.get('reason', 'blind_scores 无有效评审行')}）")
     sheet = os.path.join(run_dir, "blind", "blind_sheet.png")
     out.append(f"- sheet：`{_rel(sheet)}` {'存在' if os.path.isfile(sheet) else 'PENDING（文件缺失：blind/blind_sheet.png）'}")
+    # ---- 3b 同评审内横向配对（辅助，不过门；不改变 §5 的绝对分裁决）----
+    if paired and isinstance(paired.get("reviewers"), dict) and paired.get("reviewers"):
+        out.append("")
+        out.append("- **辅助分析（同一评审内横向配对，不过门）**：同一评审对同一 `caption × seed` 的 dit 与 base 配对比较，评审个人严格度在配对内抵消；"
+                   "**本分析不改变 §5 的绝对分裁决**（docs/55 §5.2）。")
+        prows = []
+        for rev in sorted(paired["reviewers"]):
+            v = paired["reviewers"][rev] if isinstance(paired["reviewers"][rev], dict) else {}
+            pp = v.get("mcnemar_exact_p_two_sided")
+            pstr = ("<0.0001" if pp is not None and float(pp) < 0.0001 else _fmt_num(pp, 4))
+            prows.append([
+                rev,
+                f"{_fmt_int(v.get('target_recognizable'))}/{_fmt_int(v.get('n'))}",
+                f"{_fmt_int(v.get('base_recognizable'))}/{_fmt_int(v.get('n'))}",
+                f"{v.get('diff_pp', 0):+.2f}pp" if v.get("diff_pp") is not None else "PENDING",
+                _fmt_int(v.get("target_wins")),
+                _fmt_int(v.get("base_wins")),
+                pstr,
+            ])
+        out.append(_table(["reviewer", "目标 k/n", "基线 k/n", "差", "目标胜", "基线胜", "McNemar 精确 p"], prows))
+        out.append(f"- 配对数：{_fmt_int(paired.get('n_pairs'))}；全部评审在配对内更偏好目标臂：{_fmt_bool(paired.get('all_reviewers_prefer_target'))}"
+                   f"（来源：`blind/paired_analysis.json`，脚本 `scripts/step1_blind_paired_analysis.py`）。")
+        out.append("- 解读：绝对分较低的评审（如 111、张三）在配对内仍给目标臂更高分，说明其低分更多来自个人严格的"
+                   "可辨认标尺，而非认为目标臂劣于基线；但该分析**不能替代** §5.2 的绝对可辨认硬门。")
+    if isinstance(review_audit, dict):
+        uv = review_audit.get("user_visual_review_2026_11_21")
+        if isinstance(uv, dict):
+            indep = uv.get("reviewer_independence") or ""
+            concl = uv.get("conclusion") or ""
+            out.append("- **用户目视复核（2026-11-21，辅助，不过门）**：" + (indep + "；" if indep else "") + concl
+                       + "（详见 `blind/review_audit.json`）")
     out.append("")
 
     # ---- 4 val-flow ----
@@ -764,6 +885,8 @@ def build_report(run_dir: str, protocol_path: str, target_arm: str = "") -> tupl
         "blind/blind_key.csv",
         "blind/blind_scores.csv",
         "blind/blind_sheet.png",
+        "blind/paired_analysis.json",
+        "blind/review_audit.json",
         "step1_verdict.json",
         "deviation_log.md",
     ]

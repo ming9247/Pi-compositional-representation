@@ -1,0 +1,770 @@
+[
+  {
+    "index": 0,
+    "file": "dit_c0_s0_0.png",
+    "caption": "A man sitting in a bar, holding a drink with a bird perched on his shoulder.",
+    "seed": 0
+  },
+  {
+    "index": 1,
+    "file": "dit_c0_s1_0.png",
+    "caption": "A man sitting in a bar, holding a drink with a bird perched on his shoulder.",
+    "seed": 1
+  },
+  {
+    "index": 2,
+    "file": "dit_c0_s2_0.png",
+    "caption": "A man sitting in a bar, holding a drink with a bird perched on his shoulder.",
+    "seed": 2
+  },
+  {
+    "index": 3,
+    "file": "dit_c0_s3_0.png",
+    "caption": "A man sitting in a bar, holding a drink with a bird perched on his shoulder.",
+    "seed": 3
+  },
+  {
+    "index": 4,
+    "file": "dit_c1_s0_0.png",
+    "caption": "A warrior holding a curved sword with intricate tattoos on his body.",
+    "seed": 0
+  },
+  {
+    "index": 5,
+    "file": "dit_c1_s1_0.png",
+    "caption": "A warrior holding a curved sword with intricate tattoos on his body.",
+    "seed": 1
+  },
+  {
+    "index": 6,
+    "file": "dit_c1_s2_0.png",
+    "caption": "A warrior holding a curved sword with intricate tattoos on his body.",
+    "seed": 2
+  },
+  {
+    "index": 7,
+    "file": "dit_c1_s3_0.png",
+    "caption": "A warrior holding a curved sword with intricate tattoos on his body.",
+    "seed": 3
+  },
+  {
+    "index": 8,
+    "file": "dit_c2_s0_0.png",
+    "caption": "A person enveloped in colorful wires, exuding a high-tech vibe.",
+    "seed": 0
+  },
+  {
+    "index": 9,
+    "file": "dit_c2_s1_0.png",
+    "caption": "A person enveloped in colorful wires, exuding a high-tech vibe.",
+    "seed": 1
+  },
+  {
+    "index": 10,
+    "file": "dit_c2_s2_0.png",
+    "caption": "A person enveloped in colorful wires, exuding a high-tech vibe.",
+    "seed": 2
+  },
+  {
+    "index": 11,
+    "file": "dit_c2_s3_0.png",
+    "caption": "A person enveloped in colorful wires, exuding a high-tech vibe.",
+    "seed": 3
+  },
+  {
+    "index": 12,
+    "file": "dit_c3_s0_0.png",
+    "caption": "A half-human, half-mechanical being with a mystical halo in the background.",
+    "seed": 0
+  },
+  {
+    "index": 13,
+    "file": "dit_c3_s1_0.png",
+    "caption": "A half-human, half-mechanical being with a mystical halo in the background.",
+    "seed": 1
+  },
+  {
+    "index": 14,
+    "file": "dit_c3_s2_0.png",
+    "caption": "A half-human, half-mechanical being with a mystical halo in the background.",
+    "seed": 2
+  },
+  {
+    "index": 15,
+    "file": "dit_c3_s3_0.png",
+    "caption": "A half-human, half-mechanical being with a mystical halo in the background.",
+    "seed": 3
+  },
+  {
+    "index": 16,
+    "file": "dit_c4_s0_0.png",
+    "caption": "A colorful peacock stands on a synthesizer, with its tail connected to wires.",
+    "seed": 0
+  },
+  {
+    "index": 17,
+    "file": "dit_c4_s1_0.png",
+    "caption": "A colorful peacock stands on a synthesizer, with its tail connected to wires.",
+    "seed": 1
+  },
+  {
+    "index": 18,
+    "file": "dit_c4_s2_0.png",
+    "caption": "A colorful peacock stands on a synthesizer, with its tail connected to wires.",
+    "seed": 2
+  },
+  {
+    "index": 19,
+    "file": "dit_c4_s3_0.png",
+    "caption": "A colorful peacock stands on a synthesizer, with its tail connected to wires.",
+    "seed": 3
+  },
+  {
+    "index": 20,
+    "file": "dit_c5_s0_0.png",
+    "caption": "A robot in high-tech armor stands in a mining environment.",
+    "seed": 0
+  },
+  {
+    "index": 21,
+    "file": "dit_c5_s1_0.png",
+    "caption": "A robot in high-tech armor stands in a mining environment.",
+    "seed": 1
+  },
+  {
+    "index": 22,
+    "file": "dit_c5_s2_0.png",
+    "caption": "A robot in high-tech armor stands in a mining environment.",
+    "seed": 2
+  },
+  {
+    "index": 23,
+    "file": "dit_c5_s3_0.png",
+    "caption": "A robot in high-tech armor stands in a mining environment.",
+    "seed": 3
+  },
+  {
+    "index": 24,
+    "file": "dit_c6_s0_0.png",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "seed": 0
+  },
+  {
+    "index": 25,
+    "file": "dit_c6_s1_0.png",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "seed": 1
+  },
+  {
+    "index": 26,
+    "file": "dit_c6_s2_0.png",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "seed": 2
+  },
+  {
+    "index": 27,
+    "file": "dit_c6_s3_0.png",
+    "caption": "A scale with a woman on one side and a stack of money on the other.",
+    "seed": 3
+  },
+  {
+    "index": 28,
+    "file": "dit_c7_s0_0.png",
+    "caption": "A vibrant mandala pattern, full of mystery and harmony.",
+    "seed": 0
+  },
+  {
+    "index": 29,
+    "file": "dit_c7_s1_0.png",
+    "caption": "A vibrant mandala pattern, full of mystery and harmony.",
+    "seed": 1
+  },
+  {
+    "index": 30,
+    "file": "dit_c7_s2_0.png",
+    "caption": "A vibrant mandala pattern, full of mystery and harmony.",
+    "seed": 2
+  },
+  {
+    "index": 31,
+    "file": "dit_c7_s3_0.png",
+    "caption": "A vibrant mandala pattern, full of mystery and harmony.",
+    "seed": 3
+  },
+  {
+    "index": 32,
+    "file": "dit_c8_s0_0.png",
+    "caption": "A girl is eating ice cream with a blurred background.",
+    "seed": 0
+  },
+  {
+    "index": 33,
+    "file": "dit_c8_s1_0.png",
+    "caption": "A girl is eating ice cream with a blurred background.",
+    "seed": 1
+  },
+  {
+    "index": 34,
+    "file": "dit_c8_s2_0.png",
+    "caption": "A girl is eating ice cream with a blurred background.",
+    "seed": 2
+  },
+  {
+    "index": 35,
+    "file": "dit_c8_s3_0.png",
+    "caption": "A girl is eating ice cream with a blurred background.",
+    "seed": 3
+  },
+  {
+    "index": 36,
+    "file": "dit_c9_s0_0.png",
+    "caption": "A boy holding a small gray mouse, with a dark background.",
+    "seed": 0
+  },
+  {
+    "index": 37,
+    "file": "dit_c9_s1_0.png",
+    "caption": "A boy holding a small gray mouse, with a dark background.",
+    "seed": 1
+  },
+  {
+    "index": 38,
+    "file": "dit_c9_s2_0.png",
+    "caption": "A boy holding a small gray mouse, with a dark background.",
+    "seed": 2
+  },
+  {
+    "index": 39,
+    "file": "dit_c9_s3_0.png",
+    "caption": "A boy holding a small gray mouse, with a dark background.",
+    "seed": 3
+  },
+  {
+    "index": 40,
+    "file": "dit_c10_s0_0.png",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "seed": 0
+  },
+  {
+    "index": 41,
+    "file": "dit_c10_s1_0.png",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "seed": 1
+  },
+  {
+    "index": 42,
+    "file": "dit_c10_s2_0.png",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "seed": 2
+  },
+  {
+    "index": 43,
+    "file": "dit_c10_s3_0.png",
+    "caption": "A seal wearing an astronaut suit with a warm glow in the background.",
+    "seed": 3
+  },
+  {
+    "index": 44,
+    "file": "dit_c11_s0_0.png",
+    "caption": "A child wearing headphones singing.",
+    "seed": 0
+  },
+  {
+    "index": 45,
+    "file": "dit_c11_s1_0.png",
+    "caption": "A child wearing headphones singing.",
+    "seed": 1
+  },
+  {
+    "index": 46,
+    "file": "dit_c11_s2_0.png",
+    "caption": "A child wearing headphones singing.",
+    "seed": 2
+  },
+  {
+    "index": 47,
+    "file": "dit_c11_s3_0.png",
+    "caption": "A child wearing headphones singing.",
+    "seed": 3
+  },
+  {
+    "index": 48,
+    "file": "dit_c12_s0_0.png",
+    "caption": "An angel flying over the city of Rome.",
+    "seed": 0
+  },
+  {
+    "index": 49,
+    "file": "dit_c12_s1_0.png",
+    "caption": "An angel flying over the city of Rome.",
+    "seed": 1
+  },
+  {
+    "index": 50,
+    "file": "dit_c12_s2_0.png",
+    "caption": "An angel flying over the city of Rome.",
+    "seed": 2
+  },
+  {
+    "index": 51,
+    "file": "dit_c12_s3_0.png",
+    "caption": "An angel flying over the city of Rome.",
+    "seed": 3
+  },
+  {
+    "index": 52,
+    "file": "dit_c13_s0_0.png",
+    "caption": "A woman in black sits alone on an empty bus at sunset.",
+    "seed": 0
+  },
+  {
+    "index": 53,
+    "file": "dit_c13_s1_0.png",
+    "caption": "A woman in black sits alone on an empty bus at sunset.",
+    "seed": 1
+  },
+  {
+    "index": 54,
+    "file": "dit_c13_s2_0.png",
+    "caption": "A woman in black sits alone on an empty bus at sunset.",
+    "seed": 2
+  },
+  {
+    "index": 55,
+    "file": "dit_c13_s3_0.png",
+    "caption": "A woman in black sits alone on an empty bus at sunset.",
+    "seed": 3
+  },
+  {
+    "index": 56,
+    "file": "dit_c14_s0_0.png",
+    "caption": "Strawberry cream dessert",
+    "seed": 0
+  },
+  {
+    "index": 57,
+    "file": "dit_c14_s1_0.png",
+    "caption": "Strawberry cream dessert",
+    "seed": 1
+  },
+  {
+    "index": 58,
+    "file": "dit_c14_s2_0.png",
+    "caption": "Strawberry cream dessert",
+    "seed": 2
+  },
+  {
+    "index": 59,
+    "file": "dit_c14_s3_0.png",
+    "caption": "Strawberry cream dessert",
+    "seed": 3
+  },
+  {
+    "index": 60,
+    "file": "dit_c15_s0_0.png",
+    "caption": "A tarot card next to a man wearing glasses.",
+    "seed": 0
+  },
+  {
+    "index": 61,
+    "file": "dit_c15_s1_0.png",
+    "caption": "A tarot card next to a man wearing glasses.",
+    "seed": 1
+  },
+  {
+    "index": 62,
+    "file": "dit_c15_s2_0.png",
+    "caption": "A tarot card next to a man wearing glasses.",
+    "seed": 2
+  },
+  {
+    "index": 63,
+    "file": "dit_c15_s3_0.png",
+    "caption": "A tarot card next to a man wearing glasses.",
+    "seed": 3
+  },
+  {
+    "index": 64,
+    "file": "dit_c16_s0_0.png",
+    "caption": "A robot in a military uniform operates a computer, with a terrifying skull figure in the background.",
+    "seed": 0
+  },
+  {
+    "index": 65,
+    "file": "dit_c16_s1_0.png",
+    "caption": "A robot in a military uniform operates a computer, with a terrifying skull figure in the background.",
+    "seed": 1
+  },
+  {
+    "index": 66,
+    "file": "dit_c16_s2_0.png",
+    "caption": "A robot in a military uniform operates a computer, with a terrifying skull figure in the background.",
+    "seed": 2
+  },
+  {
+    "index": 67,
+    "file": "dit_c16_s3_0.png",
+    "caption": "A robot in a military uniform operates a computer, with a terrifying skull figure in the background.",
+    "seed": 3
+  },
+  {
+    "index": 68,
+    "file": "dit_c17_s0_0.png",
+    "caption": "Mushrooms in a forest, serene and mysterious.",
+    "seed": 0
+  },
+  {
+    "index": 69,
+    "file": "dit_c17_s1_0.png",
+    "caption": "Mushrooms in a forest, serene and mysterious.",
+    "seed": 1
+  },
+  {
+    "index": 70,
+    "file": "dit_c17_s2_0.png",
+    "caption": "Mushrooms in a forest, serene and mysterious.",
+    "seed": 2
+  },
+  {
+    "index": 71,
+    "file": "dit_c17_s3_0.png",
+    "caption": "Mushrooms in a forest, serene and mysterious.",
+    "seed": 3
+  },
+  {
+    "index": 72,
+    "file": "dit_c18_s0_0.png",
+    "caption": "A woman in elaborate attire with golden accessories, set against a beautifully decorated circular background.",
+    "seed": 0
+  },
+  {
+    "index": 73,
+    "file": "dit_c18_s1_0.png",
+    "caption": "A woman in elaborate attire with golden accessories, set against a beautifully decorated circular background.",
+    "seed": 1
+  },
+  {
+    "index": 74,
+    "file": "dit_c18_s2_0.png",
+    "caption": "A woman in elaborate attire with golden accessories, set against a beautifully decorated circular background.",
+    "seed": 2
+  },
+  {
+    "index": 75,
+    "file": "dit_c18_s3_0.png",
+    "caption": "A woman in elaborate attire with golden accessories, set against a beautifully decorated circular background.",
+    "seed": 3
+  },
+  {
+    "index": 76,
+    "file": "dit_c19_s0_0.png",
+    "caption": "A man in a suit is playing Dungeons & Dragons board game.",
+    "seed": 0
+  },
+  {
+    "index": 77,
+    "file": "dit_c19_s1_0.png",
+    "caption": "A man in a suit is playing Dungeons & Dragons board game.",
+    "seed": 1
+  },
+  {
+    "index": 78,
+    "file": "dit_c19_s2_0.png",
+    "caption": "A man in a suit is playing Dungeons & Dragons board game.",
+    "seed": 2
+  },
+  {
+    "index": 79,
+    "file": "dit_c19_s3_0.png",
+    "caption": "A man in a suit is playing Dungeons & Dragons board game.",
+    "seed": 3
+  },
+  {
+    "index": 80,
+    "file": "dit_c20_s0_0.png",
+    "caption": "A glowing black cube hangs in the center of a living room, creating a sci-fi atmosphere.",
+    "seed": 0
+  },
+  {
+    "index": 81,
+    "file": "dit_c20_s1_0.png",
+    "caption": "A glowing black cube hangs in the center of a living room, creating a sci-fi atmosphere.",
+    "seed": 1
+  },
+  {
+    "index": 82,
+    "file": "dit_c20_s2_0.png",
+    "caption": "A glowing black cube hangs in the center of a living room, creating a sci-fi atmosphere.",
+    "seed": 2
+  },
+  {
+    "index": 83,
+    "file": "dit_c20_s3_0.png",
+    "caption": "A glowing black cube hangs in the center of a living room, creating a sci-fi atmosphere.",
+    "seed": 3
+  },
+  {
+    "index": 84,
+    "file": "dit_c21_s0_0.png",
+    "caption": "A Buddha statue blending traditional blue-and-white porcelain with modern mechanical elements.",
+    "seed": 0
+  },
+  {
+    "index": 85,
+    "file": "dit_c21_s1_0.png",
+    "caption": "A Buddha statue blending traditional blue-and-white porcelain with modern mechanical elements.",
+    "seed": 1
+  },
+  {
+    "index": 86,
+    "file": "dit_c21_s2_0.png",
+    "caption": "A Buddha statue blending traditional blue-and-white porcelain with modern mechanical elements.",
+    "seed": 2
+  },
+  {
+    "index": 87,
+    "file": "dit_c21_s3_0.png",
+    "caption": "A Buddha statue blending traditional blue-and-white porcelain with modern mechanical elements.",
+    "seed": 3
+  },
+  {
+    "index": 88,
+    "file": "dit_c22_s0_0.png",
+    "caption": "Minnie and Donald Duck standing together against a simple gradient background.",
+    "seed": 0
+  },
+  {
+    "index": 89,
+    "file": "dit_c22_s1_0.png",
+    "caption": "Minnie and Donald Duck standing together against a simple gradient background.",
+    "seed": 1
+  },
+  {
+    "index": 90,
+    "file": "dit_c22_s2_0.png",
+    "caption": "Minnie and Donald Duck standing together against a simple gradient background.",
+    "seed": 2
+  },
+  {
+    "index": 91,
+    "file": "dit_c22_s3_0.png",
+    "caption": "Minnie and Donald Duck standing together against a simple gradient background.",
+    "seed": 3
+  },
+  {
+    "index": 92,
+    "file": "dit_c23_s0_0.png",
+    "caption": "A warrior in a blue mechanized suit stands in the darkness.",
+    "seed": 0
+  },
+  {
+    "index": 93,
+    "file": "dit_c23_s1_0.png",
+    "caption": "A warrior in a blue mechanized suit stands in the darkness.",
+    "seed": 1
+  },
+  {
+    "index": 94,
+    "file": "dit_c23_s2_0.png",
+    "caption": "A warrior in a blue mechanized suit stands in the darkness.",
+    "seed": 2
+  },
+  {
+    "index": 95,
+    "file": "dit_c23_s3_0.png",
+    "caption": "A warrior in a blue mechanized suit stands in the darkness.",
+    "seed": 3
+  },
+  {
+    "index": 96,
+    "file": "dit_c24_s0_0.png",
+    "caption": "A blue ghost with a curly mustache and sharp fangs.",
+    "seed": 0
+  },
+  {
+    "index": 97,
+    "file": "dit_c24_s1_0.png",
+    "caption": "A blue ghost with a curly mustache and sharp fangs.",
+    "seed": 1
+  },
+  {
+    "index": 98,
+    "file": "dit_c24_s2_0.png",
+    "caption": "A blue ghost with a curly mustache and sharp fangs.",
+    "seed": 2
+  },
+  {
+    "index": 99,
+    "file": "dit_c24_s3_0.png",
+    "caption": "A blue ghost with a curly mustache and sharp fangs.",
+    "seed": 3
+  },
+  {
+    "index": 100,
+    "file": "dit_c25_s0_0.png",
+    "caption": "A giant lizard emerges from a pool, surrounded by lit candles.",
+    "seed": 0
+  },
+  {
+    "index": 101,
+    "file": "dit_c25_s1_0.png",
+    "caption": "A giant lizard emerges from a pool, surrounded by lit candles.",
+    "seed": 1
+  },
+  {
+    "index": 102,
+    "file": "dit_c25_s2_0.png",
+    "caption": "A giant lizard emerges from a pool, surrounded by lit candles.",
+    "seed": 2
+  },
+  {
+    "index": 103,
+    "file": "dit_c25_s3_0.png",
+    "caption": "A giant lizard emerges from a pool, surrounded by lit candles.",
+    "seed": 3
+  },
+  {
+    "index": 104,
+    "file": "dit_c26_s0_0.png",
+    "caption": "An archer prepares to shoot in a forest.",
+    "seed": 0
+  },
+  {
+    "index": 105,
+    "file": "dit_c26_s1_0.png",
+    "caption": "An archer prepares to shoot in a forest.",
+    "seed": 1
+  },
+  {
+    "index": 106,
+    "file": "dit_c26_s2_0.png",
+    "caption": "An archer prepares to shoot in a forest.",
+    "seed": 2
+  },
+  {
+    "index": 107,
+    "file": "dit_c26_s3_0.png",
+    "caption": "An archer prepares to shoot in a forest.",
+    "seed": 3
+  },
+  {
+    "index": 108,
+    "file": "dit_c27_s0_0.png",
+    "caption": "A bear in a jacket playing an electric guitar.",
+    "seed": 0
+  },
+  {
+    "index": 109,
+    "file": "dit_c27_s1_0.png",
+    "caption": "A bear in a jacket playing an electric guitar.",
+    "seed": 1
+  },
+  {
+    "index": 110,
+    "file": "dit_c27_s2_0.png",
+    "caption": "A bear in a jacket playing an electric guitar.",
+    "seed": 2
+  },
+  {
+    "index": 111,
+    "file": "dit_c27_s3_0.png",
+    "caption": "A bear in a jacket playing an electric guitar.",
+    "seed": 3
+  },
+  {
+    "index": 112,
+    "file": "dit_c28_s0_0.png",
+    "caption": "A vibrant tunnel of colorful cubes.",
+    "seed": 0
+  },
+  {
+    "index": 113,
+    "file": "dit_c28_s1_0.png",
+    "caption": "A vibrant tunnel of colorful cubes.",
+    "seed": 1
+  },
+  {
+    "index": 114,
+    "file": "dit_c28_s2_0.png",
+    "caption": "A vibrant tunnel of colorful cubes.",
+    "seed": 2
+  },
+  {
+    "index": 115,
+    "file": "dit_c28_s3_0.png",
+    "caption": "A vibrant tunnel of colorful cubes.",
+    "seed": 3
+  },
+  {
+    "index": 116,
+    "file": "dit_c29_s0_0.png",
+    "caption": "A nobleman in an elaborate black and red outfit, set against an art nouveau background.",
+    "seed": 0
+  },
+  {
+    "index": 117,
+    "file": "dit_c29_s1_0.png",
+    "caption": "A nobleman in an elaborate black and red outfit, set against an art nouveau background.",
+    "seed": 1
+  },
+  {
+    "index": 118,
+    "file": "dit_c29_s2_0.png",
+    "caption": "A nobleman in an elaborate black and red outfit, set against an art nouveau background.",
+    "seed": 2
+  },
+  {
+    "index": 119,
+    "file": "dit_c29_s3_0.png",
+    "caption": "A nobleman in an elaborate black and red outfit, set against an art nouveau background.",
+    "seed": 3
+  },
+  {
+    "index": 120,
+    "file": "dit_c30_s0_0.png",
+    "caption": "A high-speed train outside the window and a brain model on the windowsill.",
+    "seed": 0
+  },
+  {
+    "index": 121,
+    "file": "dit_c30_s1_0.png",
+    "caption": "A high-speed train outside the window and a brain model on the windowsill.",
+    "seed": 1
+  },
+  {
+    "index": 122,
+    "file": "dit_c30_s2_0.png",
+    "caption": "A high-speed train outside the window and a brain model on the windowsill.",
+    "seed": 2
+  },
+  {
+    "index": 123,
+    "file": "dit_c30_s3_0.png",
+    "caption": "A high-speed train outside the window and a brain model on the windowsill.",
+    "seed": 3
+  },
+  {
+    "index": 124,
+    "file": "dit_c31_s0_0.png",
+    "caption": "A sci-fi character with a cosmic background, featuring unique hairstyle and adornments.",
+    "seed": 0
+  },
+  {
+    "index": 125,
+    "file": "dit_c31_s1_0.png",
+    "caption": "A sci-fi character with a cosmic background, featuring unique hairstyle and adornments.",
+    "seed": 1
+  },
+  {
+    "index": 126,
+    "file": "dit_c31_s2_0.png",
+    "caption": "A sci-fi character with a cosmic background, featuring unique hairstyle and adornments.",
+    "seed": 2
+  },
+  {
+    "index": 127,
+    "file": "dit_c31_s3_0.png",
+    "caption": "A sci-fi character with a cosmic background, featuring unique hairstyle and adornments.",
+    "seed": 3
+  }
+]

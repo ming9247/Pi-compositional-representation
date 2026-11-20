@@ -1,0 +1,210 @@
+{
+  "schema_version": "step1_review_audit_v1",
+  "created_local": "2026-11-21T01:25:09+08:00",
+  "role": "只读审计：不改变 STEP1-FAIL，不剔除任何评审，不作为过门判据",
+  "inputs": {
+    "blind_scores_human": "blind/blind_scores_human.csv",
+    "blind_key": "blind/blind_key.csv",
+    "paired_analysis": "blind/paired_analysis.json"
+  },
+  "scope": {
+    "reviewers": [
+      "111",
+      "oh",
+      "zzy",
+      "张三"
+    ],
+    "n_reviewers": 4,
+    "n_images_total": 128,
+    "n_images_target_arm": 64,
+    "n_images_base_arm": 64,
+    "n_score_rows": 512,
+    "duplicate_rows": [],
+    "unknown_image_ids": [],
+    "invalid_recognition_values": []
+  },
+  "per_reviewer": [
+    {
+      "reviewer": "111",
+      "n_scored": 128,
+      "n_expected": 128,
+      "missing": [],
+      "deduplicated_rows": 0,
+      "target": {
+        "n": 64,
+        "recognizable": 11,
+        "proportion": 0.171875
+      },
+      "base": {
+        "n": 64,
+        "recognizable": 0,
+        "proportion": 0.0
+      },
+      "notes_nonempty": 0
+    },
+    {
+      "reviewer": "oh",
+      "n_scored": 128,
+      "n_expected": 128,
+      "missing": [],
+      "deduplicated_rows": 0,
+      "target": {
+        "n": 64,
+        "recognizable": 59,
+        "proportion": 0.921875
+      },
+      "base": {
+        "n": 64,
+        "recognizable": 8,
+        "proportion": 0.125
+      },
+      "notes_nonempty": 0
+    },
+    {
+      "reviewer": "zzy",
+      "n_scored": 128,
+      "n_expected": 128,
+      "missing": [],
+      "deduplicated_rows": 0,
+      "target": {
+        "n": 64,
+        "recognizable": 57,
+        "proportion": 0.890625
+      },
+      "base": {
+        "n": 64,
+        "recognizable": 5,
+        "proportion": 0.078125
+      },
+      "notes_nonempty": 0
+    },
+    {
+      "reviewer": "张三",
+      "n_scored": 128,
+      "n_expected": 128,
+      "missing": [],
+      "deduplicated_rows": 0,
+      "target": {
+        "n": 64,
+        "recognizable": 1,
+        "proportion": 0.015625
+      },
+      "base": {
+        "n": 64,
+        "recognizable": 0,
+        "proportion": 0.0
+      },
+      "notes_nonempty": 0
+    }
+  ],
+  "pairwise_agreement": [
+    {
+      "reviewer_a": "111",
+      "reviewer_b": "张三",
+      "n_common": 128,
+      "agree": 116,
+      "agree_pct": 0.90625,
+      "cohen_kappa": -0.01453104359313078,
+      "positive_jaccard": 0.0,
+      "both_1": 0,
+      "both_0": 116,
+      "a1_b0": 11,
+      "a0_b1": 1
+    },
+    {
+      "reviewer_a": "oh",
+      "reviewer_b": "zzy",
+      "n_common": 128,
+      "agree": 105,
+      "agree_pct": 0.8203125,
+      "cohen_kappa": 0.6411506582155047,
+      "positive_jaccard": 0.6973684210526315,
+      "both_1": 53,
+      "both_0": 52,
+      "a1_b0": 14,
+      "a0_b1": 9
+    },
+    {
+      "reviewer_a": "111",
+      "reviewer_b": "zzy",
+      "n_common": 128,
+      "agree": 73,
+      "agree_pct": 0.5703125,
+      "cohen_kappa": 0.11779448621553884,
+      "positive_jaccard": 0.140625,
+      "both_1": 9,
+      "both_0": 64,
+      "a1_b0": 2,
+      "a0_b1": 53
+    },
+    {
+      "reviewer_a": "111",
+      "reviewer_b": "oh",
+      "n_common": 128,
+      "agree": 70,
+      "agree_pct": 0.546875,
+      "cohen_kappa": 0.12761457109283197,
+      "positive_jaccard": 0.14705882352941177,
+      "both_1": 10,
+      "both_0": 60,
+      "a1_b0": 1,
+      "a0_b1": 57
+    },
+    {
+      "reviewer_a": "zzy",
+      "reviewer_b": "张三",
+      "n_common": 128,
+      "agree": 67,
+      "agree_pct": 0.5234375,
+      "cohen_kappa": 0.01662468513853904,
+      "positive_jaccard": 0.016129032258064516,
+      "both_1": 1,
+      "both_0": 66,
+      "a1_b0": 61,
+      "a0_b1": 0
+    },
+    {
+      "reviewer_a": "oh",
+      "reviewer_b": "张三",
+      "n_common": 128,
+      "agree": 62,
+      "agree_pct": 0.484375,
+      "cohen_kappa": 0.014235705950991832,
+      "positive_jaccard": 0.014925373134328358,
+      "both_1": 1,
+      "both_0": 61,
+      "a1_b0": 66,
+      "a0_b1": 0
+    }
+  ],
+  "clusters": {
+    "target_proportion_lt_0.5": [
+      "111",
+      "张三"
+    ],
+    "target_proportion_ge_0.5": [
+      "oh",
+      "zzy"
+    ]
+  },
+  "user_visual_review_2026_11_21": {
+    "source": "用户口头说明（2026-11-21）",
+    "reviewer_independence": "4 名评审从未讨论，独立作答；用户已确认",
+    "image_categories": [
+      "完全脏图：像素块独立、割裂，按协议不可辨认",
+      "场景对得上描述但主体对不上描述：按协议不可辨认",
+      "场景和主体都对得上描述但有花掉的像素块：可辨认但质量差"
+    ],
+    "conclusion": "几乎没有“好图”（连像素块不花都做不到）；整体生成效果很差，支持 STEP1-FAIL 与负结果定位。"
+  },
+  "observations": [
+    "4 名评审均完成 128/128 图，无缺失、无重复、无非法值、无备注；用户确认 4 人从未讨论、相互独立。",
+    "评审呈 2-2 分裂：oh/zzy 目标臂可辨认率约 89–92%，111/张三约 1.6–17.2%；两组对目标臂的判断差异巨大。",
+    "111 与 张三 的 raw agreement 最高（116/128=90.63%），但 both_1=0、base 均 0/64，阳性几乎为空；该高一致率是低基率伪象（Cohen's κ 接近 0），不能据此认定同一人或高质量一致。",
+    "oh 与 zzy 的逐图一致率为 105/128=82.03%、both_1=53，属于阳性重叠较高的宽松/正常标尺组。",
+    "human_review.html 仅使用浏览器 localStorage，没有服务端身份校验或逐图时间戳；本次审计无法核实作答时长，这是流程证据缺口。",
+    "用户目视复核（2026-11-21）：4 人独立、无讨论；按“像素不花 + 主体/场景对得上”的更严格质量口径，几乎没有好图，整体效果很差。"
+  ],
+  "conclusion": "本审计不能证明任何评审违规，也不据此剔除评审；用户已确认评审独立性；现有 STEP1-FAIL 保持不变。用户目视复核进一步支持“整体生成效果差”的负结果定位，不构成重评依据。",
+  "recommended_next": "默认按 docs/58 的 B（接受 STEP1-FAIL，转方法论/负结果）；如未来另立预注册，可把“脏图/场景对主体不对/主体场景对但有花块”三档质量分级作为辅助指标，但不改变当前 verdict。"
+}

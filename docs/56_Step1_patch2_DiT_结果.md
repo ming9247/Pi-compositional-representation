@@ -1,6 +1,6 @@
 # 56 Step 1 · patch=2 / w768-d16 / 50k DiT 单臂：执行结果与裁决
 
-> 生成时间：2026-11-19T16:03:53+08:00　｜　性质：**结果文档（由 `scripts/step1_report.py` 从冻结产物自动生成；PENDING = 文件/字段缺失，不代表结果）**
+> 生成时间：2026-11-21T01:33:36+08:00　｜　性质：**结果文档（由 `scripts/step1_report.py` 从冻结产物自动生成；PENDING = 文件/字段缺失，不代表结果）**
 > 预注册：[55_Step1_patch2_DiT_预注册.md](55_Step1_patch2_DiT_预注册.md) v1.0　｜　数据源：`runs/genfloor/dit_p2_s0`
 > 一句话：**在「20k 步 / 12k 图 / 64 token / 84M」这一档的本机非正式结论（docs/53 §10）指向"生成地板未过"之后，Step 1 用一个更强的 DiT 单臂把 token 带宽拉回标准（patch 4→2，256 token × 16 维），同时把容量升到 w768/d16、把预算拉到 50k；它不评架构，只回答"这条栈在 qwen15k 合成域 / 256² / 12k 训练图预算内能不能生成可辨认、且对 caption 有反应的图像"，为后续任何 π vs DiT 比较造一把可复用的尺子。**
 
@@ -16,13 +16,20 @@
 | 训练结束 (UTC) | 2026-11-19T07:26:47+00:00 | status.json |
 | 实际步数（截至生成） | 50000 | status.json progress.step / val_loss.csv 末点 |
 | 计划步数 | 50000 | status.json progress.total |
-| 墙钟 | 15.268 h | status.json |
-| 平均 it/s（status） | 0.910 | status.json progress.it_per_s |
+| 墙钟（日历，含睡眠） | 15.309 h（55113 s） | status.json:wall_sec_calendar |
+| 训练日志累计（含睡眠，非日历） | 15.268 h（54966 s） | status.json:wall_sec |
+| 睡眠停顿（本地） | 2026-11-19T07:39:08+08:00 → 2026-11-19T10:01:00+08:00（2.364 h / 8512 s） | status.json:sleep / Windows Kernel-Power 506/507 |
+| 有效训练墙钟（剔除睡眠） | 12.904 h（46454 s） | status.json:wall_sec_active |
+| 平均 it/s（日历，含睡眠） | 0.907 | status.json:it_per_s_calendar |
+| 平均 it/s（训练日志累计，含睡眠） | 0.910 | status.json progress.it_per_s |
+| 平均 it/s（有效训练，剔除睡眠） | 1.076 | status.json:it_per_s_active |
 | preflight it/s（参考） | 0.800 | freeze_manifest.json preflight |
 | preflight 50k 估算（参考） | 17.36 h | freeze_manifest.json preflight |
 | 峰值显存 allocated | 6.23 GB | status.json / freeze_manifest.preflight |
 | 峰值显存 reserved | 6.56 GB | status.json / freeze_manifest.preflight |
 | status | completed | status.json |
+
+- **口径更正（2026-11-21）**：`status.json:note` 曾把睡眠记为 “~03:44–10:02”（约 6.3 h），为记录错误（原记录：`OS sleep paused training ~03:44-10:02; powercfg standby/hibernate disabled at 10:03; training resumed.`）。Windows Kernel-Power 事件显示实际睡眠为 **2026-11-19 07:39:08 → 10:01:00（2h21m52s = 8,512 s = 2.364 h）**；`train.log` step 21000（elapsed 25,930 s = 本地 07:20:24）→ step 22000（elapsed 35,727 s = 本地 10:03:41）的 9,797 s gap 可精确拆为 1,124 s 睡前计算 + 8,512 s 睡眠 + 161 s 醒后计算。日历墙钟（`ended_utc − started_utc`）= 55,113 s = **15.309 h / 0.907 it/s**；`train.log` 累计（含睡眠）= 54,966 s = 15.268 h / 0.910 it/s；有效训练（54,966 − 8,512）= 46,454 s = **12.904 h / 1.076 it/s**。此项**不影响任何过门数字或 verdict**；详见 `deviation_log.md` D3。
 
 **冻结启动命令**
 
@@ -55,11 +62,23 @@ $py = D:\Pi\.venv\Scripts\python.exe ; cd D:\Pi ; & $py -u scripts\train_v2_fast
 - 目标臂：`dit`；key 臂计数：dit=64, base=64；目标臂 image 数：64
 | reviewer | 可辨认 k/n | 比例 | Wilson 95% CI | 判定 |
 |---|---|---|---|---|
-| AI-reviewer-A | 44/64 | 68.75% | [0.5661, 0.7877] | PASS |
-| AI-reviewer-B | 54/64 | 84.38% | [0.7357, 0.9129] | PASS |
-- 盲看判定：**PASS**（两名完整评审的比例均 ≥ 50%；expected n=64）
-- ⚠️ **评审性质**：本次两名评审为**独立 AI 评审代理**（reviewer-A/B 各 128 图盲评、未查看 `blind_key.csv`/arm 标签，只统计目标臂 64 图），**不是 docs/55 §5.2 要求的两个人**；因此本 verdict 只能作为 **AI-assisted 预筛 PASS**，正式 STEP1-PASS 仍需两名人工评审按同一 sheet 复核（sheet 与 key 已冻结）。
+| 111 | 11/64 | 17.19% | [0.0988, 0.2821] | FAIL |
+| oh | 59/64 | 92.19% | [0.8298, 0.9662] | PASS |
+| zzy | 57/64 | 89.06% | [0.7910, 0.9460] | PASS |
+| 张三 | 1/64 | 1.56% | [0.0028, 0.0833] | FAIL |
+- 盲看判定：**FAIL**（至少一名完整评审的可辨认比例 < 50%；expected n=64）
 - sheet：`runs/genfloor/dit_p2_s0/blind/blind_sheet.png` 存在
+
+- **辅助分析（同一评审内横向配对，不过门）**：同一评审对同一 `caption × seed` 的 dit 与 base 配对比较，评审个人严格度在配对内抵消；**本分析不改变 §5 的绝对分裁决**（docs/55 §5.2）。
+| reviewer | 目标 k/n | 基线 k/n | 差 | 目标胜 | 基线胜 | McNemar 精确 p |
+|---|---|---|---|---|---|---|
+| 111 | 11/64 | 0/64 | +17.19pp | 11 | 0 | 0.0010 |
+| oh | 59/64 | 8/64 | +79.69pp | 51 | 0 | <0.0001 |
+| zzy | 57/64 | 5/64 | +81.25pp | 53 | 1 | <0.0001 |
+| 张三 | 1/64 | 0/64 | +1.56pp | 1 | 0 | 1.0000 |
+- 配对数：64；全部评审在配对内更偏好目标臂：true（来源：`blind/paired_analysis.json`，脚本 `scripts/step1_blind_paired_analysis.py`）。
+- 解读：绝对分较低的评审（如 111、张三）在配对内仍给目标臂更高分，说明其低分更多来自个人严格的可辨认标尺，而非认为目标臂劣于基线；但该分析**不能替代** §5.2 的绝对可辨认硬门。
+- **用户目视复核（2026-11-21，辅助，不过门）**：4 名评审从未讨论，独立作答；用户已确认；几乎没有“好图”（连像素块不花都做不到）；整体生成效果很差，支持 STEP1-FAIL 与负结果定位。（详见 `blind/review_audit.json`）
 
 ## 4. val-flow（辅助，不过门）
 - 主模型（`eval_step01/val1500_best.json`）：mean=0.922285 / median=0.945855 / std=0.197248 / pooled=0.922285
@@ -71,11 +90,10 @@ $py = D:\Pi\.venv\Scripts\python.exe ; cd D:\Pi ; & $py -u scripts\train_v2_fast
 | 条件 | 检查 | 值 |
 |---|---|---|
 | R(1.0) ≥ 0.30 | true | 0.6582 |
-| 盲看 ≥ 50%（两名评审均） | true | PASS |
+| 盲看 ≥ 50%（两名评审均） | false | FAIL |
 | seed 守卫 ≥ 0.90×1.1700 | true | 1.0619 |
-- **verdict（来自 step1_verdict.json）**：**STEP1-PASS（AI-assisted 预筛）**
-- verdict 字段：`PASS`；原因：R_pass / Guard_pass / Blind_pass 全部 True
-- **正式性说明**：按 docs/55 §5.2，盲看必须由两名人工评审完成；本次为两名独立 AI 评审代理，故该 PASS 是**AI-assisted 预筛**，正式引用前需人工复核（其余 R/守卫/val-flow 数字均为冻结产物，可直接引用为非正式本机结果）。
+- **verdict（来自 step1_verdict.json）**：**STEP1-FAIL**
+- verdict 字段：`FAIL`；原因：任一 False: ['Blind_pass']
 - execution_tier=D1，non_formal=false
 
 ## 6. 诚实边界（摘自 docs/55 §10）
@@ -112,6 +130,8 @@ $py = D:\Pi\.venv\Scripts\python.exe ; cd D:\Pi ; & $py -u scripts\train_v2_fast
 | `blind/blind_key.csv` | ✅ 存在 |
 | `blind/blind_scores.csv` | ✅ 存在 |
 | `blind/blind_sheet.png` | ✅ 存在 |
+| `blind/paired_analysis.json` | ✅ 存在 |
+| `blind/review_audit.json` | ✅ 存在 |
 | `step1_verdict.json` | ✅ 存在 |
 | `deviation_log.md` | ✅ 存在 |
 | `docs/55_Step1_patch2_DiT_预注册.md` | ✅ 存在 |
