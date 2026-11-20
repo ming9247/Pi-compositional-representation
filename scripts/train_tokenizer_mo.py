@@ -100,6 +100,7 @@ def main():
     ap.add_argument("--gate_min_dpsnr", type=float, default=3.0,
                     help="硬门槛：PSNR(K32) − PSNR(K4) 下限（须随 K 明确提升）")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--res", type=int, default=64, help="输入图像分辨率（64/128/256）")
     ap.add_argument("--prep", type=str, default=PREP)
     ap.add_argument("--prefix", type=str, default="mo", help="数据文件名前缀（mo / mo2）")
     ap.add_argument("--out", type=str, default=r"D:\Pi\runs\tokenizer_mo")
@@ -118,7 +119,7 @@ def main():
     val = torch.utils.data.DataLoader(va, batch_size=args.batch, shuffle=False, num_workers=0)
     print(f"train images = {len(ds)}  val images = {len(va)}")
 
-    fcfg = FuncConfig(image_size=64, n_slots=args.k_max, width=args.width,
+    fcfg = FuncConfig(image_size=args.res, n_slots=args.k_max, width=args.width,
                       feat_dim=16, k_min=args.k_min)
     model = FuncTokenizer(fcfg).to(dev)
     print(f"tokenizer params = {sum(p.numel() for p in model.parameters())/1e6:.2f}M")
@@ -132,7 +133,7 @@ def main():
     step = 0
     t0 = time.time()
     hist = []
-    bg_t = torch.from_numpy(background_map(64)).to(dev)          # (64,64,3) 共享背景
+    bg_t = torch.from_numpy(background_map(args.res)).to(dev)          # (res,res,3) 共享背景
     while step < args.steps:
         for x, _, _, _ in dl:
             if step >= args.steps:
@@ -142,12 +143,12 @@ def main():
             k = int(torch.randint(args.k_lo, args.k_max + 1, (1,)).item())
 
             if args.mode == "full":
-                xy = coords_grid_flat(64, dev)[None].expand(b, -1, -1)
+                xy = coords_grid_flat(args.res, dev)[None].expand(b, -1, -1)
                 target = x.permute(0, 2, 3, 1).reshape(b, -1, 3)
-                patch_shape = (b, 64, 64, 3)
+                patch_shape = (b, args.res, args.res, 3)
             else:
                 n_patches = max(1, args.ncoord // (args.patch * args.patch))
-                idx, xy_all = sample_patch_coords(64, n_patches, args.patch, dev)
+                idx, xy_all = sample_patch_coords(args.res, n_patches, args.patch, dev)
                 xy = xy_all[None].expand(b, -1, -1)
                 target = x.reshape(b, -1, 3)[:, idx]
                 patch_shape = (b, n_patches, args.patch, args.patch, 3)
@@ -191,7 +192,7 @@ def main():
     # ---- 硬门槛：per-image 解码 std + PSNR 必须随 K 提升（对**将要保存的 raw 权重**评估）----
     import math as _math
     model.eval()
-    grid = coords_grid_flat(64, dev)
+    grid = coords_grid_flat(args.res, dev)
     std_acc, n_acc, psnr_k = 0.0, 0, {}
     with torch.no_grad():
         for k in (4, 32):
@@ -199,7 +200,7 @@ def main():
             for xv, _, _, _ in val:
                 xv = xv.to(dev)
                 rg, _, _ = model(xv, xy=grid[None].expand(xv.shape[0], -1, -1), k=k)
-                rg = rg.reshape(-1, 64, 64, 3)
+                rg = rg.reshape(-1, args.res, args.res, 3)
                 tgtv = xv.permute(0, 2, 3, 1)
                 if k == 32:
                     std_acc += rg.std(dim=(1, 2, 3)).sum().item()
@@ -228,10 +229,10 @@ def main():
     model.eval()
     x, _, _, _ = next(iter(val))
     x = x.to(dev)
-    g = coords_grid_flat(64, dev)
+    g = coords_grid_flat(args.res, dev)
     with torch.no_grad():
         rgb, _, _ = model(x, xy=g[None].expand(x.shape[0], -1, -1), k=args.k_max)
-    rgb = rgb.clamp(0, 1).reshape(-1, 64, 64, 3).cpu().numpy()
+    rgb = rgb.clamp(0, 1).reshape(-1, args.res, args.res, 3).cpu().numpy()
     rows = []
     for i in range(min(8, rgb.shape[0])):
         pair = np.concatenate([x[i].permute(1, 2, 0).cpu().numpy(), rgb[i]], axis=1)

@@ -42,6 +42,7 @@ def main():
     ap.add_argument("--grid_w", type=int, default=None)
     ap.add_argument("--grad_w", type=float, default=0.5)
     ap.add_argument("--beta", type=float, default=1e-3, help="KL 权重（仅 tvae）")
+    ap.add_argument("--res", type=int, default=64, help="输入图像分辨率（64/128/256）")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
@@ -61,7 +62,7 @@ def main():
         "tvae": dict(latent_ch=10, width=64, grid_h=8, grid_w=8),
         "t1d": dict(latent_ch=10, width=64, grid_h=8, grid_w=8),
     }[args.kind]
-    cfgd = {"image_size": 64, "in_ch": 3,
+    cfgd = {"image_size": args.res, "in_ch": 3,
             "latent_ch": args.latent_ch or defaults["latent_ch"],
             "width": args.width or defaults["width"],
             "grid_h": args.grid_h or defaults["grid_h"],

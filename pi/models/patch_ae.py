@@ -31,6 +31,16 @@ def _gn(c):
     return nn.GroupNorm(g, c)
 
 
+def _downsample_steps(image_size: int, latent_size: int = 8) -> int:
+    """64->3, 128->4, 256->5 (for an 8x8 latent grid)."""
+    if image_size < latent_size or image_size % latent_size != 0:
+        raise ValueError(f"image_size={image_size} 不能被 latent_size={latent_size} 整除")
+    ratio = image_size // latent_size
+    if ratio & (ratio - 1):
+        raise ValueError(f"image_size/latent_size={ratio} 必须是 2 的幂")
+    return int(ratio.bit_length() - 1)
+
+
 class PatchAE(nn.Module):
     def __init__(self, cfg: PatchAEConfig):
         super().__init__()
@@ -40,29 +50,59 @@ class PatchAE(nn.Module):
         w = cfg.width
         c = cfg.latent_ch
 
-        enc = [
-            nn.Conv2d(cfg.in_ch, w, 4, 2, 1), _gn(w), nn.SiLU(),      # 64->32
-            nn.Conv2d(w, w * 2, 4, 2, 1), _gn(w * 2), nn.SiLU(),      # 32->16
-            nn.Conv2d(w * 2, w * 4, 4, 2, 1), _gn(w * 4), nn.SiLU(),  # 16->8
-        ]
-        if (self.gh, self.gw) == (8, 8):
-            enc.append(nn.Conv2d(w * 4, c, 3, 1, 1))
-        elif (self.gh, self.gw) == (4, 8):
-            enc.append(nn.Conv2d(w * 4, c, kernel_size=(4, 3), stride=(2, 1), padding=(1, 1)))  # 8x8->4x8
+        # 64x64 / 8x8 and 64x64 / 4x8 keep the original exact module layout
+        # (old checkpoints load without key/shape change).
+        if cfg.image_size == 64 and (self.gh, self.gw) == (8, 8):
+            enc = [
+                nn.Conv2d(cfg.in_ch, w, 4, 2, 1), _gn(w), nn.SiLU(),      # 64->32
+                nn.Conv2d(w, w * 2, 4, 2, 1), _gn(w * 2), nn.SiLU(),      # 32->16
+                nn.Conv2d(w * 2, w * 4, 4, 2, 1), _gn(w * 4), nn.SiLU(),  # 16->8
+                nn.Conv2d(w * 4, c, 3, 1, 1),
+            ]
+        elif cfg.image_size == 64 and (self.gh, self.gw) == (4, 8):
+            enc = [
+                nn.Conv2d(cfg.in_ch, w, 4, 2, 1), _gn(w), nn.SiLU(),
+                nn.Conv2d(w, w * 2, 4, 2, 1), _gn(w * 2), nn.SiLU(),
+                nn.Conv2d(w * 2, w * 4, 4, 2, 1), _gn(w * 4), nn.SiLU(),
+                nn.Conv2d(w * 4, c, kernel_size=(4, 3), stride=(2, 1), padding=(1, 1)),
+            ]
+        elif (self.gh, self.gw) == (8, 8):
+            # General resolution: keep 8x8 latent grid, add stride-2 stages.
+            n_down = _downsample_steps(cfg.image_size, 8)
+            enc = []
+            prev = cfg.in_ch
+            for i in range(n_down):
+                out = min(w * (2 ** i), w * 4)
+                enc += [nn.Conv2d(prev, out, 4, 2, 1), _gn(out), nn.SiLU()]
+                prev = out
+            enc.append(nn.Conv2d(prev, c, 3, 1, 1))
         else:
             raise ValueError(f"不支持的 grid {(self.gh, self.gw)}（仅 8x8 / 4x8）")
         self.encoder = nn.Sequential(*enc)
 
         dec = []
-        if (self.gh, self.gw) == (4, 8):
+        if cfg.image_size == 64 and (self.gh, self.gw) == (4, 8):
             dec += [nn.ConvTranspose2d(c, c, kernel_size=(4, 3), stride=(2, 1), padding=(1, 1)),
-                    _gn(c), nn.SiLU()]                                 # 4x8->8x8
-        dec += [
-            nn.ConvTranspose2d(c, w * 4, 4, 2, 1), _gn(w * 4), nn.SiLU(),   # 8->16
-            nn.ConvTranspose2d(w * 4, w * 2, 4, 2, 1), _gn(w * 2), nn.SiLU(),  # 16->32
-            nn.ConvTranspose2d(w * 2, w, 4, 2, 1), _gn(w), nn.SiLU(),        # 32->64
-            nn.Conv2d(w, cfg.in_ch, 3, 1, 1),
-        ]
+                    _gn(c), nn.SiLU()]
+        if cfg.image_size == 64 and (self.gh, self.gw) == (8, 8):
+            dec += [
+                nn.ConvTranspose2d(c, w * 4, 4, 2, 1), _gn(w * 4), nn.SiLU(),
+                nn.ConvTranspose2d(w * 4, w * 2, 4, 2, 1), _gn(w * 2), nn.SiLU(),
+                nn.ConvTranspose2d(w * 2, w, 4, 2, 1), _gn(w), nn.SiLU(),
+                nn.Conv2d(w, cfg.in_ch, 3, 1, 1),
+            ]
+        elif (self.gh, self.gw) == (8, 8):
+            n_down = _downsample_steps(cfg.image_size, 8)
+            channels = [w * 4, w * 2] + [w] * max(1, n_down - 2)
+            if n_down == 3:
+                channels = [w * 4, w * 2, w]
+            cur = c
+            for outc in channels:
+                dec += [nn.ConvTranspose2d(cur, outc, 4, 2, 1), _gn(outc), nn.SiLU()]
+                cur = outc
+            dec += [nn.Conv2d(cur, cfg.in_ch, 3, 1, 1)]
+        else:
+            raise ValueError(f"不支持的 grid {(self.gh, self.gw)}（仅 8x8 / 4x8）")
         self.decoder = nn.Sequential(*dec)
 
     @property
