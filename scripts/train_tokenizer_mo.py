@@ -87,6 +87,8 @@ def main():
     ap.add_argument("--k_min", type=int, default=4)
     ap.add_argument("--k_lo", type=int, default=20, help="嵌套 dropout 的 K 下限")
     ap.add_argument("--width", type=int, default=192)
+    ap.add_argument("--coord_bands", type=int, default=8, help="Fourier 坐标频带数")
+    ap.add_argument("--max_freq", type=float, default=8.0, help="Fourier 坐标最高频率（归一化坐标）")
     ap.add_argument("--mode", type=str, default="full", choices=["full", "patch"])
     ap.add_argument("--ncoord", type=int, default=1024)
     ap.add_argument("--patch", type=int, default=8)
@@ -120,7 +122,8 @@ def main():
     print(f"train images = {len(ds)}  val images = {len(va)}")
 
     fcfg = FuncConfig(image_size=args.res, n_slots=args.k_max, width=args.width,
-                      feat_dim=16, k_min=args.k_min)
+                      feat_dim=16, k_min=args.k_min,
+                      coord_bands=args.coord_bands, max_freq=args.max_freq)
     model = FuncTokenizer(fcfg).to(dev)
     print(f"tokenizer params = {sum(p.numel() for p in model.parameters())/1e6:.2f}M")
 

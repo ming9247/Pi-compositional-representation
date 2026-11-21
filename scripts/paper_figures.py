@@ -110,7 +110,38 @@ def fig_step1_val_loss():
     print("saved", p)
 
 
+def fig_bench128():
+    p = os.path.join(ROOT, "runs", "controlled_bench", "summary_128.json")
+    if not os.path.exists(p):
+        return
+    d = load_json(p)
+    order = ["pi_t", "patch", "tvae"]
+    labels = ["π-T\n(32×20)", "T-Patch\n(8×8×10)", "T-VAE\n(8×8×10)"]
+    means = [d["arms"][k]["G2_mean"] for k in order]
+    runs = [[d["arms"][k]["per_seed"][str(s)]["G2"] for s in range(5)] for k in order]
+    colors = ["#2a6fdb", "#b0b7c3", "#a7b8d8"]
+    fig, ax = plt.subplots(figsize=(6.8, 3.9), dpi=180)
+    x = np.arange(len(order))
+    ax.bar(x, means, color=colors, edgecolor="black", linewidth=0.6, width=0.6, zorder=2)
+    for i, vals in enumerate(runs):
+        ax.scatter(np.full(len(vals), i), vals, color="black", s=18, zorder=3)
+        ax.plot([i - 0.18, i + 0.18], [np.mean(vals)] * 2, color="black", linewidth=2, zorder=4)
+    for i, v in enumerate(means):
+        ax.text(i, v + 0.015, f"{v:.3f}", ha="center", va="bottom", fontsize=9)
+    ax.set_xticks(x); ax.set_xticklabels(labels, fontsize=8.5)
+    ax.set_ylabel("G2 (held-out compositional accuracy)", fontsize=9)
+    ax.set_ylim(0, 0.72)
+    ax.grid(axis="y", alpha=0.25)
+    ax.set_title("mo2 at 128²: π-T vs patch/VAE (5 generator seeds)", fontsize=11)
+    fig.tight_layout()
+    p = os.path.join(OUT, "fig_bench128_g2.png")
+    fig.savefig(p)
+    plt.close(fig)
+    print("saved", p)
+
+
 if __name__ == "__main__":
     fig_mo2()
     fig_step1_blind()
     fig_step1_val_loss()
+    fig_bench128()

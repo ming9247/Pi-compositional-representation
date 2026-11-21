@@ -1,0 +1,30 @@
+{
+  "res": 256,
+  "protocol": "docs/63_受控合成图像基准_预注册_v1.md (with deviation D4/D5)",
+  "status": "NOT-EVALUABLE",
+  "reason": "pi-T tokenizer representation fail at 256 (roundtrip SceneJudge G1=0.05); patch/TVAE tokenizers pass but no pi arm for comparison",
+  "tokenizers": {
+    "pi_t_32slot": {
+      "config": "32 slots x 20 dim, image_size=256, coord_bands=12, max_freq=16",
+      "psnr_k32_db": 19.48,
+      "roundtrip_G1_scene_judge": 0.05,
+      "gate": "TOKENIZER-FAIL (representation)"
+    },
+    "pi_t_64slot_probe": {
+      "config": "64 slots x 20 dim, image_size=256, coord_bands=16, max_freq=32",
+      "psnr_k32_db": 19.49,
+      "roundtrip_G1_scene_judge": 0.05,
+      "gate": "TOKENIZER-FAIL (representation, capacity probe did not help)"
+    },
+    "patch": {
+      "psnr_db": 41.74,
+      "roundtrip_G1_scene_judge": 1.0,
+      "gate": "PASS"
+    },
+    "tvae": {
+      "psnr_db": 44.21,
+      "roundtrip_G1_scene_judge": 1.0,
+      "gate": "PASS"
+    }
+  }
+}

@@ -66,7 +66,8 @@ def train_tokenizers(res, arms=ARMS):
         if arm == "pi_t":
             cmd = [PY, "-u", "scripts/train_tokenizer_mo.py", "--res", str(res),
                    "--steps", "6000", "--batch", str(b["pi_t"]), "--lr", "8e-4",
-                   "--k_max", "32", "--width", "192", "--mode", "full", "--obj_weight", "15",
+                   "--k_max", "32", "--width", "192", "--coord_bands", "12", "--max_freq", "16",
+                   "--mode", "full", "--obj_weight", "15",
                    "--prefix", f"mo2_{res}", "--out", out]
         elif arm == "patch":
             cmd = [PY, "-u", "scripts/train_patch_ae.py", "--res", str(res),
