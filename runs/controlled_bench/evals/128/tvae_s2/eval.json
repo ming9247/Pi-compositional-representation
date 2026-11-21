@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "ckpt": "D:\\Pi\\runs\\controlled_bench\\gens\\128\\tvae_s2\\gen.pt",
+    "tokenizer": null,
+    "ae": "D:\\Pi\\runs\\controlled_bench\\tokenizers\\128\\tvae\\tvae_ae.pt",
+    "prep": "D:\\Pi\\data\\prepared",
+    "prefix": "mo2_128",
+    "res": 128,
+    "steps": 60,
+    "cfg_scale": 3.0,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "calibration": {
+    "both_acc": 1.0,
+    "left_acc": 1.0,
+    "right_acc": 1.0,
+    "calibrated_ok": true
+  },
+  "gates": {
+    "G1_seen_gt_09": {
+      "acc": 1.0,
+      "pass": true,
+      "threshold": 0.9
+    },
+    "G2_heldout_in_10_50": {
+      "acc": 0.635,
+      "pass": false,
+      "range": [
+        0.1,
+        0.5
+      ]
+    }
+  },
+  "summary": {
+    "G1_both": 1.0,
+    "G1_left": 1.0,
+    "G1_right": 1.0,
+    "G2_both": 0.635,
+    "G2_left": 0.915,
+    "G2_right": 0.72,
+    "diff_G1_minus_G2": 0.365,
+    "ci95": [
+      0.30000000000000004,
+      0.43000000000000005
+    ],
+    "bootstrap_B": 10000
+  },
+  "g2_decomposition": {
+    "counter_object": {
+      "n": 200,
+      "hue_acc": 1.0,
+      "shape_acc": 0.635,
+      "paired_acc": 0.635,
+      "cat_both_ok": 0.635,
+      "cat_hue_ok_shape_bad": 0.365,
+      "cat_shape_ok_hue_bad": 0.0,
+      "cat_both_bad": 0.0,
+      "snap_to_canonical_shape_rate": 1.0
+    },
+    "partner_object": {
+      "n": 200,
+      "hue_acc": 1.0,
+      "shape_acc": 1.0,
+      "paired_acc": 1.0
+    }
+  },
+  "per_seed": {
+    "seen": [
+      {
+        "seed": 0,
+        "both_acc": 1.0
+      },
+      {
+        "seed": 1,
+        "both_acc": 1.0
+      },
+      {
+        "seed": 2,
+        "both_acc": 1.0
+      },
+      {
+        "seed": 3,
+        "both_acc": 1.0
+      },
+      {
+        "seed": 4,
+        "both_acc": 1.0
+      }
+    ],
+    "heldout": [
+      {
+        "seed": 0,
+        "both_acc": 0.65
+      },
+      {
+        "seed": 1,
+        "both_acc": 0.625
+      },
+      {
+        "seed": 2,
+        "both_acc": 0.65
+      },
+      {
+        "seed": 3,
+        "both_acc": 0.6
+      },
+      {
+        "seed": 4,
+        "both_acc": 0.65
+      }
+    ]
+  }
+}
