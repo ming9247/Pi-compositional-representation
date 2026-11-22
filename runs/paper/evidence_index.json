@@ -1,6 +1,6 @@
 {
   "schema_version": "paper_evidence_index_v1",
-  "generated_utc": "2026-11-22T13:40:00Z",
+  "generated_utc": "2026-11-22T15:40:00Z",
   "note": "Paper/technical-report evidence pack. Paths relative to D:\\Pi. Every headline number in docs/61 should map to an entry here.",
   "headline_results": {
     "mo2_G2": {
@@ -225,28 +225,28 @@
       "path": "runs/m2/qb/samples/pi_v2a/metrics.json",
       "bytes": 269,
       "sha256": "93DF60EA5A15468C1E1493615DFFEA74C44D8165013DC765563797512A464E55",
-      "role": "M2-Q-B pi_v2a 256^2 20k smoke: R=0.2895, same-caption seed RMS 0.9129 (16 caps x4 seeds); AI prescreen 0/16 recognizable"
+      "role": "M2-Q-B pi_v2a 256^2 20k smoke: R=0.2895, seed RMS 0.9129; AI prescreen 0/16 recognizable; human review waived"
     },
     {
       "id": "E16c",
       "path": "docs/77_M2_本地过门_结果.md",
-      "bytes": 10345,
-      "sha256": "291ABA5EA6A471CCCD5FDEBC2879B69A9451826A44BBF85CA9C49E3200A1ADA0",
-      "role": "M2 local gate result writeup (A-1 PASS / A-2 PASS / Q-B FAIL)"
+      "bytes": 10493,
+      "sha256": "EE1542CAABF80E10A17B2BB20896A9C17D20ABFB14CFA5F14C2D6500E6F508EA",
+      "role": "M2 local gate writeup (A-1 PASS / A-2 PASS / Q-B FAIL; human review waived)"
     },
     {
       "id": "E16d",
       "path": "runs/m2/a2cb_256_eval/eval.json",
       "bytes": 5707,
       "sha256": "D447DA5545B62E72F99743C9610BEA2E9ED83B95BD6642A538EB556D6312C17C",
-      "role": "M2-A-2 A2-CB 256^2 tokenizer gate: heldout roundtrip G1=1.000, PSNR 35.03, hue probe 0.075/0.090, swap 0.975 (PASS)"
+      "role": "M2-A-2 A2-CB 256^2 tokenizer gate: heldout G1=1.000, PSNR 35.03, swap 0.975 (PASS)"
     },
     {
       "id": "E16e",
       "path": "runs/m2/a2cb_256/a2cb_ae.pt",
       "bytes": 10093945,
       "sha256": "4BACB1DBBE4B16DC665E7CB510417EB832DA358A0D5B14992B12F2AF6ED261A8",
-      "role": "M2-A-2 A2-CB 256^2 tokenizer checkpoint (2.311M)"
+      "role": "M2-A-2 A2-CB 256^2 tokenizer ckpt (2.311M)"
     }
   ]
 }
