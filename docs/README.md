@@ -2,6 +2,15 @@
 
 | 文档 | 内容 | 阅读顺序 |
 |---|---|---|
+| [73 π Generator 适配·结果](73_Pi生成器适配_结果.md) | **P3 负结果：A2-CB+MMDiT 5-seed G2=0.985（0.975–1.000）vs T-VAE+GEN-2 0.970 → Δ=+0.015<+0.05 且范围重叠 → C 门 FAIL，按停止规则不进 P4、不跑 256²** | 1 |
+| [72 π Generator 适配·预注册 v1](72_Pi生成器适配_预注册_v1.md) | **P3 冻结协议：A2-CB tokenizer + πG0/G1/G2（无改造/μ_x 路由/shape-only），C 门 π≥T-VAE+0.05；预注册已注明 T-VAE GEN-2 近满导致 +0.05 天花板边界** | 1 |
+| [71 A2-CB 修复·结果](71_形状颜色因子化A2修复_结果.md) | **P1b：双 encoder color-blind 修复成功，heldout 0.155→0.970、hue probe 0.745→0.075、swap 0.975/0.975，过全部硬门 → 进入 P3** | 1 |
+| [70 A2 修复·预注册 v1](70_形状颜色因子化A2修复_预注册_v1.md) | **P1b 冻结协议：A2-CB 双 encoder（shape 吃 S-mask、color 吃 RGB 仅取 h_c、共享 anchors），保 π-native 640 维；硬门同 docs/66** | 1 |
+| [69 Generator 条件分离与对象绑定·结果](69_Generator条件分离与对象绑定_结果.md) | **P2 完成：GEN-2 左右文本路由 5-seed G2=0.970（0.950–1.000，全高于 baseline 0.635）→ 主门 PASS；GEN-1 0.900 / GEN-3 0.795（1 seed）；canonical text-swap 因天花板不可测** | 1 |
+| [68 Generator 条件分离与对象绑定·预注册 v1](68_Generator条件分离与对象绑定_预注册_v1.md) | **P2 执行级预注册：固定 T-VAE tokenizer，GEN-0..GEN-4（probe loss / 左右文本路由 / 组合 / 容量）；1-seed G2≥0.55、5-seed G2≥0.60；主评估固定 cfg=3.0** | 1 |
+| [67 形状/颜色因子化 tokenizer·结果](67_形状颜色因子化tokenizer_结果.md) | **P1 结果：A3 hybrid S-mask 过 heldout gate（0.915 vs π-T 0.165 / A2 0.155 / A1 0.030），swap 0.90/1.00；T3 1-seed G2=0.900；A2 π-native 失败，A1 实现失败** | 1 |
+| [66 形状/颜色因子化 tokenizer·预注册 v1](66_形状颜色因子化tokenizer_预注册_v1.md) | **P1 冻结协议：T1 S-raw/S-norm/S-mask；T2 A0/A0-10k/A1/A2/A3/A4；token-heldout 200 场景；硬门 seen≥0.95、heldout≥0.90、swap 0.80/0.90、640 维** | 1 |
+| [65 形状/颜色因子化与生成器改造·实验计划 v1](65_形状颜色因子化与生成器改造_计划_v1.md) | **计划文档（已进入执行）：先修 tokenizer heldout 形状重建（A1 容量对照 / A2 π-native 因子化 / A3 VAE-shape 混合），再在 T-VAE 上独立改造 generator，最后 2×2 合并；含 P0–P5、硬门、停止规则与 4–5 周排期；P1/P2 执行见 docs/66–69** | 1 |
 | [64 受控合成图像基准结果](64_受控合成图像基准_结果.md) | **128² 5-seed 结果：π-T G2=0.168 vs T-Patch 0.022 / T-VAE 0.441 → TRANSFER-FAIL；256² π-T tokenizer TOKENIZER-FAIL（roundtrip G1=0.05），不做生成比较** | 1 |
 | [63 受控合成图像基准预注册 v1](63_受控合成图像基准_预注册_v1.md) | **128²/256² 多物体色×形基准：π-T vs PatchAE vs TVAE；5 seeds、固定 640 维 token 预算、G1/G2 双门槛；0 云成本；两阶段执行规则** | 1 |
 | [62 技术报告 v1](62_技术报告_v1.md) | **中文技术报告 v1：mo2 正结果 + qwen15k 负结果 + 评测方法学；含核心数字、图表与可写/不可写边界** | 1 |

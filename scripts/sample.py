@@ -20,6 +20,7 @@ sys.path.insert(0, r"D:\Pi")
 from pi.data.shapes3d import SimpleVocab, render_text
 from pi.models.func_tokenizer import FuncConfig, FuncTokenizer
 from pi.models.dit import DiTConfig, MMDiTMicro
+from pi.models.dit_improved import MMDiTMicroRouting, build_pi_route_mask, build_route_mask
 from pi.models.text_encoder import TextEncoder
 from pi.utils.common import device, set_seed
 
@@ -45,10 +46,19 @@ def load_models(gen_path, tok_path, dev):
     vocab.itos = ck["vocab"]
     vocab.stoi = {w: i for i, w in enumerate(vocab.itos)}
 
-    dcfg = DiTConfig(**ck["dcfg"])
+    dcfg_dict = dict(ck["dcfg"])
+    route_mask = bool(dcfg_dict.pop("route_mask", False))
+    route_kind = dcfg_dict.pop("route_kind", ck.get("route_kind", None))
+    route_filter = dcfg_dict.pop("route_filter", ck.get("route_filter", "all"))
+    dcfg = DiTConfig(**dcfg_dict)
+    dcfg.route_mask = route_mask
+    dcfg.route_kind = route_kind
+    dcfg.route_filter = route_filter
+    dcfg.slot_mu_x = ck.get("slot_mu_x", None)
     tenc = TextEncoder(len(vocab), max_len=dcfg.text_len, width=dcfg.text_width,
                        depth=dcfg.text_depth, heads=dcfg.heads)
-    model = MMDiTMicro(dcfg, tenc).to(dev)
+    model_cls = MMDiTMicroRouting if route_mask else MMDiTMicro
+    model = model_cls(dcfg, tenc).to(dev)
     model.load_state_dict(ck["model"])
     model.eval()
     mu_s, sd_s = ck["stats"]
@@ -77,15 +87,50 @@ def sample(model, vocab, cond_texts, mu_s, sd_s, dev, steps=50, cfg_scale=3.0,
         c_emb = model.text_encoder(c_ids, c_msk)
         u_emb = model.text_encoder(u_ids, u_msk)
 
+    # GEN-2/3/4：若 ckpt 的 dcfg.route_mask=True（eval/load_models 会构建
+    # MMDiTMicroRouting），采样时也要传同样的左右文本路由 mask，否则路由被静默关掉。
+    # route_kind == "pi_grid" 时改用 A2-CB 的 μ_x 左右划分（P3）；否则保持 P2 的
+    # T-VAE 8×8 grid 路由（build_route_mask），两条路径互不影响。
+    use_route = bool(getattr(model.cfg, "route_mask", False))
+    route_kind = getattr(model.cfg, "route_kind", None)
+    if use_route and not isinstance(model, MMDiTMicroRouting):
+        raise TypeError("model.cfg.route_mask=True，但模型不是 MMDiTMicroRouting；"
+                        "请用 eval_multiobject_res.load_ae_models 或 sample.load_models 加载。")
+    if use_route:
+        if len(cond_texts) != n:
+            raise ValueError(f"route_mask 采样要求 len(cond_texts)={len(cond_texts)} 与 batch={n} 一致")
+        if route_kind == "pi_grid":
+            slot_mu_x = getattr(model.cfg, "slot_mu_x", None)
+            if slot_mu_x is None:
+                raise ValueError("route_kind='pi_grid' 但 model.cfg.slot_mu_x 为空")
+            phrase_filter = getattr(model.cfg, "route_filter", "all") or "all"
+            c_route = build_pi_route_mask(cond_texts, vocab, model.cfg.text_len,
+                                          slot_mu_x, device=dev, phrase_filter=phrase_filter)
+            u_route = build_pi_route_mask([uncond_text] * n, vocab, model.cfg.text_len,
+                                          slot_mu_x, device=dev, phrase_filter=phrase_filter)
+        else:
+            c_route = build_route_mask(cond_texts, vocab, model.cfg.text_len,
+                                       model.cfg.n_slots, device=dev)
+            u_route = build_route_mask([uncond_text] * n, vocab, model.cfg.text_len,
+                                       model.cfg.n_slots, device=dev)
+    else:
+        c_route = u_route = None
+
+    def _fwd(emb, route_mask):
+        kwargs = {"text_emb": emb}
+        if use_route:
+            kwargs["route_mask"] = route_mask
+        return model(z, t, **kwargs)
+
     dt = 1.0 / steps
     for i in range(steps):
         t = torch.full((n,), i * dt, device=dev)
         if use_cfg:
-            v_c = model(z, t, text_emb=c_emb)
-            v_u = model(z, t, text_emb=u_emb)
+            v_c = _fwd(c_emb, c_route)
+            v_u = _fwd(u_emb, u_route)
             v = v_u + cfg_scale * (v_c - v_u)
         else:
-            v = model(z, t, text_emb=c_emb)
+            v = _fwd(c_emb, c_route)
         z = z + dt * v
 
     z = z * sd_s + mu_s

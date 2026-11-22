@@ -25,6 +25,7 @@ from pi.data.multiobject import SceneJudge, render_text_mo  # noqa: E402
 from pi.data.multiobject_v2 import canonical_pairs  # noqa: E402
 from pi.models.ae_registry import load_ae  # noqa: E402
 from pi.models.dit import DiTConfig, MMDiTMicro  # noqa: E402
+from pi.models.dit_improved import MMDiTMicroRouting  # noqa: E402
 from pi.models.text_encoder import TextEncoder  # noqa: E402
 from pi.data.shapes3d import SimpleVocab  # noqa: E402
 from scripts.eval_multiobject import paired_bootstrap  # noqa: E402
@@ -37,13 +38,23 @@ def _load(prep, name):
 
 def load_ae_models(gen_path, ae_path, dev):
     ck = torch.load(gen_path, map_location="cpu", weights_only=False)
-    dcfg = DiTConfig(**ck["dcfg"])
+    dcfg_dict = dict(ck["dcfg"])
+    route_mask = bool(dcfg_dict.pop("route_mask", False))
+    route_kind = dcfg_dict.pop("route_kind", ck.get("route_kind", None))
+    route_filter = dcfg_dict.pop("route_filter", ck.get("route_filter", "all"))
+    dcfg = DiTConfig(**dcfg_dict)
+    # 运行时元信息：sample() 依据 model.cfg.route_mask / route_kind 决定路由方式。
+    dcfg.route_mask = route_mask
+    dcfg.route_kind = route_kind
+    dcfg.route_filter = route_filter
+    dcfg.slot_mu_x = ck.get("slot_mu_x", None)
     vocab = SimpleVocab([w for w in ck["vocab"] if not w.startswith("<")])
     vocab.itos = ck["vocab"]
     vocab.stoi = {w: i for i, w in enumerate(vocab.itos)}
     tenc = TextEncoder(len(vocab), max_len=dcfg.text_len, width=dcfg.text_width,
                        depth=dcfg.text_depth, heads=dcfg.heads)
-    model = MMDiTMicro(dcfg, tenc).to(dev)
+    model_cls = MMDiTMicroRouting if route_mask else MMDiTMicro
+    model = model_cls(dcfg, tenc).to(dev)
     model.load_state_dict(ck["model"])
     model.eval()
     ae, kind, acfg, mu_s, sd_s = load_ae(ae_path, dev)

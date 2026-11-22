@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "ckpt": "D:\\Pi\\runs\\controlled_bench\\tokenizers\\128\\tvae\\tvae_ae.pt",
+    "kind": "tvae",
+    "cfg": {
+      "image_size": 128,
+      "in_ch": 3,
+      "latent_ch": 10,
+      "width": 64,
+      "grid_h": 8,
+      "grid_w": 8
+    },
+    "res": 128,
+    "prep": "D:\\Pi\\data\\prepared",
+    "prefix": "mo2_128",
+    "heldout_prefix": "mo2_128_tokenheldout",
+    "n_seen": 40,
+    "n_heldout": 200,
+    "n_val": 80,
+    "probe": true,
+    "swap": true,
+    "params_m": 2.520343,
+    "token_shape": [
+      64,
+      10
+    ],
+    "load_note": "pi.models.ae_registry.load_ae",
+    "device": "cuda",
+    "elapsed_sec": 5.3
+  },
+  "calibration": {
+    "n": 240,
+    "both_acc": 1.0,
+    "left_acc": 1.0,
+    "right_acc": 1.0,
+    "left_hue_acc": 1.0,
+    "left_shape_acc": 1.0,
+    "right_hue_acc": 1.0,
+    "right_shape_acc": 1.0,
+    "threshold": 0.99,
+    "calibrated_ok": true,
+    "verdict": "OK"
+  },
+  "psnr": {
+    "val": {
+      "mean": 45.636783599853516,
+      "std": 0.037331074476242065,
+      "pooled": 45.636624854866746,
+      "n": 80
+    },
+    "val_decode_std": 0.13494613766670227
+  },
+  "collapse": {
+    "val_psnr_db": 45.636783599853516,
+    "val_decode_std": 0.13494613766670227,
+    "criteria": "val PSNR >= 20 dB 且 val per-image decode std >= 0.02（docs/66 §5.6）",
+    "train_fail": false
+  },
+  "roundtrip": {
+    "seen": {
+      "n": 40,
+      "both_acc": 1.0,
+      "left_acc": 1.0,
+      "right_acc": 1.0,
+      "left_hue_acc": 1.0,
+      "left_shape_acc": 1.0,
+      "right_hue_acc": 1.0,
+      "right_shape_acc": 1.0,
+      "decode_std": 0.13480782508850098,
+      "psnr": {
+        "mean": 45.65116500854492,
+        "std": 0.034635283052921295,
+        "pooled": 45.651030349051595,
+        "n": 40
+      },
+      "token_shape": [
+        64,
+        10
+      ]
+    },
+    "heldout": {
+      "n": 200,
+      "both_acc": 1.0,
+      "left_acc": 1.0,
+      "right_acc": 1.0,
+      "left_hue_acc": 1.0,
+      "left_shape_acc": 1.0,
+      "right_hue_acc": 1.0,
+      "right_shape_acc": 1.0,
+      "decode_std": 0.13440753519535065,
+      "psnr": {
+        "mean": 35.325958251953125,
+        "std": 2.2323365211486816,
+        "pooled": 34.803887058714736,
+        "n": 200
+      },
+      "token_shape": [
+        64,
+        10
+      ]
+    }
+  },
+  "decomposition": {
+    "heldout_n": 200,
+    "counter_object": {
+      "n": 200,
+      "hue_acc": 1.0,
+      "shape_acc": 1.0,
+      "paired_acc": 1.0,
+      "cat_both_ok": 1.0,
+      "cat_hue_ok_shape_bad": 0.0,
+      "cat_shape_ok_hue_bad": 0.0,
+      "cat_both_bad": 0.0,
+      "snap_to_canonical_shape_rate": 0.0
+    },
+    "partner_object": {
+      "n": 200,
+      "hue_acc": 1.0,
+      "shape_acc": 1.0,
+      "paired_acc": 1.0
+    }
+  },
+  "mask_iou": null,
+  "probe_hue": {
+    "feature": "full_latent",
+    "n_train": 600,
+    "n_seen": 40,
+    "n_heldout": 200,
+    "dim": 640,
+    "left_hue": {
+      "seen": 1.0,
+      "heldout": 0.955
+    },
+    "right_hue": {
+      "seen": 1.0,
+      "heldout": 0.975
+    },
+    "mean": {
+      "seen": 1.0,
+      "heldout": 0.965
+    }
+  },
+  "swap": null,
+  "swap_note": "tokenizer 未提供 encode_parts/decode_parts（或缺少 h_c/color_z 颜色分支），swap 不适用（A1/π-T/T-VAE）。",
+  "gates": {
+    "judge_calibrated": true,
+    "train_fail": false,
+    "tokenizer_pass": true,
+    "components": {
+      "seen_both_ge_0.95": {
+        "value": 1.0,
+        "threshold": 0.95,
+        "pass": true
+      },
+      "heldout_both_ge_0.90": {
+        "value": 1.0,
+        "threshold": 0.9,
+        "pass": true
+      },
+      "swap_required": false,
+      "swap_supported": false,
+      "swap_evaluated": false,
+      "swap_shape_ge_0.80": {
+        "value": null,
+        "threshold": 0.8,
+        "pass": false,
+        "applicable": false
+      },
+      "swap_color_ge_0.90": {
+        "value": null,
+        "threshold": 0.9,
+        "pass": false,
+        "applicable": false
+      }
+    }
+  }
+}

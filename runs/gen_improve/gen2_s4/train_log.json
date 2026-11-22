@@ -1,0 +1,65 @@
+{
+  "arm": "gen2",
+  "route_mask": true,
+  "params": 11112906,
+  "final_loss": 0.02118791453540325,
+  "final_flow_loss": 0.02118791453540325,
+  "final_probe_ce": null,
+  "probe": {
+    "final_ce": 0.0011966443853452802,
+    "train_acc": {
+      "left_shape": 1.0,
+      "right_shape": 1.0,
+      "left_hue": 1.0,
+      "right_hue": 1.0,
+      "mean": 1.0
+    },
+    "val_acc": {
+      "left_shape": 1.0,
+      "right_shape": 1.0,
+      "left_hue": 1.0,
+      "right_hue": 1.0,
+      "mean": 1.0
+    }
+  },
+  "dcfg": {
+    "width": 256,
+    "depth": 8,
+    "heads": 4,
+    "mlp_ratio": 4.0,
+    "n_slots": 64,
+    "prim_dim": 10,
+    "text_len": 24,
+    "text_width": 192,
+    "text_depth": 3,
+    "vocab_size": 20,
+    "dropout": 0.0,
+    "route_mask": true
+  },
+  "args": {
+    "arm": "gen2",
+    "ae": "runs\\controlled_bench\\tokenizers\\128\\tvae\\tvae_ae.pt",
+    "steps": 22000,
+    "batch": 64,
+    "lr": 0.0002,
+    "seed": 4,
+    "out": "runs\\gen_improve\\gen2_s4",
+    "pref": "data/prepared",
+    "prefix": "mo2_128",
+    "probe_lambda": 0.1,
+    "probe_steps": 1000,
+    "probe_lr": 0.001,
+    "probe_batch": 256,
+    "width": null,
+    "depth": null,
+    "heads": null,
+    "text_len": 24,
+    "text_width": 192,
+    "text_depth": 3,
+    "omit_prob": 0.0,
+    "text_drop": 0.1,
+    "log_every": 500,
+    "train_limit": 0,
+    "val_limit": 0
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "ckpt": "D:\\Pi\\runs\\factorization\\tokenizers\\a1\\a1_ae.pt",
+    "kind": "a1",
+    "cfg": {
+      "image_size": 128,
+      "in_ch": 3,
+      "width": 192,
+      "depth": 4,
+      "n_slots": 32,
+      "feat_dim": 16,
+      "coord_bands": 12,
+      "max_freq": 16.0,
+      "k_min": 4,
+      "prior_width": 0.2,
+      "comp_temp": 0.05,
+      "comp_power": 2.0,
+      "dec_width": 384,
+      "dec_layers": 5,
+      "refiner_ch": 32
+    },
+    "res": 128,
+    "prep": "D:\\Pi\\data\\prepared",
+    "prefix": "mo2_128",
+    "heldout_prefix": "mo2_128_tokenheldout",
+    "n_seen": 40,
+    "n_heldout": 200,
+    "n_val": 80,
+    "probe": true,
+    "swap": true,
+    "params_m": 2.961785,
+    "token_shape": [
+      32,
+      20
+    ],
+    "load_note": "pi.models.ae_registry.load_ae",
+    "device": "cuda",
+    "elapsed_sec": 20.2
+  },
+  "calibration": {
+    "n": 240,
+    "both_acc": 1.0,
+    "left_acc": 1.0,
+    "right_acc": 1.0,
+    "left_hue_acc": 1.0,
+    "left_shape_acc": 1.0,
+    "right_hue_acc": 1.0,
+    "right_shape_acc": 1.0,
+    "threshold": 0.99,
+    "calibrated_ok": true,
+    "verdict": "OK"
+  },
+  "psnr": {
+    "val": {
+      "mean": 22.324596405029297,
+      "std": 2.1831607818603516,
+      "pooled": 21.8448846390636,
+      "n": 80
+    },
+    "val_decode_std": 0.15067963302135468
+  },
+  "collapse": {
+    "val_psnr_db": 22.324596405029297,
+    "val_decode_std": 0.15067963302135468,
+    "criteria": "val PSNR >= 20 dB 且 val per-image decode std >= 0.02（docs/66 §5.6）",
+    "train_fail": false
+  },
+  "roundtrip": {
+    "seen": {
+      "n": 40,
+      "both_acc": 0.35,
+      "left_acc": 0.725,
+      "right_acc": 0.575,
+      "left_hue_acc": 1.0,
+      "left_shape_acc": 0.725,
+      "right_hue_acc": 1.0,
+      "right_shape_acc": 0.575,
+      "decode_std": 0.1501847803592682,
+      "psnr": {
+        "mean": 22.374053955078125,
+        "std": 2.2993321418762207,
+        "pooled": 21.89435123973749,
+        "n": 40
+      },
+      "token_shape": [
+        32,
+        20
+      ]
+    },
+    "heldout": {
+      "n": 200,
+      "both_acc": 0.03,
+      "left_acc": 0.33,
+      "right_acc": 0.355,
+      "left_hue_acc": 0.965,
+      "left_shape_acc": 0.345,
+      "right_hue_acc": 0.94,
+      "right_shape_acc": 0.355,
+      "decode_std": 0.15031984448432922,
+      "psnr": {
+        "mean": 21.097858428955078,
+        "std": 1.5817621946334839,
+        "pooled": 20.83203200089749,
+        "n": 200
+      },
+      "token_shape": [
+        32,
+        20
+      ]
+    }
+  },
+  "decomposition": {
+    "heldout_n": 200,
+    "counter_object": {
+      "n": 200,
+      "hue_acc": 0.915,
+      "shape_acc": 0.065,
+      "paired_acc": 0.05,
+      "cat_both_ok": 0.05,
+      "cat_hue_ok_shape_bad": 0.865,
+      "cat_shape_ok_hue_bad": 0.015,
+      "cat_both_bad": 0.07,
+      "snap_to_canonical_shape_rate": 0.9190751445086706
+    },
+    "partner_object": {
+      "n": 200,
+      "hue_acc": 0.99,
+      "shape_acc": 0.635,
+      "paired_acc": 0.635
+    }
+  },
+  "mask_iou": null,
+  "probe_hue": {
+    "feature": "full_latent",
+    "n_train": 600,
+    "n_seen": 40,
+    "n_heldout": 200,
+    "dim": 640,
+    "left_hue": {
+      "seen": 1.0,
+      "heldout": 0.87
+    },
+    "right_hue": {
+      "seen": 1.0,
+      "heldout": 0.835
+    },
+    "mean": {
+      "seen": 1.0,
+      "heldout": 0.8525
+    }
+  },
+  "swap": null,
+  "swap_note": "tokenizer 未提供 encode_parts/decode_parts（或缺少 h_c/color_z 颜色分支），swap 不适用（A1/π-T/T-VAE）。",
+  "gates": {
+    "judge_calibrated": true,
+    "train_fail": false,
+    "tokenizer_pass": false,
+    "components": {
+      "seen_both_ge_0.95": {
+        "value": 0.35,
+        "threshold": 0.95,
+        "pass": false
+      },
+      "heldout_both_ge_0.90": {
+        "value": 0.03,
+        "threshold": 0.9,
+        "pass": false
+      },
+      "swap_required": false,
+      "swap_supported": false,
+      "swap_evaluated": false,
+      "swap_shape_ge_0.80": {
+        "value": null,
+        "threshold": 0.8,
+        "pass": false,
+        "applicable": false
+      },
+      "swap_color_ge_0.90": {
+        "value": null,
+        "threshold": 0.9,
+        "pass": false,
+        "applicable": false
+      }
+    }
+  }
+}
