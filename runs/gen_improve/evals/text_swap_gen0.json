@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "ckpt": "D:\\Pi\\runs\\controlled_bench\\gens\\128\\tvae_s0\\gen.pt",
+    "ae": "runs\\controlled_bench\\tokenizers\\128\\tvae\\tvae_ae.pt",
+    "tokenizer": null,
+    "res": 128,
+    "seed": 0,
+    "n_scenes": 40
+  },
+  "orig": {
+    "both_acc": 1.0,
+    "shape_acc": 1.0,
+    "hue_acc": 1.0,
+    "left_shape_acc": 1.0,
+    "right_shape_acc": 1.0
+  },
+  "shape_swap_can": {
+    "both_acc": 1.0,
+    "shape_acc": 1.0,
+    "hue_acc": 1.0,
+    "left_shape_acc": 1.0,
+    "right_shape_acc": 1.0
+  },
+  "shape_keep_old": 0.0
+}
