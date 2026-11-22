@@ -2,7 +2,7 @@
   "description": "P1 tokenizer heldout：200 个**唯一** counterfactual 场景（恰好一个物体为 counter 配对，另一个为 canonical 配对；每个 counter 配对左右各 5 次）。仅用于 tokenizer heldout roundtrip / shape-hue 分解评估，不参与任何训练。",
   "n": 200,
   "unique_scene_count": 200,
-  "res": 128,
+  "res": 256,
   "render_seed": 20261121,
   "reserved_train_val_test_render_seeds": [
     22345,
@@ -12,7 +12,7 @@
   ],
   "render_seed_disjoint_from_existing": true,
   "shapes_per_hue": 2,
-  "prefix": "mo2_128_tokenheldout",
+  "prefix": "mo2_256_tokenheldout",
   "factor_names": [
     "left_hue",
     "left_shape",
@@ -445,20 +445,20 @@
   },
   "files": {
     "imgs": {
-      "path": "D:\\Pi\\data\\prepared\\mo2_128_tokenheldout_imgs.npy",
+      "path": "D:\\Pi\\data\\prepared\\mo2_256_tokenheldout_imgs.npy",
       "shape": [
         200,
-        128,
-        128,
+        256,
+        256,
         3
       ],
       "dtype": "uint8",
-      "bytes": 9830528,
-      "sha256": "991a02477cde903138f683c5cb39b412339e757e76721e0fb790182ee4d6d8b3",
-      "file_sha256": "20714991b87cf5fba0ad8bf4532dcfd9f13434777b08830bd0fe7d336849fb11"
+      "bytes": 39321728,
+      "sha256": "8f2b74fd5c8b1b5ac75af5d63a8b22bbac3df1d18e5e15c8748ecec424aa27d9",
+      "file_sha256": "618cb7bd5e8b06bd77b47fcef4350a2ee2027a80ac3d46f56cca52ff4ae0bd69"
     },
     "labels": {
-      "path": "D:\\Pi\\data\\prepared\\mo2_128_tokenheldout_labels.npy",
+      "path": "D:\\Pi\\data\\prepared\\mo2_256_tokenheldout_labels.npy",
       "shape": [
         200,
         6
@@ -469,7 +469,7 @@
       "file_sha256": "95d942e141a3e7b516ff6a258eb824e84035c4adc34c9526408d8654c420d115"
     },
     "which": {
-      "path": "D:\\Pi\\data\\prepared\\mo2_128_tokenheldout_which.npy",
+      "path": "D:\\Pi\\data\\prepared\\mo2_256_tokenheldout_which.npy",
       "shape": [
         200
       ],
