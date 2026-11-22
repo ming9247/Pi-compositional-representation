@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>π 完整版架构图解</title>
+<style>
+  :root{
+    --ink:#1b2436; --muted:#5b667a; --line:#dfe6ef;
+    --frozen:#eaf1ff; --frozen-b:#9db8f0;
+    --pi:#fff2e4; --pi-b:#e8a86a;
+    --data:#eafaf0; --data-b:#8fd19e;
+    --out:#f4ecff; --out-b:#bd9bea;
+    --samp:#eef7ff; --samp-b:#8fc2ec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:30px 34px;background:#ffffff;color:var(--ink);
+    font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;width:1200px;}
+  h1{font-size:23px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:12.5px;margin-bottom:20px}
+  .panel{border:1px solid var(--line);border-radius:14px;padding:16px 20px 18px;margin-bottom:22px;
+    box-shadow:0 4px 16px rgba(20,35,70,.06)}
+  .panel h2{font-size:15px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  .tag{font-size:11px;font-weight:600;background:#1b2436;color:#fff;border-radius:999px;padding:2px 9px}
+  .flow{display:flex;align-items:stretch;gap:9px;flex-wrap:nowrap}
+  .box{flex:1 1 0;border:1px solid var(--line);border-radius:10px;padding:9px 8px;text-align:center;
+    display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .box .name{font-size:12.5px;font-weight:600;line-height:1.2}
+  .box .shape{font-family:Consolas,monospace;font-size:10.5px;color:#3b4a63;margin-top:3px;word-break:break-word}
+  .frozen{background:var(--frozen);border-color:var(--frozen-b)}
+  .pi{background:var(--pi);border-color:var(--pi-b)}
+  .data{background:var(--data);border-color:var(--data-b)}
+  .out{background:var(--out);border-color:var(--out-b)}
+  .samp{background:var(--samp);border-color:var(--samp-b)}
+  .arrow{flex:0 0 auto;align-self:center;color:#93a0b5;font-size:20px;font-weight:700;padding:0 1px}
+  .lock{font-size:10px;color:#7c8798;margin-top:2px}
+  .badges{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .badge{font-size:10.5px;border-radius:8px;padding:4px 9px;background:#fff;border:1px dashed var(--pi-b);color:#a8621f}
+  .badge b{color:#7a3f0c}
+  .two{display:flex;gap:22px}
+  .col{flex:1 1 0;min-width:0}
+  .lab{font-size:11px;color:var(--muted);margin:0 0 6px;font-weight:600;letter-spacing:.3px}
+  .note{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.5}
+  .note b{color:#8a5410}
+  .vflow{display:flex;flex-direction:column;gap:7px}
+  .hrow{display:flex;align-items:stretch;gap:8px}
+  .dash{border-style:dashed}
+  .foot{color:var(--muted);font-size:11px;margin-top:6px}
+</style>
+</head>
+<body>
+  <h1>π 完整版架构 v1 · 面向真实照片域 256²</h1>
+  <div class="sub">route A 收口下的架构定稿（不启动新云端训练）｜共享冻结 VAE + CLIP，唯一变量 = 生成骨干 π｜图例：<span style="color:#3f6fd0">冻结</span> / <span style="color:#b06a1e">π 可训练模块</span> / <span style="color:#3f9a63">数据张量</span></div>
+
+  <!-- Panel A -->
+  <div class="panel">
+    <h2><span class="tag">A</span> 端到端生成架构（256² → latent 32×32 → 生成 → 解码）</h2>
+    <div class="flow">
+      <div class="box data"><div class="name">图像 x</div><div class="shape">3×256×256</div></div>
+      <div class="arrow">→</div>
+      <div class="box frozen"><div class="name">Frozen SD-VAE<br>Encoder</div><div class="shape">4×32×32</div><div class="lock">🔒 requires_grad=False</div></div>
+      <div class="arrow">→</div>
+      <div class="box data"><div class="name">latent z</div><div class="shape">4×32×32</div></div>
+      <div class="arrow">→</div>
+      <div class="box frozen"><div class="name">Tokenize<br>patch 2 / 4</div><div class="shape">256tok×16 / 64tok×64</div></div>
+      <div class="arrow">→</div>
+      <div class="box pi"><div class="name">π Generator<br>(PiV2 backbone ×L)</div><div class="shape">几何注意力｜文本算子｜g_c</div></div>
+      <div class="arrow">→</div>
+      <div class="box pi"><div class="name">Velocity<br>Head</div><div class="shape">v = dz/dt</div></div>
+      <div class="arrow">→</div>
+      <div class="box samp"><div class="name">ODE Sampler<br>Euler/Heun · CFG</div><div class="shape">N steps</div></div>
+      <div class="arrow">→</div>
+      <div class="box data"><div class="name">ẑ</div><div class="shape">4×32×32</div></div>
+      <div class="arrow">→</div>
+      <div class="box frozen"><div class="name">Frozen SD-VAE<br>Decoder</div><div class="lock">🔒</div></div>
+      <div class="arrow">→</div>
+      <div class="box out"><div class="name">生成图</div><div class="shape">3×256×256</div></div>
+    </div>
+
+    <div class="flow" style="margin-top:12px">
+      <div class="box data" style="flex:0 0 150px"><div class="name">Caption</div></div>
+      <div class="arrow">→</div>
+      <div class="box frozen" style="flex:0 0 210px"><div class="name">Frozen CLIP Text<br>ViT-L/14</div><div class="shape">c_tok (B,77,768) · c_pool</div><div class="lock">🔒 全程冻结</div></div>
+      <div class="arrow">→</div>
+      <div class="box pi" style="flex:1"><div class="name">text_proj → 文本交叉注意力（每个 block）</div><div class="shape">ctx = W·c_tok  (B,77,width)</div></div>
+      <div class="arrow">→</div>
+      <div class="box pi" style="flex:1"><div class="name">OperatorHead → FiLM + 低秩 A(c)=UVᵀ</div><div class="shape">scale/shift · rank r=8</div></div>
+    </div>
+
+    <div class="badges">
+      <div class="badge"><b>① 几何感知注意力</b>：bias_ij = −‖μ_i−μ_j‖²/(2σ_iσ_j)（Mahalanobis 局部性）</div>
+      <div class="badge"><b>② 文本算子</b>：FiLM + 低秩变换（有界版 0.5·tanh，LayerScale 零初始化）</div>
+      <div class="badge"><b>③ g_c 概念隶属头</b>：可训练求交 ∏ g_c（非推理期 CFG）</div>
+    </div>
+    <div class="note">默认（真实域）：<b>冻结 VAE latent + patch 化</b>；<b>π 骨干唯一变量</b>。生成在 latent 空间做 Rectified-Flow，解码由冻结 VAE 完成 → 可复用现有 DiT/MMDiT 的全部评测协议与基线。</div>
+  </div>
+
+  <!-- Panel B -->
+  <div class="panel">
+    <h2><span class="tag">B</span> π 因子化 tokenizer（color-blind · 合成域可选模块，真实域需分割/深度才启用）</h2>
+    <div class="two">
+      <div class="col">
+        <div class="vflow">
+          <div class="hrow">
+            <div class="box data" style="flex:0 0 120px"><div class="name">图像 x</div><div class="shape">(B,3,128²/256²)</div></div>
+            <div class="arrow" style="align-self:center">→</div>
+            <div class="box frozen dash" style="flex:1"><div class="name">Shape 分支输入：前景 mask(+edge)</div><div class="shape">2 通道 · 由 |x−bg| 前景差得到 · color-blind</div></div>
+          </div>
+          <div class="hrow">
+            <div class="box pi" style="flex:1"><div class="name">FuncEncoder(shape)</div><div class="shape">→ μ (2) · σ (2) · h_s (8)</div></div>
+            <div class="box pi" style="flex:1"><div class="name">FuncEncoder(color, 窄)</div><div class="shape">RGB → 仅取 h_c (8)</div></div>
+          </div>
+          <div class="hrow">
+            <div class="box data" style="flex:1"><div class="name">token = [μ₂ │ σ₂ │ h_s8 │ h_c8]</div><div class="shape">32 slots × 20 = 640 维</div></div>
+          </div>
+          <div class="box pi"><div class="name">PiFactorDecoder（Fourier 坐标 + 马氏局部性 attention）</div><div class="shape">occupancy S ← h_s ；per-slot color C ← h_c</div></div>
+          <div class="box out"><div class="name">I = S·C + (1−S)·B</div><div class="shape">合成图（B,3,H,W）</div></div>
+        </div>
+      </div>
+      <div class="col" style="flex:0 0 300px">
+        <div class="note" style="font-size:11.5px">
+          <b>为什么 color-blind 是承重设计：</b><br>
+          · 共享 RGB encoder → 形状泄漏颜色 → counter (hue,shape) 组合把形状推回 canonical（heldout 0.155）；<br>
+          · 改为 shape 分支只吃 mask+edge（不看 RGB）→ heldout 0.155→0.970、hue probe 0.745→0.075。<br><br>
+          <b>局限：</b>S-mask 需已知固定背景（合成域专用）。真实照片域默认<b>不用</b>；若接入分割/深度估计得到前景 mask，可作为可选增强（需另立预注册验证）。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel C -->
+  <div class="panel">
+    <h2><span class="tag">C</span> 训练 / 采样时序（速度基线在这两处测：训练 it/s、出图 s/img）</h2>
+    <p class="lab">训练（Training · Rectified Flow）</p>
+    <div class="flow">
+      <div class="box data"><div class="name">x</div><div class="shape">(B,3,H,W)</div></div>
+      <div class="arrow">→</div>
+      <div class="box frozen"><div class="name">VAE enc</div><div class="lock">frozen</div></div>
+      <div class="arrow">→</div>
+      <div class="box data"><div class="name">z₀ · tokens</div></div>
+      <div class="arrow">→</div>
+      <div class="box data"><div class="name">采样 t, z_t</div><div class="shape">logit-normal</div></div>
+      <div class="arrow">→</div>
+      <div class="box pi"><div class="name">π gen 预测 v</div></div>
+      <div class="arrow">→</div>
+      <div class="box pi"><div class="name">flow loss ‖v−(z₁−z₀)‖²</div><div class="shape">(+ 可选 probe / g_c BCE)</div></div>
+      <div class="arrow">→</div>
+      <div class="box pi"><div class="name">AdamW + EMA 0.999</div><div class="shape">bf16 · grad clip 1.0</div></div>
+    </div>
+    <p class="lab" style="margin-top:14px">采样（Inference）</p>
+    <div class="flow">
+      <div class="box data"><div class="name">caption</div></div>
+      <div class="arrow">→</div>
+      <div class="box frozen"><div class="name">CLIP</div><div class="lock">frozen</div></div>
+      <div class="arrow">→</div>
+      <div class="box data"><div class="name">cond</div></div>
+      <div class="arrow">→</div>
+      <div class="box data"><div class="name">z_T ~ N(0,I)</div></div>
+      <div class="arrow">→</div>
+      <div class="box samp"><div class="name">Euler N steps · CFG w</div><div class="shape">批处理 cond/uncond</div></div>
+      <div class="arrow">→</div>
+      <div class="box data"><div class="name">z₀</div></div>
+      <div class="arrow">→</div>
+      <div class="box frozen"><div class="name">VAE dec</div><div class="lock">frozen</div></div>
+      <div class="arrow">→</div>
+      <div class="box out"><div class="name">图</div></div>
+    </div>
+    <div class="note">速度指标定义：<b>训练 it/s</b> = optimizer step 数 / 秒（固定 batch、bf16、含/不含 VAE 编码两种口径）；<b>出图 s/img</b> = 固定 steps &amp; cfg 下单张图端到端墙钟（含文本编码+采样+解码），batch=1 与 batch=8 各测一次。</div>
+  </div>
+
+  <div class="foot">生成：docs/75 完整版 π 架构 v1 配套图解 · 2026-11-22 · 本图仅描述架构，不代表已训练/已过门；256² tokenizer 门与生成地板门见 M2。</div>
+</body>
+</html>

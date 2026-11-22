@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "latents": "D:\\Pi\\runs\\real\\qwen15k\\latents.npy",
+    "images": "D:\\Pi\\runs\\c2_go_no_go\\images_256.npy",
+    "manifest": "D:\\Pi\\runs\\real\\qwen15k\\manifest.json",
+    "val_slice": [
+      256,
+      768
+    ],
+    "n": 512,
+    "scaling_factor": 0.18215,
+    "batch": 8,
+    "device": "cuda",
+    "elapsed_sec": 79.8,
+    "convention_used": "direct",
+    "manifest_recon_psnr_mean": 27.718839645385742
+  },
+  "results_by_convention": {
+    "destd": {
+      "psnr_mean": 18.8617,
+      "psnr_std": 2.7035,
+      "psnr_min": 11.0178,
+      "psnr_max": 32.6527,
+      "pooled_mse_psnr": 18.1412
+    },
+    "direct": {
+      "psnr_mean": 27.447,
+      "psnr_std": 4.1628,
+      "psnr_min": 15.6654,
+      "psnr_max": 43.8562,
+      "pooled_mse_psnr": 25.7393
+    }
+  },
+  "latent_stats": {
+    "n": 512,
+    "channel_mean": [
+      0.11089,
+      -0.57097,
+      0.24185,
+      0.29017
+    ],
+    "channel_std": [
+      0.90542,
+      1.07254,
+      0.82627,
+      0.70321
+    ],
+    "min": -5.3477,
+    "max": 7.1602,
+    "nan": false,
+    "participation_ratio": 18.32,
+    "rank_99pct": 480,
+    "flat_dim": 4096
+  },
+  "gate": {
+    "name": "A-1 VAE 256² recon",
+    "threshold_psnr": 27.0,
+    "psnr_mean": 27.447,
+    "pass": true
+  }
+}

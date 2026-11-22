@@ -1,6 +1,6 @@
 {
   "schema_version": "paper_evidence_index_v1",
-  "generated_utc": "2026-11-21T00:00:00Z",
+  "generated_utc": "2026-11-22T13:40:00Z",
   "note": "Paper/technical-report evidence pack. Paths relative to D:\\Pi. Every headline number in docs/61 should map to an entry here.",
   "headline_results": {
     "mo2_G2": {
@@ -14,12 +14,27 @@
     },
     "step1": {
       "R_cfg1.0": 0.6582018491511935,
-      "R_ci95": [0.609154726042304, 0.7070198483671403],
+      "R_ci95": [
+        0.609154726042304,
+        0.7070198483671403
+      ],
       "guard_ratio": 0.9076186734386998,
       "blind_pass": false,
       "verdict": "FAIL",
       "protocol_verdict": "STEP1-FAIL",
       "source": "runs/genfloor/dit_p2_s0/step1_verdict.json"
+    },
+    "M2_local_gate": {
+      "A1_vae_psnr_mean": 27.447,
+      "A1_pooled_mse_psnr": 25.739,
+      "A2_heldout_G1": 1.0,
+      "A2_heldout_psnr": 35.03,
+      "QB_n_caps": 16,
+      "QB_recognizable_ai": 0,
+      "QB_R": 0.2895,
+      "QB_seed_guard": 0.9129,
+      "verdict": "M2-GENFLOOR-FAIL",
+      "M3": "not_started"
     }
   },
   "files": [
@@ -197,6 +212,41 @@
       "bytes": 11588,
       "sha256": "8D9437858A3C7CBB6C52758BC9FE75B489E77C3FD1A69875A39B8CE7D625678B",
       "role": "negative-result closeout"
+    },
+    {
+      "id": "E16",
+      "path": "runs/m2/vae_recon_256.json",
+      "bytes": 1329,
+      "sha256": "6AE582F7773D859C4883616382587D556C501EC25D6704912B914EB00FB7B563",
+      "role": "M2-A-1 frozen SD-VAE 256^2 recon gate (val[256:768] 512 imgs; PSNR 27.447dB pooled 25.739; PASS)"
+    },
+    {
+      "id": "E16b",
+      "path": "runs/m2/qb/samples/pi_v2a/metrics.json",
+      "bytes": 269,
+      "sha256": "93DF60EA5A15468C1E1493615DFFEA74C44D8165013DC765563797512A464E55",
+      "role": "M2-Q-B pi_v2a 256^2 20k smoke: R=0.2895, same-caption seed RMS 0.9129 (16 caps x4 seeds); AI prescreen 0/16 recognizable"
+    },
+    {
+      "id": "E16c",
+      "path": "docs/77_M2_本地过门_结果.md",
+      "bytes": 10345,
+      "sha256": "291ABA5EA6A471CCCD5FDEBC2879B69A9451826A44BBF85CA9C49E3200A1ADA0",
+      "role": "M2 local gate result writeup (A-1 PASS / A-2 PASS / Q-B FAIL)"
+    },
+    {
+      "id": "E16d",
+      "path": "runs/m2/a2cb_256_eval/eval.json",
+      "bytes": 5707,
+      "sha256": "D447DA5545B62E72F99743C9610BEA2E9ED83B95BD6642A538EB556D6312C17C",
+      "role": "M2-A-2 A2-CB 256^2 tokenizer gate: heldout roundtrip G1=1.000, PSNR 35.03, hue probe 0.075/0.090, swap 0.975 (PASS)"
+    },
+    {
+      "id": "E16e",
+      "path": "runs/m2/a2cb_256/a2cb_ae.pt",
+      "bytes": 10093945,
+      "sha256": "4BACB1DBBE4B16DC665E7CB510417EB832DA358A0D5B14992B12F2AF6ED261A8",
+      "role": "M2-A-2 A2-CB 256^2 tokenizer checkpoint (2.311M)"
     }
   ]
 }
