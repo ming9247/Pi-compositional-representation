@@ -1,6 +1,6 @@
 {
   "schema_version": "paper_evidence_index_v1",
-  "generated_utc": "2026-11-23T04:15:00Z",
+  "generated_utc": "2026-11-23T20:40:00Z",
   "note": "Paper/technical-report evidence pack. Paths relative to D:\\Pi. Every headline number in docs/61 should map to an entry here.",
   "headline_results": {
     "mo2_G2": {
@@ -254,6 +254,27 @@
       "bytes": 981,
       "sha256": "9387469DF7EFE7EF7C01933AA8A832E09B1D1AEC9A5891599AA65E90DBA23D93",
       "role": "docs/75 M1 speed: D2 patch2 vs patch4 token-budget ablation + batch sampling sweep + VAE encode rate (2026-11-23)"
+    },
+    {
+      "id": "E18",
+      "path": "docs/79_M3_云端放大_结果.md",
+      "bytes": 8452,
+      "sha256": "ECAD8AE2C6E4FAC9D20F11D7FC518A113EBC3A9D654176D7A945916D67C12A0E",
+      "role": "M3 cloud Arm-A result: pi_v2a L 148M, qwen15k, 60k, 5090; AI prescreen 8/16 recognizable (M3-PASS provisional)"
+    },
+    {
+      "id": "E18b",
+      "path": "runs/m3/cloud/samples/pi_v2a/metrics.json",
+      "bytes": 255,
+      "sha256": "8B07641F81D08E49463F8A26882BE84AC81A89AA796B834660D938A66A16B801",
+      "role": "M3 sampling metrics: R=1.095, same-caption seed RMS 1.030 (16 caps x4 seeds)"
+    },
+    {
+      "id": "E18c",
+      "path": "runs/m3/cloud/train_run_info.json",
+      "bytes": 1104,
+      "sha256": "969D30442359A77AF57CFE9DF22A1001D5874392FF36E65868C9EB713C3A6D41",
+      "role": "M3 training run info + deviations (bounded op, geo_cap, lr1e-4)"
     }
   ]
 }

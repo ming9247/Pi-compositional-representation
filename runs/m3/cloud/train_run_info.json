@@ -1,0 +1,21 @@
+{
+  "mission_id": "2124891023259627520",
+  "gpu": "RTX5090 32GB (Cephalon ssh_time)",
+  "ssh": "wp08.unicorn.org.cn:39523 user=cme5g3",
+  "discount": "23:00-06:00 6折 => ~1.52 CNY/h",
+  "dataset": "qwen15k built on server from ModelScope part_aa (latents) + uploaded text_emb/caps/split/manifest",
+  "arm": "pi_v2a L (w512/d24/h8, 148.53M), patch2 256tok x16, text_mask, text_dropout0.1",
+  "train_config": "v2_op_mode=bounded, v2_geo_cap=True, v2_pos=none, lr=1e-4, ema=0.9995, steps=60000, batch=32, pred=v, val_every=2000, save_best",
+  "out_dir": "/home/cme5g3/pi/runs/m3/cloud/pi_v2a_L_bounded_s0",
+  "log": "/home/cme5g3/pi/runs/m3/cloud/train.log",
+  "deviations_vs_docs78": [
+    "v2_op_mode=bounded (required for 24-layer stability; legacy diverged NaN at 1e-4 and degraded to ~2.0 at 5e-5)",
+    "v2_geo_cap=True (bound geometry bias)",
+    "lr=1e-4 (bounded formulation is stable at 1e-4)"
+  ],
+  "discarded_runs": [
+    "legacy lr1e-4: NaN at ~1000",
+    "legacy lr5e-5+geo_cap: loss plateau ~2.0 (no learning) by 13k -> killed"
+  ],
+  "eta_note": "bounded ~6.8-7.3 it/s => ~2.3h for 60k"
+}
