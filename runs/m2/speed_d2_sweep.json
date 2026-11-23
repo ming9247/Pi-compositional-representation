@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "date": "2026-11-23",
+    "device": "RTX 4060 Laptop 8.6GB",
+    "preset": "M (w384/d12/h6, 43.97M)",
+    "dtype": "bf16",
+    "tool": "scripts/bench_pi_speed.py (bare model; no VAE in training loop)",
+    "note": "D2 token-budget speed ablation + batch sampling sweep + VAE encode rate (docs/75 §6.6)"
+  },
+  "patch2_256tok": {
+    "train_samples_per_s": {"B32": 233.2, "B48": 234.0, "B64": 227.8},
+    "sample_30step_s_per_img": {"b8": 0.0386, "b16": 0.0364, "b32": 0.0357, "b64": 0.0426},
+    "gate_6_4": "train>=300: NO (card limit ~234); sample<=0.03: NO (0.036)"
+  },
+  "patch4_64tok": {
+    "train_samples_per_s": {"B32": 504.2, "B64": 809.0},
+    "sample_30step_s_per_img": {"b16": 0.0273, "b32": 0.0123},
+    "gate_6_4": "train>=300: YES; sample<=0.03: YES"
+  },
+  "vae_encode": {
+    "res": 256, "batch": 16, "imgs_per_s": 21.1,
+    "note": "frozen SD-VAE encode; pipeline uses precomputed latents so training throughput uses bare-model numbers"
+  }
+}
