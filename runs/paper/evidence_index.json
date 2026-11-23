@@ -1,6 +1,6 @@
 {
   "schema_version": "paper_evidence_index_v1",
-  "generated_utc": "2026-11-22T15:40:00Z",
+  "generated_utc": "2026-11-23T04:15:00Z",
   "note": "Paper/technical-report evidence pack. Paths relative to D:\\Pi. Every headline number in docs/61 should map to an entry here.",
   "headline_results": {
     "mo2_G2": {
@@ -247,6 +247,13 @@
       "bytes": 10093945,
       "sha256": "4BACB1DBBE4B16DC665E7CB510417EB832DA358A0D5B14992B12F2AF6ED261A8",
       "role": "M2-A-2 A2-CB 256^2 tokenizer ckpt (2.311M)"
+    },
+    {
+      "id": "E17",
+      "path": "runs/m2/speed_d2_sweep.json",
+      "bytes": 981,
+      "sha256": "9387469DF7EFE7EF7C01933AA8A832E09B1D1AEC9A5891599AA65E90DBA23D93",
+      "role": "docs/75 M1 speed: D2 patch2 vs patch4 token-budget ablation + batch sampling sweep + VAE encode rate (2026-11-23)"
     }
   ]
 }
