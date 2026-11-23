@@ -40,7 +40,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-CLIP_LOCAL = r"D:\Pi\.cache\clip-vit-large-patch14"
+CLIP_LOCAL = os.environ.get("PI_CLIP_LOCAL", r"D:\Pi\.cache\clip-vit-large-patch14")
 DEFAULT_TAR = ROOT / "data" / "qwen_image" / "tars" / "diffusion_db.tar.part_aa"
 DEFAULT_CAPS = ROOT / "data" / "qwen_image" / "meta" / "image_captions.jsonl"
 DEFAULT_IMAGES = ROOT / "data" / "qwen_image" / "images"
