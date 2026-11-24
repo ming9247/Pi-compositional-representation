@@ -13,6 +13,11 @@ OUT = r"D:\Pi\runs\m3\cloud\blind\blind_review.html"
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
 meta = json.load(open(os.path.join(SAMPLES, "meta.json"), encoding="utf-8"))
+CAPS16 = json.load(open(r"D:\Pi\runs\m2\qb\caps16.json", encoding="utf-8"))
+CAPSFULL = json.load(open(r"D:\Pi\runs\real\qwen15k\caps_full.json", encoding="utf-8"))
+_zh = {}
+for i, gi in enumerate(CAPS16["indices"]):
+    _zh[i] = (CAPSFULL[gi].get("caption_zh") or "")
 items = []
 for m in meta:
     p = os.path.join(SAMPLES, m["file"])
@@ -21,6 +26,7 @@ for m in meta:
         "cap_idx": int(m["cap_idx"]),
         "seed": int(m["seed"]),
         "caption": m["caption"],
+        "caption_zh": _zh.get(int(m["cap_idx"]), ""),
         "src": "data:image/png;base64," + b64,
     })
 data_json = json.dumps(items, ensure_ascii=False)
@@ -41,6 +47,7 @@ TEMPLATE = r"""<!doctype html>
  .card{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:16px;margin-top:14px}
  .cap{font-size:16px;line-height:1.6;background:#f0f6ff;border-left:4px solid #2563eb;padding:10px 12px;border-radius:8px}
  .cap b{color:#1d4ed8}
+ .capzh{font-size:16px;line-height:1.6;color:#0f172a;margin-top:4px}
  .imgbox{text-align:center;margin:14px 0}
  .imgbox img{width:100%;max-width:420px;image-rendering:auto;border-radius:10px;border:1px solid #ddd}
  .row{display:flex;gap:12px;justify-content:center;margin-top:8px}
@@ -73,7 +80,7 @@ TEMPLATE = r"""<!doctype html>
   </div>
   <div class="bar"><i id="prog"></i></div>
   <div class="card">
-    <div class="cap">caption：<b id="cap"></b></div>
+    <div class="cap">caption：<b id="cap"></b><div class="capzh" id="capzh"></div></div>
     <div class="imgbox"><img id="img" alt="generated"></div>
     <div class="row">
       <button class="btn yes" id="yes">是（可辨认）</button>
@@ -123,6 +130,7 @@ function render(){
   const it = DATA[order[idx]];
   $("qno").textContent=idx+1; $("qtotal").textContent=order.length;
   $("cap").textContent=it.caption;
+  $("capzh").textContent=it.caption_zh||"";
   $("img").src=it.src;
   $("prog").style.width=(100*idx/order.length)+"%";
   save();
