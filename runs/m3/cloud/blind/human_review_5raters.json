@@ -1,0 +1,249 @@
+{
+  "n_reviewers": 5,
+  "n_items": 16,
+  "per_reviewer": [
+    {
+      "reviewer": "荷鲁斯",
+      "per_caption_yes": 14,
+      "per_caption_rate": 0.875,
+      "per_caption_wilson": [
+        0.6398,
+        0.965
+      ],
+      "per_image_yes": 40,
+      "per_image_n": 64,
+      "per_image_rate": 0.625,
+      "per_image_wilson": [
+        0.5025,
+        0.7333
+      ]
+    },
+    {
+      "reviewer": "echo",
+      "per_caption_yes": 4,
+      "per_caption_rate": 0.25,
+      "per_caption_wilson": [
+        0.1018,
+        0.495
+      ],
+      "per_image_yes": 8,
+      "per_image_n": 64,
+      "per_image_rate": 0.125,
+      "per_image_wilson": [
+        0.0647,
+        0.2277
+      ]
+    },
+    {
+      "reviewer": "reviewerB_截图104858",
+      "per_caption_yes": 2,
+      "per_caption_rate": 0.125,
+      "per_caption_wilson": [
+        0.035,
+        0.3602
+      ],
+      "per_image_yes": 7,
+      "per_image_n": 64,
+      "per_image_rate": 0.1094,
+      "per_image_wilson": [
+        0.054,
+        0.209
+      ]
+    },
+    {
+      "reviewer": "小胖猫",
+      "per_caption_yes": 5,
+      "per_caption_rate": 0.3125,
+      "per_caption_wilson": [
+        0.1416,
+        0.556
+      ],
+      "per_image_yes": 11,
+      "per_image_n": 64,
+      "per_image_rate": 0.1719,
+      "per_image_wilson": [
+        0.0988,
+        0.2821
+      ]
+    },
+    {
+      "reviewer": "reviewerD_截图114051",
+      "per_caption_yes": 5,
+      "per_caption_rate": 0.3125,
+      "per_caption_wilson": [
+        0.1416,
+        0.556
+      ],
+      "per_image_yes": 15,
+      "per_image_n": 64,
+      "per_image_rate": 0.2344,
+      "per_image_wilson": [
+        0.1475,
+        0.3513
+      ]
+    }
+  ],
+  "pooled": {
+    "per_caption_rate": 0.375,
+    "per_caption_yes": 30,
+    "per_caption_n": 80,
+    "per_caption_wilson": [
+      0.2769,
+      0.4845
+    ],
+    "per_image_rate": 0.2531,
+    "per_image_yes": 81,
+    "per_image_n": 320,
+    "per_image_wilson": [
+      0.2086,
+      0.3035
+    ],
+    "median_per_caption_rate": 0.3125,
+    "n_reviewers_pass_50": 1
+  },
+  "fleiss_kappa": 0.04,
+  "cap_votes": [
+    {
+      "cap_idx": 0,
+      "votes_any_yes": 3,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯",
+        "小胖猫",
+        "reviewerD_截图114051"
+      ]
+    },
+    {
+      "cap_idx": 1,
+      "votes_any_yes": 1,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯"
+      ]
+    },
+    {
+      "cap_idx": 2,
+      "votes_any_yes": 2,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯",
+        "reviewerB_截图104858"
+      ]
+    },
+    {
+      "cap_idx": 3,
+      "votes_any_yes": 3,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯",
+        "echo",
+        "小胖猫"
+      ]
+    },
+    {
+      "cap_idx": 4,
+      "votes_any_yes": 1,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯"
+      ]
+    },
+    {
+      "cap_idx": 5,
+      "votes_any_yes": 1,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "echo"
+      ]
+    },
+    {
+      "cap_idx": 6,
+      "votes_any_yes": 3,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯",
+        "小胖猫",
+        "reviewerD_截图114051"
+      ]
+    },
+    {
+      "cap_idx": 7,
+      "votes_any_yes": 0,
+      "n_raters": 5,
+      "reviewers_yes": []
+    },
+    {
+      "cap_idx": 8,
+      "votes_any_yes": 2,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯",
+        "echo"
+      ]
+    },
+    {
+      "cap_idx": 9,
+      "votes_any_yes": 2,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯",
+        "小胖猫"
+      ]
+    },
+    {
+      "cap_idx": 10,
+      "votes_any_yes": 1,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯"
+      ]
+    },
+    {
+      "cap_idx": 11,
+      "votes_any_yes": 2,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯",
+        "reviewerD_截图114051"
+      ]
+    },
+    {
+      "cap_idx": 12,
+      "votes_any_yes": 1,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯"
+      ]
+    },
+    {
+      "cap_idx": 13,
+      "votes_any_yes": 1,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯"
+      ]
+    },
+    {
+      "cap_idx": 14,
+      "votes_any_yes": 2,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯",
+        "reviewerD_截图114051"
+      ]
+    },
+    {
+      "cap_idx": 15,
+      "votes_any_yes": 5,
+      "n_raters": 5,
+      "reviewers_yes": [
+        "荷鲁斯",
+        "echo",
+        "reviewerB_截图104858",
+        "小胖猫",
+        "reviewerD_截图114051"
+      ]
+    }
+  ],
+  "verdict": "M3-FAIL"
+}
