@@ -268,6 +268,7 @@ def main():
                          "有效 batch=batch×grad_accum；1=旧行为（每步一次 optimizer.step）")
     ap.add_argument("--log_every", type=int, default=500)
     ap.add_argument("--ckpt_every", type=int, default=0, help="每 N 步存一次可续训 checkpoint（0=不存）")
+    ap.add_argument("--snap_every", type=int, default=0, help="每 N 步另存 model 格式快照 snap_{step}.pt（EMA 权重，可直接被 sample_v3 采样）；0=不存")
     ap.add_argument("--resume", default="", help="从 ckpt.pt 续训")
     args = ap.parse_args()
     if not 0.0 <= args.text_dropout <= 1.0:
@@ -640,6 +641,14 @@ def main():
 
         if args.ckpt_every and step % args.ckpt_every == 0:
             save_ckpt_now(step, loss_buf[:step].detach().cpu())
+        if args.snap_every and step % args.snap_every == 0:
+            # 存一份 EMA 的 model 格式快照（含 cfg/args），供 sample_v3 采样做 KID-vs-step 标定
+            ema.store(model); ema.copy_to(model)
+            try:
+                save_model_pt(os.path.join(args.out, f"snap_{step}.pt"), step, {"snap": True})
+                print(f"SNAP step {step} -> snap_{step}.pt", flush=True)
+            finally:
+                ema.restore(model)
         if args.val_every and step % args.val_every == 0:   # val 与 ckpt 解耦
             log_val(step)
 

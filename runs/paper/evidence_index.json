@@ -1,301 +1,580 @@
 {
-  "schema_version": "paper_evidence_index_v1",
-  "generated_utc": "2026-11-24T05:25:00Z",
-  "note": "Paper/technical-report evidence pack. Paths relative to D:\\Pi. Every headline number in docs/61 should map to an entry here.",
-  "headline_results": {
-    "mo2_G2": {
-      "pi_B0_mean": 0.615,
-      "B2_64_mean": 0.1365,
-      "B2_32f_mean": 0.0485,
-      "T_VAE_mean": 0.329,
-      "T_1D_mean": 0.284,
-      "n_seeds_per_arm": 5,
-      "source": "runs/p3/final_stats.json"
-    },
-    "step1": {
-      "R_cfg1.0": 0.6582018491511935,
-      "R_ci95": [
-        0.609154726042304,
-        0.7070198483671403
-      ],
-      "guard_ratio": 0.9076186734386998,
-      "blind_pass": false,
-      "verdict": "FAIL",
-      "protocol_verdict": "STEP1-FAIL",
-      "source": "runs/genfloor/dit_p2_s0/step1_verdict.json"
-    },
-    "M2_local_gate": {
-      "A1_vae_psnr_mean": 27.447,
-      "A1_pooled_mse_psnr": 25.739,
-      "A2_heldout_G1": 1.0,
-      "A2_heldout_psnr": 35.03,
-      "QB_n_caps": 16,
-      "QB_recognizable_ai": 0,
-      "QB_R": 0.2895,
-      "QB_seed_guard": 0.9129,
-      "verdict": "M2-GENFLOOR-FAIL",
-      "M3": "not_started"
-    }
-  },
-  "files": [
+  "schema": "pi-evidence-index/v1",
+  "project": "pi-architecture",
+  "generated_at": "2026-11-29T16:04:55.840076+08:00",
+  "n_entries": 21,
+  "max_hash_bytes": 52428800,
+  "entries": [
     {
       "id": "E1",
-      "path": "runs/p3/final_stats.json",
-      "bytes": 3053,
-      "sha256": "4A58AE70607A4983F30C781B929CCBCD47F80863A4D873FB6BE309F33A5D1266",
-      "role": "mo2 5-seed final statistics (per-run G2, means, ranges, Welch tests)"
-    },
-    {
-      "id": "E1-fig",
-      "path": "runs/p3/final_summary.png",
-      "bytes": 36048,
-      "sha256": "86F8AE9429868F73E4FB45F9AD34700BFDF3E7C4E6C7E8B006B3A66AB110949A",
-      "role": "mo2 final summary figure"
+      "description": "mo2 主结果（5 seeds 5 arms）",
+      "key_numbers": "pi G2 0.615 vs 0.137/0.049/0.329/0.284; Holm all pass",
+      "artifacts": [
+        {
+          "path": "runs/p3/final_stats.json",
+          "exists": true,
+          "size": 3053,
+          "sha256": "4a58ae70607a4983f30c781b929ccbcd47f80863a4d873fb6be309f33a5d1266"
+        },
+        {
+          "path": "runs/p3/final_summary.png",
+          "exists": true,
+          "size": 36048,
+          "sha256": "86f8ae9429868f73e4fb45f9ad34700bfdf3e7c4e6c7e8b006b3a66ab110949a"
+        },
+        {
+          "path": "runs/p2/b2_64_eval/summary.json",
+          "exists": true,
+          "size": 47645,
+          "sha256": "e3223c3b3403b56849679417cd3d44aa51a134ef11b63fdab01b03c8ea3012c7"
+        },
+        {
+          "path": "runs/p2/b2_32f_eval/summary.json",
+          "exists": true,
+          "size": 47704,
+          "sha256": "c37784629b482698e2419fa6b5c98f136b4ee55f03614468ab2262e7b84487d7"
+        },
+        {
+          "path": "runs/p2/tvae_eval/summary.json",
+          "exists": true,
+          "size": 47619,
+          "sha256": "7278d2d4979265ad28bfcca14d2a37327d57e85d6cf0594b293df07cad2edd0f"
+        },
+        {
+          "path": "runs/p2/t1d_eval/summary.json",
+          "exists": true,
+          "size": 47603,
+          "sha256": "0407cdae921a0fb074c0aee52898baab5ea13af0e029f3ad61012f858a4839b3"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/27_π组合优势_证据节.md",
+          "sha256": "912ede9d471315400d96ff74d14814b33301726513c24da377f272e25543beb5"
+        },
+        {
+          "path": "docs/28_补完清单执行结果.md",
+          "sha256": "6604e56e0b09cc843afea71cef1e6d6a255c5a1a6455623d572e3cb71aa570f9"
+        }
+      ]
     },
     {
       "id": "E2",
-      "path": "runs/p2/b2_ae_check.json",
-      "bytes": 242,
-      "sha256": "703481601038CFE36EF8DF1231FB171C2CA73902DA4DA973280C4AA0248D155F",
-      "role": "T-Patch 64-token AE counter-shape roundtrip"
-    },
-    {
-      "id": "E2b",
-      "path": "runs/p2/b2t32_ae_check.json",
-      "bytes": 272,
-      "sha256": "87186E2C06F3799C74B65B26D195A462BD9AEEBC37CA6BF4BD61424873E1AEAA",
-      "role": "clean 32-token AE counter-shape roundtrip = 1.00"
-    },
-    {
-      "id": "E2c",
-      "path": "runs/p2/b2_64_eval/summary.json",
-      "bytes": 47645,
-      "sha256": "E3223C3B3403B56849679417CD3D44AA51A134EF11B63FDAB01B03C8EA3012C7",
-      "role": "T-Patch 64 eval summary"
-    },
-    {
-      "id": "E2d",
-      "path": "runs/p2/b2_32f_eval/summary.json",
-      "bytes": 47704,
-      "sha256": "C37784629B482698E2419FA6B5C98F136B4EE55F03614468AB2262E7B84487D7",
-      "role": "clean 32-token AE eval summary"
-    },
-    {
-      "id": "E2e",
-      "path": "runs/p2/tvae_eval/summary.json",
-      "bytes": 47619,
-      "sha256": "7278D2D4979265AD28BFCCA14D2A37327D57E85D6CF0594B293DF07CAD2EDD0F",
-      "role": "T-VAE eval summary"
-    },
-    {
-      "id": "E2f",
-      "path": "runs/p2/t1d_eval/summary.json",
-      "bytes": 47603,
-      "sha256": "0407CDAE921A0FB074C0AEE52898BAAB5EA13AF0E029F3AD61012F858A4839B3",
-      "role": "T-1D eval summary"
+      "description": "mo2 解码器/token 数控制",
+      "key_numbers": "clean 32-tok AE roundtrip 1.00, G2 0.049; pi 32x20",
+      "artifacts": [
+        {
+          "path": "runs/p2/b2t32_ae_check.json",
+          "exists": true,
+          "size": 272,
+          "sha256": "87186e2c06f3799c74b65b26d195a462bd9aeebc37ca6bf4bd61424873e1aeaa"
+        },
+        {
+          "path": "runs/p2/b2_32f_eval/summary.json",
+          "exists": true,
+          "size": 47704,
+          "sha256": "c37784629b482698e2419fa6b5c98f136b4ee55f03614468ab2262e7b84487d7"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/27_π组合优势_证据节.md",
+          "sha256": "912ede9d471315400d96ff74d14814b33301726513c24da377f272e25543beb5"
+        }
+      ]
     },
     {
       "id": "E3",
-      "path": "runs/p2/advantage_stats.json",
-      "bytes": 1167,
-      "sha256": "7CF2BD82FFFCEE22BEFAE742F68CFD23326C28FF819146CFD0E662338B43BCF1",
-      "role": "advantage statistics for early 2-seed comparison (historical)"
+      "description": "重建-组合反相关",
+      "key_numbers": "roundtrip pi~0.08 < patch32 0.30 < patch64 0.95; G2 reversed",
+      "artifacts": [],
+      "docs": [
+        {
+          "path": "docs/27_π组合优势_证据节.md",
+          "sha256": "912ede9d471315400d96ff74d14814b33301726513c24da377f272e25543beb5"
+        }
+      ]
     },
     {
       "id": "E4",
-      "path": "runs/genfloor/dit_p2_s0/status.json",
-      "bytes": 2431,
-      "sha256": "8187A0151B754406FA6BDA6097B9C571936126AD778989FF04807050824D5762",
-      "role": "Step 1 training status and wall-clock accounting"
-    },
-    {
-      "id": "E4b",
-      "path": "runs/genfloor/dit_p2_s0/val_loss.csv",
-      "bytes": 806,
-      "sha256": "0F11B6944D0BA2CE31CBDADF329A6C16A10957C4909E7CB390384D72A8EE2BB2",
-      "role": "Step 1 val-loss curve"
+      "description": "Step1 训练事实",
+      "key_numbers": "50k/50k; best 34k val 0.9223",
+      "artifacts": [
+        {
+          "path": "runs/genfloor/dit_p2_s0/status.json",
+          "exists": true,
+          "size": 2431,
+          "sha256": "8187a0151b754406fa6bda6097b9c571936126ad778989ff04807050824d5762"
+        },
+        {
+          "path": "runs/genfloor/dit_p2_s0/val_loss.csv",
+          "exists": true,
+          "size": 806,
+          "sha256": "0f11b6944d0ba2ce31cbdadf329a6c16a10957c4909e7cb390384d72a8ee2bb2"
+        },
+        {
+          "path": "runs/genfloor/dit_p2_s0/loss.csv",
+          "exists": true,
+          "size": 788905,
+          "sha256": "2d22940e0957c16b81b9987546a90febdb2826508e68a00c02cbc13b9bc01926"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/56_Step1_patch2_DiT_结果.md",
+          "sha256": "455f14106dfd65eb065c661007972110d11f981fbab169d8b9e0b61ddeef22a2"
+        }
+      ]
     },
     {
       "id": "E5",
-      "path": "runs/genfloor/dit_p2_s0/step1_verdict.json",
-      "bytes": 8349,
-      "sha256": "35976BC00B0EC289107B382232857DFFB665B6827A85CBD2AFD72B1ABEE0B572",
-      "role": "Step 1 unique verdict: R/guard/blind"
-    },
-    {
-      "id": "E5b",
-      "path": "runs/genfloor/dit_p2_s0/eval_cfg/s0_cfg_r.json",
-      "bytes": 1340,
-      "sha256": "1124494E6FE74A7BC771A014D119E8F36DD809C5DA9E3B2EE2A25F74B8E00DB4",
-      "role": "Step 1 CFG R computation"
-    },
-    {
-      "id": "E5c",
-      "path": "runs/genfloor/dit_p2_s0/eval_step01/val1500_vs_base.json",
-      "bytes": 447701,
-      "sha256": "261C95C81BFB1DFA36E94A55BAB2D6B4097225A932F7CF1331A1174429A9AE8C",
-      "role": "Step 1 val1500 comparison"
+      "description": "Step1 R",
+      "key_numbers": "R 0.6582 CI[0.609,0.707]; baseline 0.148",
+      "artifacts": [
+        {
+          "path": "runs/genfloor/dit_p2_s0/step1_verdict.json",
+          "exists": true,
+          "size": 8349,
+          "sha256": "35976bc00b0ec289107b382232857dffb665b6827a85cbd2afd72b1abee0b572"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/56_Step1_patch2_DiT_结果.md",
+          "sha256": "455f14106dfd65eb065c661007972110d11f981fbab169d8b9e0b61ddeef22a2"
+        }
+      ]
     },
     {
       "id": "E6",
-      "path": "runs/genfloor/dit_p2_s0/blind/blind_scores_human.csv",
-      "bytes": 8490,
-      "sha256": "DACE1975E59A72ABB241BCE042D1E68D854F5619C077363A6966FD2E2ED53F5F",
-      "role": "4 human reviewers, 512 judgments"
-    },
-    {
-      "id": "E6b",
-      "path": "runs/genfloor/dit_p2_s0/blind/blind_sheet.png",
-      "bytes": 6257563,
-      "sha256": "2007463F38CDD3AF31848BBAD71553AA32096E8CD91F6B1552B84FEFD6AE5A82",
-      "role": "frozen blind sheet"
-    },
-    {
-      "id": "E6c",
-      "path": "runs/genfloor/dit_p2_s0/blind/blind_key.csv",
-      "bytes": 17256,
-      "sha256": "296209C3FE2D6A8A5084D2E72838B1A347E1946AD9DD6DF9C9153A47C4009B6D",
-      "role": "frozen blind key"
+      "description": "Step1 人工盲评",
+      "key_numbers": "111/oh/zzy/张三 17.19/92.19/89.06/1.56% -> FAIL",
+      "artifacts": [
+        {
+          "path": "runs/genfloor/dit_p2_s0/step1_verdict.json",
+          "exists": true,
+          "size": 8349,
+          "sha256": "35976bc00b0ec289107b382232857dffb665b6827a85cbd2afd72b1abee0b572"
+        },
+        {
+          "path": "runs/genfloor/dit_p2_s0/blind/blind_scores_human.csv",
+          "exists": true,
+          "size": 8490,
+          "sha256": "dace1975e59a72abb241bce042d1e68d854f5619c077363a6966fd2e2ed53f5f"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/56_Step1_patch2_DiT_结果.md",
+          "sha256": "455f14106dfd65eb065c661007972110d11f981fbab169d8b9e0b61ddeef22a2"
+        }
+      ]
     },
     {
       "id": "E7",
-      "path": "runs/genfloor/dit_p2_s0/blind/review_audit.json",
-      "bytes": 6298,
-      "sha256": "38EB714FA54D64E4CB2A1A24D2FA9279B7C1E9FFB4B828A3DE5216F9978FE801",
-      "role": "reviewer audit + user visual review"
+      "description": "用户目视复核",
+      "key_numbers": "three classes; almost no good images",
+      "artifacts": [
+        {
+          "path": "runs/genfloor/dit_p2_s0/blind/review_audit.json",
+          "exists": true,
+          "size": 6298,
+          "sha256": "38eb714fa54d64e4cb2a1a24d2fa9279b7c1e9ffb4b828a3de5216f9978fe801"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/59_Step1_负结果与方法学收口.md",
+          "sha256": "8d9437858a3c7cbb6c52758bc9fe75b489e77c3fd1a69875a39b8ce7d625678b"
+        }
+      ]
     },
     {
       "id": "E8",
-      "path": "runs/genfloor/dit_p2_s0/blind/paired_analysis.json",
-      "bytes": 1475,
-      "sha256": "8B91D911A7B83666B7BD6F6797102C1ABEC3BC7E55DC85B76AC03B7391F29C56",
-      "role": "paired auxiliary analysis (non-gating)"
+      "description": "评审审计",
+      "key_numbers": "4 raters 128/128; kappa artifacts",
+      "artifacts": [
+        {
+          "path": "runs/genfloor/dit_p2_s0/blind/review_audit.json",
+          "exists": true,
+          "size": 6298,
+          "sha256": "38eb714fa54d64e4cb2a1a24d2fa9279b7c1e9ffb4b828a3de5216f9978fe801"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/58_Step1人工盲评后_下一步计划.md",
+          "sha256": "ed46a832df599ddeeb3da4124436d3255f1c2d1d4580a25c4b3f6b0aded5c0c2"
+        }
+      ]
     },
     {
       "id": "E9",
-      "path": "runs/genfloor/dit_p2_s0/step1r/archive_manifest.json",
-      "bytes": 1671,
-      "sha256": "05B6F12E947C53579E07AF1A9365F68994BF77A2E39204003FDFA437037649B0",
-      "role": "SHA256 archive for original Step 1 evidence"
+      "description": "旧数据记忆化负结果",
+      "key_numbers": "2430->1529 unique; val 149 leak; 81 real-holdout 7.34-16.51 vs Gaussian 1.41",
+      "artifacts": [
+        {
+          "path": "runs/_review47/text_sensitivity_pi10.json",
+          "exists": true,
+          "size": 518,
+          "sha256": "08f31ed6395f22cacd88389f9b956dd76c7e18ca114be32a32170ee008f45ae9"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/43_架构下一步路线图.md",
+          "sha256": "c5d174fcd13fdc295452b102ba6f0527327434c07d9671ecd532f3e9fd3a2371"
+        }
+      ]
     },
     {
       "id": "E10",
-      "path": "runs/genfloor/dit_p2_s0/deviation_log.md",
-      "bytes": 7088,
-      "sha256": "FDD97939265C1AE8766892CDA8F7B2806D4BD31F2734B8558549FDD0AB840D4E",
-      "role": "D1-D5 deviations"
+      "description": "NN 记忆化距离",
+      "key_numbers": "0.052/0.057 vs real 1.25",
+      "artifacts": [],
+      "docs": [
+        {
+          "path": "docs/43_架构下一步路线图.md",
+          "sha256": "c5d174fcd13fdc295452b102ba6f0527327434c07d9671ecd532f3e9fd3a2371"
+        }
+      ]
     },
     {
       "id": "E11",
-      "path": "docs/27_π组合优势_证据节.md",
-      "bytes": 18689,
-      "sha256": "912EDE9D471315400D96FF74D14814B33301726513C24DA377F272E25543BEB5",
-      "role": "mo2 formal evidence write-up"
+      "description": "其他 NO-GO 背景",
+      "key_numbers": "C2 24.264dB; F1 R 0.128/0.159<0.30; CFG/x-pred/REPA only raise R",
+      "artifacts": [
+        {
+          "path": "runs/c2_go_no_go/summary.json",
+          "exists": true,
+          "size": 134353,
+          "sha256": "8cbd274b02d91d006f60669779bf700589611c1b09a57f1cbddcf9de577e8536"
+        },
+        {
+          "path": "runs/setgen_prep/summary.json",
+          "exists": false,
+          "note": "not found locally"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/50_C2重建GoNoGo_结果.md",
+          "sha256": "5a2f170a6a549dd6ebbbc0a11bed96fabd46dfceb968323f529c60ed1b3dae17"
+        },
+        {
+          "path": "docs/52_NO-GO分支_本地准备结果.md",
+          "sha256": "9e18ef55af0eaa045a09fb50fdf9303b688949545b1dbd3f605468706121d294"
+        },
+        {
+          "path": "docs/53_生成地板前置筛查_预注册.md",
+          "sha256": "eb592c5402c188377c55bf4dde31f19ad4d5b0aa15dd7514d5d1fb6497ae9e7c"
+        }
+      ]
     },
     {
       "id": "E12",
-      "path": "docs/43_架构下一步路线图.md",
-      "bytes": 47467,
-      "sha256": "C5D174FCD13FDC295452B102BA6F0527327434C07D9671ECD532F3E9FD3A2371",
-      "role": "dedup / true holdout / memorization control evidence"
+      "description": "P1 tokenizer 因子化",
+      "key_numbers": "A3 S-mask heldout 0.915; T3 1-seed G2 0.900",
+      "artifacts": [
+        {
+          "path": "runs/factorization/summary_p1.json",
+          "exists": true,
+          "size": 6316,
+          "sha256": "4d6e3676b620dc09860435d7d1b94843b6c0c8ee0907ec4072c0a1a771c26695"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/67_形状颜色因子化tokenizer_结果.md",
+          "sha256": "46113ce053fc630d1fc9d22a4a74eaef6466adace23c2355ff8db0c9278bd147"
+        }
+      ]
     },
     {
       "id": "E13",
-      "path": "docs/56_Step1_patch2_DiT_结果.md",
-      "bytes": 11162,
-      "sha256": "455F14106DFD65EB065C661007972110D11F981FBAB169D8B9E0B61DDEEF22A2",
-      "role": "Step 1 result document"
+      "description": "A2-CB 修复",
+      "key_numbers": "heldout 0.155->0.970; hue probe 0.745->0.075",
+      "artifacts": [
+        {
+          "path": "runs/factorization/evals/a2cb/eval.json",
+          "exists": true,
+          "size": 5742,
+          "sha256": "59e3937dc6d77ec8f0d734c33d2b2f6cfd609f25bbe54e063eaaec532182c176"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/71_形状颜色因子化A2修复_结果.md",
+          "sha256": "96bb179c065b0ec43883263615d70855abf6127814751c309915f7f331a4830d"
+        }
+      ]
     },
     {
       "id": "E14",
-      "path": "docs/59_Step1_负结果与方法学收口.md",
-      "bytes": 11588,
-      "sha256": "8D9437858A3C7CBB6C52758BC9FE75B489E77C3FD1A69875A39B8CE7D625678B",
-      "role": "negative-result closeout"
+      "description": "P2 文本路由",
+      "key_numbers": "GEN-2 5-seed G2 0.970",
+      "artifacts": [
+        {
+          "path": "runs/gen_improve/summary_p2.json",
+          "exists": true,
+          "size": 1952,
+          "sha256": "96049b3865ca4d3300fc4179f5387dcab69509b89c1a79476acfe9688981241d"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/69_Generator条件分离与对象绑定_结果.md",
+          "sha256": "ebab959b747fcfc6636d11e865f87f6a01a28bf7055598d299adca144ef34308"
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "description": "P3 C-FAIL",
+      "key_numbers": "piG0 0.985 vs T-VAE 0.970, delta +0.015",
+      "artifacts": [
+        {
+          "path": "runs/pi_adapt/evals/piG0_s0/eval.json",
+          "exists": true,
+          "size": 2129,
+          "sha256": "7f1eb419d9f9728a679fb50e1d205db1f30fc7da53d82396b896fd064927d4bd"
+        },
+        {
+          "path": "runs/pi_adapt/evals/piG0_s1/eval.json",
+          "exists": true,
+          "size": 2205,
+          "sha256": "fb233649207cbccf701911d95c67fbbc7c06d2f3e4d0f30eab5661cd5dc2ef9a"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/73_Pi生成器适配_结果.md",
+          "sha256": "f51a4dfcb7d35296fc5ab12e27bdb6e22ff8c3366c595828a7ed1d253476f5ee"
+        }
+      ]
     },
     {
       "id": "E16",
-      "path": "runs/m2/vae_recon_256.json",
-      "bytes": 1329,
-      "sha256": "6AE582F7773D859C4883616382587D556C501EC25D6704912B914EB00FB7B563",
-      "role": "M2-A-1 frozen SD-VAE 256^2 recon gate (val[256:768] 512 imgs; PSNR 27.447dB pooled 25.739; PASS)"
-    },
-    {
-      "id": "E16b",
-      "path": "runs/m2/qb/samples/pi_v2a/metrics.json",
-      "bytes": 269,
-      "sha256": "93DF60EA5A15468C1E1493615DFFEA74C44D8165013DC765563797512A464E55",
-      "role": "M2-Q-B pi_v2a 256^2 20k smoke: R=0.2895, seed RMS 0.9129; AI prescreen 0/16 recognizable; human review waived"
-    },
-    {
-      "id": "E16c",
-      "path": "docs/77_M2_本地过门_结果.md",
-      "bytes": 10493,
-      "sha256": "EE1542CAABF80E10A17B2BB20896A9C17D20ABFB14CFA5F14C2D6500E6F508EA",
-      "role": "M2 local gate writeup (A-1 PASS / A-2 PASS / Q-B FAIL; human review waived)"
-    },
-    {
-      "id": "E16d",
-      "path": "runs/m2/a2cb_256_eval/eval.json",
-      "bytes": 5707,
-      "sha256": "D447DA5545B62E72F99743C9610BEA2E9ED83B95BD6642A538EB556D6312C17C",
-      "role": "M2-A-2 A2-CB 256^2 tokenizer gate: heldout G1=1.000, PSNR 35.03, swap 0.975 (PASS)"
-    },
-    {
-      "id": "E16e",
-      "path": "runs/m2/a2cb_256/a2cb_ae.pt",
-      "bytes": 10093945,
-      "sha256": "4BACB1DBBE4B16DC665E7CB510417EB832DA358A0D5B14992B12F2AF6ED261A8",
-      "role": "M2-A-2 A2-CB 256^2 tokenizer ckpt (2.311M)"
+      "description": "M2 本地门",
+      "key_numbers": "A-1 PASS 27.447dB; Q-B 0/16 FAIL",
+      "artifacts": [
+        {
+          "path": "runs/m2/vae_recon_256.json",
+          "exists": true,
+          "size": 1329,
+          "sha256": "6ae582f7773d859c4883616382587d556c501ec25d6704912b914eb00fb7b563"
+        },
+        {
+          "path": "runs/m2/qb/samples/pi_v2a/metrics.json",
+          "exists": true,
+          "size": 269,
+          "sha256": "93df60ea5a15468c1e1493615dffea74c44d8165013dc765563797512a464e55"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/77_M2_本地过门_结果.md",
+          "sha256": "ee1542caabf80e10a17b2bb20896a9c17d20abfb14cfa5f14c2d6500e6f508ea"
+        }
+      ]
     },
     {
       "id": "E17",
-      "path": "runs/m2/speed_d2_sweep.json",
-      "bytes": 981,
-      "sha256": "9387469DF7EFE7EF7C01933AA8A832E09B1D1AEC9A5891599AA65E90DBA23D93",
-      "role": "docs/75 M1 speed: D2 patch2 vs patch4 token-budget ablation + batch sampling sweep + VAE encode rate (2026-11-23)"
-    },
-    {
-      "id": "E18b",
-      "path": "runs/m3/cloud/samples/pi_v2a/metrics.json",
-      "bytes": 255,
-      "sha256": "8B07641F81D08E49463F8A26882BE84AC81A89AA796B834660D938A66A16B801",
-      "role": "M3 sampling metrics: R=1.095, same-caption seed RMS 1.030 (16 caps x4 seeds)"
-    },
-    {
-      "id": "E18c",
-      "path": "runs/m3/cloud/train_run_info.json",
-      "bytes": 1104,
-      "sha256": "969D30442359A77AF57CFE9DF22A1001D5874392FF36E65868C9EB713C3A6D41",
-      "role": "M3 training run info + deviations (bounded op, geo_cap, lr1e-4)"
+      "description": "Scale-1 训练",
+      "key_numbers": "pi(lr5e-5) 80k val 0.908; DiT 80k best 0.923@62k; pi lr1e-4 diverges after 28k",
+      "artifacts": [
+        {
+          "path": "runs/scale/cloud/pi_327m_s0/val_loss.csv",
+          "exists": true,
+          "size": 610,
+          "sha256": "33219ca5419dc442dbf921b8b1e8629631bad59f25e6326c9aa38343ffc48bf8"
+        },
+        {
+          "path": "runs/scale/cloud/dit_314m_s0/val_loss.csv",
+          "exists": true,
+          "size": 610,
+          "sha256": "191a26046610a6c949350a3a2b103c59cd377115a3e05a5e0a7b3b9f4b972a73"
+        },
+        {
+          "path": "runs/scale/cloud/train.log",
+          "exists": true,
+          "size": 36963,
+          "sha256": "c256e5dcd1fc3f97fa960db48bf010d29cf5651604c216393bff39b256e25784"
+        },
+        {
+          "path": "runs/scale/cloud/pi_327m_s0/model_best.pt",
+          "exists": true,
+          "size": 1308573827,
+          "sha256": null,
+          "note": "skipped_large(>50MB)"
+        },
+        {
+          "path": "runs/scale/cloud/dit_314m_s0/model_best.pt",
+          "exists": true,
+          "size": 1257992023,
+          "sha256": null,
+          "note": "skipped_large(>50MB)"
+        },
+        {
+          "path": "runs/scale/cloud/pi_327m_lr1e4_best.pt",
+          "exists": false,
+          "note": "not found locally"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/83_放大训练结果.md",
+          "sha256": "6044dccdd7139bf007aa2e0f43068d8cc6c10a18ff2d09a133599694e347227c"
+        }
+      ]
     },
     {
       "id": "E18",
-      "path": "docs/79_M3_云端放大_结果.md",
-      "bytes": 11066,
-      "sha256": "FDF07E29E89F731F80E1387E4018729F74F0D71E51FAF428CD26C5474CD48459",
-      "role": "M3 result incl 5-rater human blind (M3-FAIL: pooled per-caption 37.5%, median 31.2%)"
+      "description": "Scale-1 采样指标",
+      "key_numbers": "R pi1.115/Dit1.281; KID pi0.309/Dit0.202; CLIP 0.215/0.232; div 0.136/0.162",
+      "artifacts": [
+        {
+          "path": "runs/scale/cloud/kid_final.json",
+          "exists": true,
+          "size": 352,
+          "sha256": "36bc5c261a737ce8ce7d82b1dc39848e9bd1a4ed00644f7f2aff1c10e2486eb4"
+        },
+        {
+          "path": "runs/scale/cloud/extracted/samples/pi_327m/metrics.json",
+          "exists": true,
+          "size": 258,
+          "sha256": "d6b7a28c470c9de356667ca35d5f4ccda97310ea4850e0bbc2cb4ccfe81b9074"
+        },
+        {
+          "path": "runs/scale/cloud/extracted/samples/dit_314m/metrics.json",
+          "exists": true,
+          "size": 258,
+          "sha256": "87e3e7d36ac9abcd9abc3ee0a5872d719a000cb035b7e19810609b8b15334a02"
+        },
+        {
+          "path": "runs/scale/cloud/extracted/samples/pi_327m/grid.png",
+          "exists": true,
+          "size": 6161454,
+          "sha256": "1b3dc93849d850b039087cb65992bb6918f7a2689476a92882bc95be0628e1e9"
+        },
+        {
+          "path": "runs/scale/cloud/extracted/samples/dit_314m/grid.png",
+          "exists": true,
+          "size": 5726510,
+          "sha256": "66c413fd50ca7c690bd4979055a68ed6b011bcfd263b20b5a9e1a4065442079e"
+        },
+        {
+          "path": "runs/scale/cloud/extracted/blind/pi_327m/blind_sheet.png",
+          "exists": true,
+          "size": 6274145,
+          "sha256": "ef5bd45274334ec121b262d40d3778a37e2da43846cd9850130f4be3b5f476fd"
+        },
+        {
+          "path": "runs/scale/cloud/extracted/blind/dit_314m/blind_sheet.png",
+          "exists": true,
+          "size": 5844951,
+          "sha256": "5085414bdec1878e75450de422540ef30d4141e5375cc495d02c20e59d1ad1ac"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/83_放大训练结果.md",
+          "sha256": "6044dccdd7139bf007aa2e0f43068d8cc6c10a18ff2d09a133599694e347227c"
+        }
+      ]
     },
     {
       "id": "E19",
-      "path": "runs/m3/cloud/blind/human_review_5raters.json",
-      "bytes": 4886,
-      "sha256": "A7F78EB598CD438A14A348E7A74F5A43AD8CCBB09A228FE940D15F81B872A0B0",
-      "role": "M3 5-reviewer blind aggregate: per-reviewer rates, pooled Wilson, Fleiss kappa, per-caption votes"
+      "description": "pi vs DiT latent 重合",
+      "key_numbers": "paired 0.794 (token-mean 0.961); portrait 0.708 < non 0.813; pixel cos 0.916/pearson 0.713",
+      "artifacts": [
+        {
+          "path": "runs/scale/cloud/latent_overlap_pi_vs_dit.json",
+          "exists": true,
+          "size": 1397,
+          "sha256": "36d3eae4c21c2207dfa3df4ea7be2e2c01fc64ff99461b15c6dbd42e660144a3"
+        },
+        {
+          "path": "runs/scale/cloud/pixel_overlap_pi_vs_dit.json",
+          "exists": true,
+          "size": 1459,
+          "sha256": "82c73ea11ab71b69234dd43363276285b9437540e87a82d4687c1609da988113"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/83_放大训练结果.md",
+          "sha256": "6044dccdd7139bf007aa2e0f43068d8cc6c10a18ff2d09a133599694e347227c"
+        },
+        {
+          "path": "docs/84_技术报告_v2_全量结果.md",
+          "sha256": "7fa0269c16678de6d5dc48fdad455dba8bbc9c3a91786caa3841bb7f23e720fe"
+        }
+      ]
     },
     {
-      "id": "E19b",
-      "path": "scripts/m3_aggregate_blind.py",
-      "bytes": 5825,
-      "sha256": "39FA05877568BF98A43012D47D1EB62F460D50074E1F0B402DC3EE42F32650F6",
-      "role": "M3 blind aggregation script"
+      "id": "E20",
+      "description": "人像重影/清晰度",
+      "key_numbers": "pi HF 0.398>DiT0.384; pi portrait sharp 0.0114<<non 0.0166",
+      "artifacts": [
+        {
+          "path": "runs/scale/cloud/sharpness_pi_vs_dit.json",
+          "exists": true,
+          "size": 618,
+          "sha256": "0107e8db8d0c1658d0331bb93ae61d771c752c2829c919418408e4a997a50374"
+        },
+        {
+          "path": "runs/scale/cloud/portrait_compare_pi_vs_dit.png",
+          "exists": true,
+          "size": 770831,
+          "sha256": "a44f601e3436d2cd76e133a4ba9289a88c37686350f5167e545d55e5cb2edbea"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/83_放大训练结果.md",
+          "sha256": "6044dccdd7139bf007aa2e0f43068d8cc6c10a18ff2d09a133599694e347227c"
+        }
+      ]
     },
     {
-      "id": "E19c",
-      "path": "scripts/m3_make_blind_html.py",
-      "bytes": 10834,
-      "sha256": "91D3EC246CEAE141A85EC62F528973C96645A933F4D3365F504E7D81498A395F",
-      "role": "M3 blind-review HTML generator (embedded images, zh captions)"
+      "id": "E21",
+      "description": "Scale-1 人工盲评正式 verdict",
+      "key_numbers": "per-caption pooled pi 37.5%(30/80) NOT / DiT 53.8%(43/80) USABLE(marginal); DiT>=pi on 5/5 raters, sign p=0.0625; 4 strict raters both<50%",
+      "artifacts": [
+        {
+          "path": "runs/scale/cloud/blind/scale1_verdict.json",
+          "exists": true,
+          "size": 2842,
+          "sha256": "b833e4a91b993c3fc2a87bdf9284e5d785042a5fec18b3f1b9343898934edbe7"
+        },
+        {
+          "path": "runs/scale/cloud/blind/scale1_blind_review.html",
+          "exists": true,
+          "size": 15848858,
+          "sha256": "fa5366860ec63667c6b6542348e0317f67676f06733316a378bcd0e55c56f154"
+        },
+        {
+          "path": "runs/scale/cloud/blind/README_SCALE1_BLIND.md",
+          "exists": true,
+          "size": 2361,
+          "sha256": "e2267518d38b51dd1daf9c8486d336a1a33b86074705372cd5cb9f58c4dba568"
+        }
+      ],
+      "docs": [
+        {
+          "path": "docs/83_放大训练结果.md",
+          "sha256": "6044dccdd7139bf007aa2e0f43068d8cc6c10a18ff2d09a133599694e347227c"
+        },
+        {
+          "path": "docs/84_技术报告_v2_全量结果.md",
+          "sha256": "7fa0269c16678de6d5dc48fdad455dba8bbc9c3a91786caa3841bb7f23e720fe"
+        },
+        {
+          "path": "docs/85_Workshop_Draft_v0.1.md",
+          "sha256": "38f65ad76479407a6b6d698bae94767164ce8d782399680cd32de6409cba1595"
+        }
+      ]
     }
   ]
 }

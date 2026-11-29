@@ -1,0 +1,18 @@
+{
+  "dir": "runs/m3/cloud/samples/pi_v2a",
+  "n": 64,
+  "shape": [
+    64,
+    256,
+    16
+  ],
+  "n_caps": 16,
+  "n_seeds_per_cap": [
+    4,
+    4,
+    4
+  ],
+  "same_caption_seed_rms_median": 1.0302,
+  "cross_caption_rms_median": 1.1284,
+  "R": 1.0952
+}

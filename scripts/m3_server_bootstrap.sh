@@ -5,6 +5,7 @@
 #   # 可选：SKIP_PIP=1 跳过装依赖；PI_VAE_HF / PI_CLIP_LOCAL 覆盖模型源
 set -euo pipefail
 ROOT="${PI_ROOT:-/root/pi}"
+PY="${PYTHON:-python3}"
 cd "$ROOT"
 BASE="https://www.modelscope.cn/datasets/DiffSynth-Studio/Qwen-Image-Self-Generated-Dataset/resolve/master"
 TARDIR="$ROOT/data/qwen_image/tars"
@@ -31,10 +32,10 @@ PY
 
 if [ "${SKIP_PIP:-0}" != "1" ]; then
   echo "[pip] installing deps (torch cu128 for sm_120 / 5090)"
-  python -m pip install -U pip
-  python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128 || \
+  $PY -m pip install -U pip
+  $PY -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128 || \
     echo "WARN: torch cu128 install failed; check base image torch"
-  python -m pip install diffusers transformers safetensors accelerate pillow numpy
+  $PY -m pip install diffusers transformers safetensors accelerate pillow numpy
 fi
 
 dl "$BASE/image_captions.jsonl" "$METADIR/image_captions.jsonl"
@@ -42,9 +43,10 @@ dl "$BASE/tars/diffusion_db.tar.part_aa" "$TARDIR/diffusion_db.tar.part_aa"
 
 export PI_VAE_HF="${PI_VAE_HF:-stabilityai/sd-vae-ft-mse}"
 export PI_CLIP_LOCAL="${PI_CLIP_LOCAL:-}"   # 空 => 用 HF openai/clip-vit-large-patch14
+export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
 
 echo "[build] qwen15k from part_aa"
-python scripts/prep_qwen_dataset.py \
+$PY scripts/prep_qwen_dataset.py \
   --tar "$TARDIR/diffusion_db.tar.part_aa" \
   --captions "$METADIR/image_captions.jsonl" \
   --images "$IMGDIR" \

@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "ckpt": "D:\\Pi\\runs\\factorization\\tokenizers\\a3_sraw\\a3_ae.pt",
+    "kind": "a3",
+    "cfg": {
+      "image_size": 128,
+      "in_ch": 3,
+      "shape_input": "raw",
+      "shape_in_ch": 1,
+      "color_in_ch": 3,
+      "shape_dim": 512,
+      "shape_grid": 8,
+      "shape_ch": 8,
+      "color_dim": 128,
+      "color_gh": 4,
+      "color_gw": 4,
+      "color_ch": 8,
+      "shape_width": 32,
+      "color_width": 32,
+      "mask_thr": 0.06
+    },
+    "res": 128,
+    "prep": "D:\\Pi\\data\\prepared",
+    "prefix": "mo2_128",
+    "heldout_prefix": "mo2_128_tokenheldout",
+    "n_seen": 40,
+    "n_heldout": 200,
+    "n_val": 80,
+    "probe": false,
+    "swap": true,
+    "params_m": 2.288668,
+    "token_shape": [
+      80,
+      8
+    ],
+    "load_note": "pi.models.ae_registry.load_ae",
+    "device": "cuda",
+    "elapsed_sec": 5.5
+  },
+  "calibration": {
+    "n": 240,
+    "both_acc": 1.0,
+    "left_acc": 1.0,
+    "right_acc": 1.0,
+    "left_hue_acc": 1.0,
+    "left_shape_acc": 1.0,
+    "right_hue_acc": 1.0,
+    "right_shape_acc": 1.0,
+    "threshold": 0.99,
+    "calibrated_ok": true,
+    "verdict": "OK"
+  },
+  "psnr": {
+    "val": {
+      "mean": 45.26136779785156,
+      "std": 0.04840872064232826,
+      "pooled": 45.261102743600645,
+      "n": 80
+    },
+    "val_decode_std": 0.13549239933490753
+  },
+  "collapse": {
+    "val_psnr_db": 45.26136779785156,
+    "val_decode_std": 0.13549239933490753,
+    "criteria": "val PSNR >= 20 dB 且 val per-image decode std >= 0.02（docs/66 §5.6）",
+    "train_fail": false
+  },
+  "roundtrip": {
+    "seen": {
+      "n": 40,
+      "both_acc": 1.0,
+      "left_acc": 1.0,
+      "right_acc": 1.0,
+      "left_hue_acc": 1.0,
+      "left_shape_acc": 1.0,
+      "right_hue_acc": 1.0,
+      "right_shape_acc": 1.0,
+      "decode_std": 0.13532710075378418,
+      "psnr": {
+        "mean": 45.27943801879883,
+        "std": 0.04108141362667084,
+        "pooled": 45.27924466501964,
+        "n": 40
+      },
+      "token_shape": [
+        80,
+        8
+      ]
+    },
+    "heldout": {
+      "n": 200,
+      "both_acc": 0.845,
+      "left_acc": 0.925,
+      "right_acc": 0.92,
+      "left_hue_acc": 0.975,
+      "left_shape_acc": 0.925,
+      "right_hue_acc": 0.975,
+      "right_shape_acc": 0.92,
+      "decode_std": 0.1342684030532837,
+      "psnr": {
+        "mean": 33.812965393066406,
+        "std": 4.692584037780762,
+        "pooled": 29.626119424048728,
+        "n": 200
+      },
+      "token_shape": [
+        80,
+        8
+      ]
+    }
+  },
+  "decomposition": {
+    "heldout_n": 200,
+    "counter_object": {
+      "n": 200,
+      "hue_acc": 0.95,
+      "shape_acc": 0.845,
+      "paired_acc": 0.845,
+      "cat_both_ok": 0.845,
+      "cat_hue_ok_shape_bad": 0.105,
+      "cat_shape_ok_hue_bad": 0.0,
+      "cat_both_bad": 0.05,
+      "snap_to_canonical_shape_rate": 1.0
+    },
+    "partner_object": {
+      "n": 200,
+      "hue_acc": 1.0,
+      "shape_acc": 1.0,
+      "paired_acc": 1.0
+    }
+  },
+  "mask_iou": {
+    "available": true,
+    "seen": {
+      "n": 40,
+      "mean_iou": 1.0,
+      "std_iou": 0.0,
+      "min_iou": 1.0,
+      "max_iou": 1.0,
+      "threshold": 0.05,
+      "gt_mask_source": "background_map(|img-bg|.max(dim=1) > 0.05)",
+      "pred_mask_source": "tokenizer.predict_mask/decode_mask (>0.5)"
+    },
+    "heldout": {
+      "n": 200,
+      "mean_iou": 0.9573800248526488,
+      "std_iou": 0.13286779157097542,
+      "min_iou": 0.4262295081967213,
+      "max_iou": 1.0,
+      "threshold": 0.05,
+      "gt_mask_source": "background_map(|img-bg|.max(dim=1) > 0.05)",
+      "pred_mask_source": "tokenizer.predict_mask/decode_mask (>0.5)"
+    }
+  },
+  "probe_hue": null,
+  "swap": {
+    "available": true,
+    "n_pairs": 20,
+    "n": 40,
+    "shape_fidelity": 0.875,
+    "color_fidelity": 1.0,
+    "directions": {
+      "shapeA_colorB": {
+        "n": 20,
+        "shape_fidelity": 0.9,
+        "color_fidelity": 1.0,
+        "shape_left_acc": 0.95,
+        "shape_right_acc": 0.9,
+        "color_left_acc": 1.0,
+        "color_right_acc": 1.0
+      },
+      "shapeB_colorA": {
+        "n": 20,
+        "shape_fidelity": 0.85,
+        "color_fidelity": 1.0,
+        "shape_left_acc": 1.0,
+        "shape_right_acc": 0.85,
+        "color_left_acc": 1.0,
+        "color_right_acc": 1.0
+      }
+    },
+    "protocol": "test_seen 两两配对 i↔i+1；shape from 一图 + color from 另一图；SceneJudge 评 shape/color 两物体同时命中。"
+  },
+  "swap_note": null,
+  "gates": {
+    "judge_calibrated": true,
+    "train_fail": false,
+    "tokenizer_pass": false,
+    "components": {
+      "seen_both_ge_0.95": {
+        "value": 1.0,
+        "threshold": 0.95,
+        "pass": true
+      },
+      "heldout_both_ge_0.90": {
+        "value": 0.845,
+        "threshold": 0.9,
+        "pass": false
+      },
+      "swap_required": true,
+      "swap_supported": true,
+      "swap_evaluated": true,
+      "swap_shape_ge_0.80": {
+        "value": 0.875,
+        "threshold": 0.8,
+        "pass": true,
+        "applicable": true
+      },
+      "swap_color_ge_0.90": {
+        "value": 1.0,
+        "threshold": 0.9,
+        "pass": true,
+        "applicable": true
+      }
+    }
+  }
+}

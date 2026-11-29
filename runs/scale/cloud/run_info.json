@@ -1,0 +1,34 @@
+{
+  "experiment": "Scale-1 (docs/82 v1.0)",
+  "prereg": "docs/82_放大训练_Scale1_预注册_v1.md",
+  "frozen": "2026-11-27",
+  "user_decisions": {
+    "machine": "single RTX4090",
+    "schedule": "serial: pi_v2a 327M then dit 314M",
+    "steps": 80000,
+    "budget_cap_cny": 50
+  },
+  "mission": {
+    "id": "2126262152618827776",
+    "type": "ssh_time",
+    "gpu": "RTX4090 24GB",
+    "host": "wp08.unicorn.org.cn",
+    "port": 18328,
+    "user": "JU4Emd",
+    "root": "/home/JU4Emd/pi",
+    "created_at_local": "2026-11-27T18:31:32+08:00",
+    "supplying_at_local": "2026-11-27T18:33:04+08:00"
+  },
+  "data": {
+    "plan": "qwen30k = qwen15k(part_aa) + qwen30k_b(part_ab), prompt-disjoint 24k/3k/3k (seed0)",
+    "source": "server-side download from ModelScope (part_aa + part_ab 43GB) + VAE/CLIP encode",
+    "why_server_download": "measured upload to instance = 0.9MB/s (1.92GB pack ~36min); server download = ~10.6MB/s (21.5GB ~34min); therefore server-side download has shorter total time. Upload compressed-pack path rejected.",
+    "deviation": "none vs docs/82 (server-side build as planned)"
+  },
+  "training": {
+    "pi": {"arm": "pi_v2a", "width": 768, "depth": 24, "heads": 12, "params_M": 327.10, "v2_op_mode": "bounded", "v2_geo_cap": true, "batch": 32, "grad_checkpoint": true, "snap_every": 20000, "ckpt_every": 20000},
+    "dit": {"arm": "dit", "width": 768, "depth": 24, "heads": 12, "params_M": 314.46, "batch": 32, "grad_checkpoint": true, "snap_every": 20000, "ckpt_every": 20000},
+    "sampling": "16cap x 4seed x 30step cfg3.0; plus snapshot sampling 40/60/80k for KID-vs-step"
+  },
+  "notes": "train_v2_fast.py patched to add --snap_every (EMA model-format snapshots, samplable). Local 4-step smoke verified snap has cfg/args/model."
+}

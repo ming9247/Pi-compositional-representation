@@ -1,0 +1,386 @@
+[
+  {
+    "cap_idx": 0,
+    "seed": 0,
+    "file": "dit_D2_c0_s0_0.png",
+    "caption": "A fox wearing a leather jacket and jeans."
+  },
+  {
+    "cap_idx": 0,
+    "seed": 1,
+    "file": "dit_D2_c0_s1_0.png",
+    "caption": "A fox wearing a leather jacket and jeans."
+  },
+  {
+    "cap_idx": 0,
+    "seed": 2,
+    "file": "dit_D2_c0_s2_0.png",
+    "caption": "A fox wearing a leather jacket and jeans."
+  },
+  {
+    "cap_idx": 0,
+    "seed": 3,
+    "file": "dit_D2_c0_s3_0.png",
+    "caption": "A fox wearing a leather jacket and jeans."
+  },
+  {
+    "cap_idx": 1,
+    "seed": 0,
+    "file": "dit_D2_c1_s0_0.png",
+    "caption": "Three sleek sports cars showcased in the dark."
+  },
+  {
+    "cap_idx": 1,
+    "seed": 1,
+    "file": "dit_D2_c1_s1_0.png",
+    "caption": "Three sleek sports cars showcased in the dark."
+  },
+  {
+    "cap_idx": 1,
+    "seed": 2,
+    "file": "dit_D2_c1_s2_0.png",
+    "caption": "Three sleek sports cars showcased in the dark."
+  },
+  {
+    "cap_idx": 1,
+    "seed": 3,
+    "file": "dit_D2_c1_s3_0.png",
+    "caption": "Three sleek sports cars showcased in the dark."
+  },
+  {
+    "cap_idx": 2,
+    "seed": 0,
+    "file": "dit_D2_c2_s0_0.png",
+    "caption": "A colorful star-shaped geometric pattern with a mystical symbolism."
+  },
+  {
+    "cap_idx": 2,
+    "seed": 1,
+    "file": "dit_D2_c2_s1_0.png",
+    "caption": "A colorful star-shaped geometric pattern with a mystical symbolism."
+  },
+  {
+    "cap_idx": 2,
+    "seed": 2,
+    "file": "dit_D2_c2_s2_0.png",
+    "caption": "A colorful star-shaped geometric pattern with a mystical symbolism."
+  },
+  {
+    "cap_idx": 2,
+    "seed": 3,
+    "file": "dit_D2_c2_s3_0.png",
+    "caption": "A colorful star-shaped geometric pattern with a mystical symbolism."
+  },
+  {
+    "cap_idx": 3,
+    "seed": 0,
+    "file": "dit_D2_c3_s0_0.png",
+    "caption": "A red-haired man smiling with a dark blue background."
+  },
+  {
+    "cap_idx": 3,
+    "seed": 1,
+    "file": "dit_D2_c3_s1_0.png",
+    "caption": "A red-haired man smiling with a dark blue background."
+  },
+  {
+    "cap_idx": 3,
+    "seed": 2,
+    "file": "dit_D2_c3_s2_0.png",
+    "caption": "A red-haired man smiling with a dark blue background."
+  },
+  {
+    "cap_idx": 3,
+    "seed": 3,
+    "file": "dit_D2_c3_s3_0.png",
+    "caption": "A red-haired man smiling with a dark blue background."
+  },
+  {
+    "cap_idx": 4,
+    "seed": 0,
+    "file": "dit_D2_c4_s0_0.png",
+    "caption": "A giant monster with red eyes and fangs emerges from a dark forest at night."
+  },
+  {
+    "cap_idx": 4,
+    "seed": 1,
+    "file": "dit_D2_c4_s1_0.png",
+    "caption": "A giant monster with red eyes and fangs emerges from a dark forest at night."
+  },
+  {
+    "cap_idx": 4,
+    "seed": 2,
+    "file": "dit_D2_c4_s2_0.png",
+    "caption": "A giant monster with red eyes and fangs emerges from a dark forest at night."
+  },
+  {
+    "cap_idx": 4,
+    "seed": 3,
+    "file": "dit_D2_c4_s3_0.png",
+    "caption": "A giant monster with red eyes and fangs emerges from a dark forest at night."
+  },
+  {
+    "cap_idx": 5,
+    "seed": 0,
+    "file": "dit_D2_c5_s0_0.png",
+    "caption": "A vibrant illustration of a musician playing a guitar."
+  },
+  {
+    "cap_idx": 5,
+    "seed": 1,
+    "file": "dit_D2_c5_s1_0.png",
+    "caption": "A vibrant illustration of a musician playing a guitar."
+  },
+  {
+    "cap_idx": 5,
+    "seed": 2,
+    "file": "dit_D2_c5_s2_0.png",
+    "caption": "A vibrant illustration of a musician playing a guitar."
+  },
+  {
+    "cap_idx": 5,
+    "seed": 3,
+    "file": "dit_D2_c5_s3_0.png",
+    "caption": "A vibrant illustration of a musician playing a guitar."
+  },
+  {
+    "cap_idx": 6,
+    "seed": 0,
+    "file": "dit_D2_c6_s0_0.png",
+    "caption": "Three musicians in traditional Mexican attire performing on stage."
+  },
+  {
+    "cap_idx": 6,
+    "seed": 1,
+    "file": "dit_D2_c6_s1_0.png",
+    "caption": "Three musicians in traditional Mexican attire performing on stage."
+  },
+  {
+    "cap_idx": 6,
+    "seed": 2,
+    "file": "dit_D2_c6_s2_0.png",
+    "caption": "Three musicians in traditional Mexican attire performing on stage."
+  },
+  {
+    "cap_idx": 6,
+    "seed": 3,
+    "file": "dit_D2_c6_s3_0.png",
+    "caption": "Three musicians in traditional Mexican attire performing on stage."
+  },
+  {
+    "cap_idx": 7,
+    "seed": 0,
+    "file": "dit_D2_c7_s0_0.png",
+    "caption": "A group of people sitting around a dining table with an EU flag in the background."
+  },
+  {
+    "cap_idx": 7,
+    "seed": 1,
+    "file": "dit_D2_c7_s1_0.png",
+    "caption": "A group of people sitting around a dining table with an EU flag in the background."
+  },
+  {
+    "cap_idx": 7,
+    "seed": 2,
+    "file": "dit_D2_c7_s2_0.png",
+    "caption": "A group of people sitting around a dining table with an EU flag in the background."
+  },
+  {
+    "cap_idx": 7,
+    "seed": 3,
+    "file": "dit_D2_c7_s3_0.png",
+    "caption": "A group of people sitting around a dining table with an EU flag in the background."
+  },
+  {
+    "cap_idx": 8,
+    "seed": 0,
+    "file": "dit_D2_c8_s0_0.png",
+    "caption": "A girl with green skin and golden braids, wearing a colorful decorated outfit."
+  },
+  {
+    "cap_idx": 8,
+    "seed": 1,
+    "file": "dit_D2_c8_s1_0.png",
+    "caption": "A girl with green skin and golden braids, wearing a colorful decorated outfit."
+  },
+  {
+    "cap_idx": 8,
+    "seed": 2,
+    "file": "dit_D2_c8_s2_0.png",
+    "caption": "A girl with green skin and golden braids, wearing a colorful decorated outfit."
+  },
+  {
+    "cap_idx": 8,
+    "seed": 3,
+    "file": "dit_D2_c8_s3_0.png",
+    "caption": "A girl with green skin and golden braids, wearing a colorful decorated outfit."
+  },
+  {
+    "cap_idx": 9,
+    "seed": 0,
+    "file": "dit_D2_c9_s0_0.png",
+    "caption": "A female character in a blue bodysuit, accompanied by a text-filled form on the side."
+  },
+  {
+    "cap_idx": 9,
+    "seed": 1,
+    "file": "dit_D2_c9_s1_0.png",
+    "caption": "A female character in a blue bodysuit, accompanied by a text-filled form on the side."
+  },
+  {
+    "cap_idx": 9,
+    "seed": 2,
+    "file": "dit_D2_c9_s2_0.png",
+    "caption": "A female character in a blue bodysuit, accompanied by a text-filled form on the side."
+  },
+  {
+    "cap_idx": 9,
+    "seed": 3,
+    "file": "dit_D2_c9_s3_0.png",
+    "caption": "A female character in a blue bodysuit, accompanied by a text-filled form on the side."
+  },
+  {
+    "cap_idx": 10,
+    "seed": 0,
+    "file": "dit_D2_c10_s0_0.png",
+    "caption": "A chef holding stacks of cash, with a background of clouds."
+  },
+  {
+    "cap_idx": 10,
+    "seed": 1,
+    "file": "dit_D2_c10_s1_0.png",
+    "caption": "A chef holding stacks of cash, with a background of clouds."
+  },
+  {
+    "cap_idx": 10,
+    "seed": 2,
+    "file": "dit_D2_c10_s2_0.png",
+    "caption": "A chef holding stacks of cash, with a background of clouds."
+  },
+  {
+    "cap_idx": 10,
+    "seed": 3,
+    "file": "dit_D2_c10_s3_0.png",
+    "caption": "A chef holding stacks of cash, with a background of clouds."
+  },
+  {
+    "cap_idx": 11,
+    "seed": 0,
+    "file": "dit_D2_c11_s0_0.png",
+    "caption": "Five sci-fi styled spaceships flying against a clear blue sky."
+  },
+  {
+    "cap_idx": 11,
+    "seed": 1,
+    "file": "dit_D2_c11_s1_0.png",
+    "caption": "Five sci-fi styled spaceships flying against a clear blue sky."
+  },
+  {
+    "cap_idx": 11,
+    "seed": 2,
+    "file": "dit_D2_c11_s2_0.png",
+    "caption": "Five sci-fi styled spaceships flying against a clear blue sky."
+  },
+  {
+    "cap_idx": 11,
+    "seed": 3,
+    "file": "dit_D2_c11_s3_0.png",
+    "caption": "Five sci-fi styled spaceships flying against a clear blue sky."
+  },
+  {
+    "cap_idx": 12,
+    "seed": 0,
+    "file": "dit_D2_c12_s0_0.png",
+    "caption": "A portrait in ukiyo-e style featuring a man with glasses and a beard."
+  },
+  {
+    "cap_idx": 12,
+    "seed": 1,
+    "file": "dit_D2_c12_s1_0.png",
+    "caption": "A portrait in ukiyo-e style featuring a man with glasses and a beard."
+  },
+  {
+    "cap_idx": 12,
+    "seed": 2,
+    "file": "dit_D2_c12_s2_0.png",
+    "caption": "A portrait in ukiyo-e style featuring a man with glasses and a beard."
+  },
+  {
+    "cap_idx": 12,
+    "seed": 3,
+    "file": "dit_D2_c12_s3_0.png",
+    "caption": "A portrait in ukiyo-e style featuring a man with glasses and a beard."
+  },
+  {
+    "cap_idx": 13,
+    "seed": 0,
+    "file": "dit_D2_c13_s0_0.png",
+    "caption": "A robot waves a flag in a bullfighting arena."
+  },
+  {
+    "cap_idx": 13,
+    "seed": 1,
+    "file": "dit_D2_c13_s1_0.png",
+    "caption": "A robot waves a flag in a bullfighting arena."
+  },
+  {
+    "cap_idx": 13,
+    "seed": 2,
+    "file": "dit_D2_c13_s2_0.png",
+    "caption": "A robot waves a flag in a bullfighting arena."
+  },
+  {
+    "cap_idx": 13,
+    "seed": 3,
+    "file": "dit_D2_c13_s3_0.png",
+    "caption": "A robot waves a flag in a bullfighting arena."
+  },
+  {
+    "cap_idx": 14,
+    "seed": 0,
+    "file": "dit_D2_c14_s0_0.png",
+    "caption": "A high-tech lizard in an underwater world."
+  },
+  {
+    "cap_idx": 14,
+    "seed": 1,
+    "file": "dit_D2_c14_s1_0.png",
+    "caption": "A high-tech lizard in an underwater world."
+  },
+  {
+    "cap_idx": 14,
+    "seed": 2,
+    "file": "dit_D2_c14_s2_0.png",
+    "caption": "A high-tech lizard in an underwater world."
+  },
+  {
+    "cap_idx": 14,
+    "seed": 3,
+    "file": "dit_D2_c14_s3_0.png",
+    "caption": "A high-tech lizard in an underwater world."
+  },
+  {
+    "cap_idx": 15,
+    "seed": 0,
+    "file": "dit_D2_c15_s0_0.png",
+    "caption": "A serene glacier lake at sunset, with calm waters reflecting the sky."
+  },
+  {
+    "cap_idx": 15,
+    "seed": 1,
+    "file": "dit_D2_c15_s1_0.png",
+    "caption": "A serene glacier lake at sunset, with calm waters reflecting the sky."
+  },
+  {
+    "cap_idx": 15,
+    "seed": 2,
+    "file": "dit_D2_c15_s2_0.png",
+    "caption": "A serene glacier lake at sunset, with calm waters reflecting the sky."
+  },
+  {
+    "cap_idx": 15,
+    "seed": 3,
+    "file": "dit_D2_c15_s3_0.png",
+    "caption": "A serene glacier lake at sunset, with calm waters reflecting the sky."
+  }
+]

@@ -66,3 +66,12 @@ data/qwen_image/
 
 # ---- 分片下载临时文件（*.pp000 / *.pp001 ...）----
 **/*.pp[0-9][0-9][0-9]
+
+# ---- v0.48 版本收尾：归档大件与自包含盲评页保留在盘、不入库 ----
+_release/*.zip
+_release/Pi_v0.47_release/
+_release/_tools/runs_dirs_inventory.tsv
+_release/_tools/cleanup_plan.tsv
+runs/**/*.tar
+runs/**/*.html
+runs/real/qwen15k/caps_full.json

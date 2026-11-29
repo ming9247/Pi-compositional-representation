@@ -57,8 +57,9 @@ def write_json(path: Path, obj, indent=None):
 
 
 def extract_images(tar_path: Path, images_dir: Path, n_target: int, max_scan: int,
-                   force: bool = False) -> dict:
-    """按 tar 顺序抽取前 n_target 张有效图，边抽边做内容 MD5 精确去重。"""
+                   force: bool = False, skip_n: int = 0) -> dict:
+    """按 tar 顺序抽取前 n_target 张有效图，边抽边做内容 MD5 精确去重。
+    skip_n>0 时先跳过前 skip_n 个图片成员（用于从大 tar 的后续段取另一批图）。"""
     out_dir = images_dir / "diffusion_db"
     out_dir.mkdir(parents=True, exist_ok=True)
     report_path = images_dir / "extract_report.json"
@@ -72,10 +73,14 @@ def extract_images(tar_path: Path, images_dir: Path, n_target: int, max_scan: in
     seen: dict[str, str] = {}
     records: list[dict] = []
     n_scan = n_dup = n_bad = n_small = 0
+    n_skip = skip_n
     with tarfile.open(tar_path, mode="r|") as tf:
         try:
             for m in tf:
                 if not m.isfile() or not m.name.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+                    continue
+                if n_skip > 0:
+                    n_skip -= 1
                     continue
                 n_scan += 1
                 f = tf.extractfile(m)
@@ -195,9 +200,23 @@ def make_split(caps: list[str], seed: int) -> dict:
     return out
 
 
-def encode_all(records: list[dict], out: Path, size: int, batch: int, device: str) -> dict:
+def encode_all(records: list[dict], out: Path, size: int, batch: int, device: str,
+               skip_vae: bool = False) -> dict:
     from pi.data.real_images import load_image_tensor
     from pi.models.vae_io import load_sd_vae
+
+    lat_path = out / "latents.npy"
+    if skip_vae and lat_path.exists():
+        L = np.load(lat_path)
+        mean = L.astype(np.float32).mean(axis=(0, 2, 3))
+        std = L.astype(np.float32).std(axis=(0, 2, 3), ddof=1).clip(1e-4)
+        meta = {
+            "scaling_factor": 0.18215, "latent_shape": list(L.shape[1:]),
+            "latent_channel_mean": mean.tolist(), "latent_channel_std": std.tolist(),
+            "recon_psnr_mean": None, "n": int(L.shape[0]),
+        }
+        print(f"[vae] skip_vae: reuse {L.shape} from {lat_path}", flush=True)
+        return meta
 
     vae, sf = load_sd_vae(device)
     print(f"[vae] loaded scaling_factor={sf}", flush=True)
@@ -293,8 +312,10 @@ def main():
     ap.add_argument("--max_scan", type=int, default=40000)
     ap.add_argument("--size", type=int, default=256)
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--skip_vae", action="store_true", help="复用已有 latents.npy，跳过 VAE 编码（仅重算 text_emb/manifest）")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--skip_n_images", type=int, default=0, help="跳过前 N 个图片成员后再抽取（大 tar 分段取图）")
     args = ap.parse_args()
 
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
@@ -307,7 +328,8 @@ def main():
     t_all = time.time()
     # 先多抽 3% 作为 caption 缺失/坏图的余量，再截到目标 n
     raw_target = args.n + max(200, int(args.n * 0.03))
-    extract = extract_images(tar_path, images, raw_target, args.max_scan, args.force)
+    extract = extract_images(tar_path, images, raw_target, args.max_scan, args.force,
+                             skip_n=args.skip_n_images)
     records, cap_stats = build_records(extract, caps_path)
     print(f"[caps] {cap_stats}", flush=True)
     if len(records) < min(1000, args.n):
@@ -334,7 +356,7 @@ def main():
     step = max(1, len(val_caps) // 32)
     write_json(out / "eval_caps_v2.json", val_caps[::step][:32])
 
-    meta = encode_all(records, out, args.size, args.batch, "cuda")
+    meta = encode_all(records, out, args.size, args.batch, "cuda", skip_vae=args.skip_vae)
     text_shapes = encode_text(records, out)
     make_grid(records, out)
 

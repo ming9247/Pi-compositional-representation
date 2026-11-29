@@ -107,7 +107,9 @@ def main():
     for i in range(0, N, 2048):
         c = np.asarray(Lmm[i:i + 2048], dtype=np.float64)  # (b,4,32,32)
         s += c.sum(axis=(0, 2, 3)); ss += (c ** 2).sum(axis=(0, 2, 3)); cnt += c.shape[0]
-    mean = (s / cnt).tolist(); var = (ss / cnt - (s / cnt) ** 2); std = np.sqrt(np.maximum(var, 0)).tolist()
+    HW = int(Lmm.shape[2] * Lmm.shape[3])
+    denom = cnt * HW
+    mean = (s / denom).tolist(); var = (ss / denom - (s / denom) ** 2); std = np.sqrt(np.maximum(var, 0)).tolist()
     man = {
         "dataset": "qwen30k", "n": int(N),
         "source": "merged qwen15k(part_aa) + qwen30k_b(part_ab); prompt-disjoint re-split seed0",

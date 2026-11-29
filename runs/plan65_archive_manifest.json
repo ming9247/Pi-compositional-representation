@@ -1,0 +1,102 @@
+{
+    "generated_at_local":  "2026-11-22T17:03:30+08:00",
+    "purpose":  "Plan 65 (docs/65) P1/P1b/P2/P3 key-artifact archive manifest; SHA256 for traceability. Route A close-out.",
+    "files":  [
+                  {
+                      "path":  "docs/67_形状颜色因子化tokenizer_结果.md",
+                      "sha256":  "46113ce053fc630d1fc9d22a4a74eaef6466adace23c2355ff8db0c9278bd147",
+                      "bytes":  11660,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "docs/69_Generator条件分离与对象绑定_结果.md",
+                      "sha256":  "ebab959b747fcfc6636d11e865f87f6a01a28bf7055598d299adca144ef34308",
+                      "bytes":  7236,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "docs/71_形状颜色因子化A2修复_结果.md",
+                      "sha256":  "96bb179c065b0ec43883263615d70855abf6127814751c309915f7f331a4830d",
+                      "bytes":  4635,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "docs/73_Pi生成器适配_结果.md",
+                      "sha256":  "f51a4dfcb7d35296fc5ab12e27bdb6e22ff8c3366c595828a7ed1d253476f5ee",
+                      "bytes":  4767,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "docs/74_计划65执行进度小结与下一步推进计划.md",
+                      "sha256":  "1f9f5ab11b4b6ee340cea4b18e993dabc5270711db15ae978e12ee92be7bd21b",
+                      "bytes":  12983,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/factorization/summary_p1.json",
+                      "sha256":  "4d6e3676b620dc09860435d7d1b94843b6c0c8ee0907ec4072c0a1a771c26695",
+                      "bytes":  6316,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/factorization/summary_p1.md",
+                      "sha256":  "cbedc846130d0a4fe4d1ea787a29237f3fd02f44167c54df33a3c7091349fdb2",
+                      "bytes":  1317,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/gen_improve/summary_p2.json",
+                      "sha256":  "96049b3865ca4d3300fc4179f5387dcab69509b89c1a79476acfe9688981241d",
+                      "bytes":  1952,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/factorization/evals/a2cb/eval.json",
+                      "sha256":  "59e3937dc6d77ec8f0d734c33d2b2f6cfd609f25bbe54e063eaaec532182c176",
+                      "bytes":  5742,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/pi_adapt/evals/piG0_s0/eval.json",
+                      "sha256":  "7f1eb419d9f9728a679fb50e1d205db1f30fc7da53d82396b896fd064927d4bd",
+                      "bytes":  2129,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/pi_adapt/evals/piG0_s1/eval.json",
+                      "sha256":  "fb233649207cbccf701911d95c67fbbc7c06d2f3e4d0f30eab5661cd5dc2ef9a",
+                      "bytes":  2205,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/pi_adapt/evals/piG0_s2/eval.json",
+                      "sha256":  "a407defae0f34d422ef14e3dda0c4362b7042c43eb2bad1a4ae86dd39902f6a3",
+                      "bytes":  2205,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/pi_adapt/evals/piG0_s3/eval.json",
+                      "sha256":  "91cc3735e20f7c7368b90026b962b1a166a643d9fab8190a5c0bbbfd5428b1b3",
+                      "bytes":  2205,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/pi_adapt/evals/piG0_s4/eval.json",
+                      "sha256":  "cbea3597a84f7daf5048d616329ea1da84e8ddd91490a4b6a7eb7e1148ff1ae3",
+                      "bytes":  2129,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/pi_adapt/evals/piG1_s0/eval.json",
+                      "sha256":  "d5e89c99cf0793627e7b4da7cee600bdf129774a24b1dae33b41249c5b67d120",
+                      "bytes":  2129,
+                      "exists":  true
+                  },
+                  {
+                      "path":  "runs/gen_diag/g0_summary.md",
+                      "sha256":  "7a3c65f8f74fadba1016bc0f14980ca6069177188909930fad59afa80a0b3aee",
+                      "bytes":  8969,
+                      "exists":  true
+                  }
+              ]
+}

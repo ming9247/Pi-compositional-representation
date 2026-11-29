@@ -1,0 +1,50 @@
+{
+  "summary": {
+    "n_pairs": 64,
+    "paired_pi_vs_dit_flat_median": 0.7935290785149298,
+    "paired_pi_vs_dit_tokenmean_median": 0.9612889518068497,
+    "baseline_pi_cross_seed_median": 0.39039314000904063,
+    "baseline_dit_cross_seed_median": 0.4893459342708828,
+    "baseline_pi_cross_cap_median": 0.3108491325698754,
+    "baseline_dit_cross_cap_median": 0.20637195788692742,
+    "n_portrait_caps": 5,
+    "paired_portrait_median": 0.707935510850784,
+    "paired_nonportrait_median": 0.8127435390926991
+  },
+  "per_caption": {
+    "c00": 0.8274726527623917,
+    "c01": 0.9209350826187153,
+    "c02": 0.7033081947821033,
+    "c03": 0.9192951320080865,
+    "c04": 0.9544161363590371,
+    "c05": 0.8113755146378638,
+    "c06": 0.7095295570520016,
+    "c07": 0.7774063865805305,
+    "c08": 0.7012793402270061,
+    "c09": 0.707935510850784,
+    "c10": 0.8545905571684114,
+    "c11": 0.8127435390926991,
+    "c12": 0.6219960860759454,
+    "c13": 0.7695062680614332,
+    "c14": 0.8288866620927626,
+    "c15": 0.7857337202969212
+  },
+  "per_caption_portrait": {
+    "c00": false,
+    "c01": false,
+    "c02": false,
+    "c03": true,
+    "c04": false,
+    "c05": false,
+    "c06": false,
+    "c07": true,
+    "c08": true,
+    "c09": true,
+    "c10": false,
+    "c11": false,
+    "c12": true,
+    "c13": false,
+    "c14": false,
+    "c15": false
+  }
+}
