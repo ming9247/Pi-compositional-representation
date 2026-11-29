@@ -1,0 +1,18 @@
+{
+  "pi_327m": {
+    "sharp_median": 0.015012209143193123,
+    "hf_median": 0.3980516165613137,
+    "sharp_portrait_median": 0.011374742155210737,
+    "sharp_nonportrait_median": 0.016610989275458957,
+    "hf_portrait_median": 0.3625680232718354,
+    "hf_nonportrait_median": 0.4115879522820721
+  },
+  "dit_314m": {
+    "sharp_median": 0.012367432156877762,
+    "hf_median": 0.38358003625661224,
+    "sharp_portrait_median": 0.011650118888318194,
+    "sharp_nonportrait_median": 0.012367432156877762,
+    "hf_portrait_median": 0.3625268067213714,
+    "hf_nonportrait_median": 0.40259480066444747
+  }
+}

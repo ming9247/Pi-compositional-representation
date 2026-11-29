@@ -1,0 +1,130 @@
+{
+  "experiment": "Scale-1 blind review",
+  "criterion": "per-caption discernible >= 50% (docs/82)",
+  "reviewers": [
+    "echo",
+    "U1(reviewer 3/16)",
+    "U2(reviewer 1/16)",
+    "7",
+    "jgg"
+  ],
+  "per_reviewer_counts": {
+    "echo": {
+      "pi_327m": {
+        "per_caption_yes": 6,
+        "per_image_yes": 15
+      },
+      "dit_314m": {
+        "per_caption_yes": 7,
+        "per_image_yes": 24
+      }
+    },
+    "U1(reviewer 3/16)": {
+      "pi_327m": {
+        "per_caption_yes": 3,
+        "per_image_yes": 9
+      },
+      "dit_314m": {
+        "per_caption_yes": 8,
+        "per_image_yes": 19
+      }
+    },
+    "U2(reviewer 1/16)": {
+      "pi_327m": {
+        "per_caption_yes": 1,
+        "per_image_yes": 1
+      },
+      "dit_314m": {
+        "per_caption_yes": 3,
+        "per_image_yes": 3
+      }
+    },
+    "7": {
+      "pi_327m": {
+        "per_caption_yes": 5,
+        "per_image_yes": 13
+      },
+      "dit_314m": {
+        "per_caption_yes": 9,
+        "per_image_yes": 19
+      }
+    },
+    "jgg": {
+      "pi_327m": {
+        "per_caption_yes": 15,
+        "per_image_yes": 52
+      },
+      "dit_314m": {
+        "per_caption_yes": 16,
+        "per_image_yes": 58
+      }
+    }
+  },
+  "arms": {
+    "pi_327m": {
+      "n_reviewers": 5,
+      "per_caption_pooled_rate": 0.375,
+      "per_caption_pooled_yes_n": [
+        30,
+        80
+      ],
+      "per_caption_wilson": [
+        0.2769401625800477,
+        0.484514771486096
+      ],
+      "per_caption_rater_mean": 0.375,
+      "per_caption_per_rater": {
+        "echo": 0.375,
+        "U1(reviewer 3/16)": 0.1875,
+        "U2(reviewer 1/16)": 0.0625,
+        "7": 0.3125,
+        "jgg": 0.9375
+      },
+      "per_image_pooled_rate": 0.28125,
+      "per_image_yes_n": [
+        90,
+        320
+      ],
+      "static_usable_50pct": false
+    },
+    "dit_314m": {
+      "n_reviewers": 5,
+      "per_caption_pooled_rate": 0.5375,
+      "per_caption_pooled_yes_n": [
+        43,
+        80
+      ],
+      "per_caption_wilson": [
+        0.4290416436680269,
+        0.6425218761121299
+      ],
+      "per_caption_rater_mean": 0.5375,
+      "per_caption_per_rater": {
+        "echo": 0.4375,
+        "U1(reviewer 3/16)": 0.5,
+        "U2(reviewer 1/16)": 0.1875,
+        "7": 0.5625,
+        "jgg": 1.0
+      },
+      "per_image_pooled_rate": 0.384375,
+      "per_image_yes_n": [
+        123,
+        320
+      ],
+      "static_usable_50pct": true
+    }
+  },
+  "paired_dit_minus_pi": {
+    "per_rater_delta_caps": {
+      "echo": 1,
+      "U1(reviewer 3/16)": 5,
+      "U2(reviewer 1/16)": 2,
+      "7": 4,
+      "jgg": 1
+    },
+    "mean_delta": 2.6,
+    "n_pos": 5,
+    "n_neg": 0,
+    "sign_test_p_two_sided": 0.0625
+  }
+}

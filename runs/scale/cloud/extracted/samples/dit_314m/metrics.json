@@ -1,0 +1,18 @@
+{
+  "dir": "runs/scale/cloud/samples/dit_314m",
+  "n": 64,
+  "shape": [
+    64,
+    256,
+    16
+  ],
+  "n_caps": 16,
+  "n_seeds_per_cap": [
+    4,
+    4,
+    4
+  ],
+  "same_caption_seed_rms_median": 1.0336,
+  "cross_caption_rms_median": 1.324,
+  "R": 1.281
+}

@@ -9,6 +9,12 @@ import time
 import paramiko
 
 HOST, PORT, USER, PASS = "wp08.unicorn.org.cn", 39523, "cme5g3", "ewhhLw07fT"
+# 允许用环境变量覆盖（M3b 每台机器连接信息不同）
+if os.environ.get("M3_HOST"):
+    HOST = os.environ["M3_HOST"]
+    PORT = int(os.environ.get("M3_PORT", "22"))
+    USER = os.environ["M3_USER"]
+    PASS = os.environ["M3_PASS"]
 
 
 def client(tries=5):
