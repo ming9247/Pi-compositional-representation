@@ -372,6 +372,9 @@ We thank the anonymous raters of the frozen blind reviews. This work received no
 \section*{Compute \& Data Statement}
 All experiments ran on consumer GPUs (a laptop RTX 4060 8\,GB for the controlled/synthetic study and speed baselines; RTX 4090/5090 cloud instances for the real-domain Step-1, M3 and Scale-1 runs); total cloud spend for the reported cloud runs was on the order of a few tens of USD. The synthetic mo2 family is programmatically generated (no license). The real-domain study uses a public self-generated dataset (Qwen-Image-Self-Generated-Dataset, \texttt{diffusion\_db} subset); frozen SD-VAE (ft-mse) and CLIP ViT-L/14 are used under their respective model licenses. No proprietary or personal data is used.
 
+\section*{Code \& Data Availability}
+Code, experiment scripts, and figure-generation recipes for this preprint are released at \url{https://github.com/ming9247/Pi-compositional-representation}; a citable Zenodo archive with a DOI accompanies this study. The synthetic data are programmatically generated, the real-domain data come from the public source described above, and model weights / large run artifacts are regenerable from the provided training scripts.
+
 \begin{thebibliography}{99}
 \small
 \bibitem{rombach2022ldm} R.~Rombach et al. High-Resolution Image Synthesis with Latent Diffusion Models. CVPR 2022.
