@@ -1,5 +1,7 @@
 # π-架构：以函数空间几何为核心的文生图框架
 
+> **🔗 代码仓库（与本文同源）**：[github.com/ming9247/Pi-compositional-representation](https://github.com/ming9247/Pi-compositional-representation)
+
 > 把每张图像视作一个连续图像函数 π（坐标 → 颜色场），
 > 用"函数基元集合"作为原生表征，用文本在函数空间里选取 / 求交 / 变换子流形。
 
