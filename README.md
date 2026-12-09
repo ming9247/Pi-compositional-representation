@@ -5,6 +5,8 @@
 
 这是一个**验证性研究项目**，目标是用尽可能小的规模回答：这套架构到底行不行。
 
+> **📌 最新定稿（2026-12-09）**：架构已**收束为单一真源** → [docs/114 Pi 完整架构·定稿](docs/114_Pi完整架构_定稿.md)；论文定稿为 **arXiv 预印本** → [docs/115 论文定稿 v4](docs/115_论文定稿_v4_arXiv.md)，投稿包在 [docs/arxiv/](docs/arxiv/)（`main.tex` + 9 图 + 提交说明）。**完整文档索引以 [docs/README.md](docs/README.md) 为准**（下文"当前状态"止于 v0.26，仅作历史留档）。
+
 > **版本收尾（v0.48，2026-11-29）**：本版完成**文档合并 + 数据清理 + 归档**，**不改任何研究结论**。
 > 清理释放约 **93GB**（D 盘可用 137→230GB）；结果类归档 `_release/Pi_v0.47_release.zip`，留存权重/数据集清单 `_release/RETAINED_DATA_MANIFEST.tsv`，删除明细 `_release/cleanup_manifest.tsv`。详见 [docs/06 版本进度](docs/06_版本进度.md)。
 
