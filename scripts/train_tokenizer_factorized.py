@@ -114,10 +114,11 @@ def build_model(args):
         # shape encoder 用 mask(+edge) 做 color-blind 输入；color encoder 吃 RGB。
         # 两支共享 anchors/attn_bias 空间先验，保证 slot k 对应同一区域。
         cfg = PiFactorCBConfig(
-            image_size=args.res, n_slots=32, width=args.width, depth=4, feat_dim=8,
+            image_size=args.res, n_slots=int(args.n_slots), width=args.width, depth=4, feat_dim=8,
             coord_bands=args.coord_bands, max_freq=args.max_freq, k_min=4,
             shape_in_ch=int(args.shape_in_ch), color_in_ch=3,
             mask_thr=args.mask_thr, use_edge=bool(args.use_edge),
+            shape_source=args.shape_source,
         )
         model = PiFactorizedTokenizerCB(cfg)
         return model, dict(cfg.__dict__)
@@ -261,6 +262,9 @@ def main():
                          "若显式给定，会相应设定 use_edge")
     ap.add_argument("--use_edge", type=_bool, default=True,
                     help="A2-CB 是否在 mask 上叠加 edge（默认 True，即 shape_in_ch=2）")
+    ap.add_argument("--shape_source", type=str, default="mask",
+                    choices=["mask", "lum", "lumnorm", "leaky"],
+                    help="A2-CB shape 分支输入来源消融：mask(oracle)/lum/lumnorm/leaky")
     ap.add_argument("--res", type=int, default=128)
     ap.add_argument("--steps", type=int, default=10000)
     ap.add_argument("--batch", type=int, default=16, help="A3 也可 16")
@@ -273,6 +277,7 @@ def main():
     # 容量 / 损失超参（一般不用改）
     ap.add_argument("--width", type=int, default=192, help="A1/A2 encoder 宽度")
     ap.add_argument("--dec_width", type=int, default=384, help="A1 decoder 宽度")
+    ap.add_argument("--n_slots", type=int, default=32, help="A2-CB 槽位数（32/48/64）")
     ap.add_argument("--coord_bands", type=int, default=12,
                     help="A1/A2 Fourier 坐标频带数（A0 128² 正式配置=12）")
     ap.add_argument("--max_freq", type=float, default=16.0,
@@ -322,9 +327,12 @@ def main():
     model = model.to(dev)
     nparam = sum(p.numel() for p in model.parameters()) / 1e6
     total_latent = int(model.n_tokens * model.latent_ch)
-    assert total_latent == TOTAL_LATENT, f"总 latent 必须=640，得到 {total_latent}"
-    if hasattr(model, "total_latent"):
-        assert int(model.total_latent) == TOTAL_LATENT
+    if args.kind == "a2cb":
+        assert total_latent in (640, 960, 1280), f"A2-CB 总 latent 应为 640/960/1280，得到 {total_latent}"
+    else:
+        assert total_latent == TOTAL_LATENT, f"总 latent 必须=640，得到 {total_latent}"
+        if hasattr(model, "total_latent"):
+            assert int(model.total_latent) == TOTAL_LATENT
     print(f"{args.kind} params = {nparam:.3f}M  n_tokens={model.n_tokens}  "
           f"latent_ch={model.latent_ch}  total_latent={total_latent}")
     print(f"cfg = {cfgd}")
@@ -390,12 +398,18 @@ def main():
           f"recon_std={ev['mean_std']:.4f}"
           + (f"  maskIoU={ev['mask_iou']:.4f}" if ev["mask_iou"] is not None else ""))
 
-    mu_s, sd_s = compute_stats(model, xtr, dev)
+    torch.cuda.empty_cache()
+    try:
+        mu_s, sd_s = compute_stats(model, xtr, dev, batch=max(1, args.batch))
+    except Exception as e:  # 大分辨率下 stats 可能 OOM；降级但不丢 checkpoint
+        print("compute_stats failed -> fallback stats:", e)
+        torch.cuda.empty_cache()
+        mu_s, sd_s = torch.zeros(model.latent_ch), torch.ones(model.latent_ch)
     print("latent stats: mean", np.round(mu_s.numpy(), 3), "sd", np.round(sd_s.numpy(), 3))
 
     gate = {
         "latent_dim": total_latent,
-        "latent_ok": total_latent == TOTAL_LATENT,
+        "latent_ok": total_latent in (640, 960, 1280),
         "n_tokens": int(model.n_tokens),
         "latent_ch": int(model.latent_ch),
         "params_m": float(nparam),
@@ -420,6 +434,7 @@ def main():
         "kind": args.kind,
         "shape_input": ("mask" if args.kind == "a2cb" else
                         (args.shape_input if args.kind == "a3" else "n/a")),
+        "shape_source": (args.shape_source if args.kind == "a2cb" else None),
         "gate": gate,
     }, ckpt_path)
     print("saved", ckpt_path)

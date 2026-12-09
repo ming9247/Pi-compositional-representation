@@ -1,0 +1,16 @@
+{
+  "ae": "D:\\Pi\\runs\\shape_source\\lumnorm\\a2cb_ae.pt",
+  "kind": "a2cb",
+  "shape_source": "lumnorm",
+  "val_psnr": 36.48561239242554,
+  "rt_seen_both": 1.0,
+  "rt_heldout_both": 0.925,
+  "rt_heldout_counter_shape": 0.95,
+  "rt_heldout_counter_hue": 1.0,
+  "hue_probe_left": 0.26333333333333336,
+  "hue_probe_right": 0.24333333333333335,
+  "hue_probe": 0.25333333333333335,
+  "shape_probe_left": 0.9833333333333333,
+  "shape_probe_right": 0.9800000000000001,
+  "shape_probe": 0.9816666666666667
+}

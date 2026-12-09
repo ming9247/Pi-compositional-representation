@@ -1,0 +1,114 @@
+[
+  {
+    "file": "setgen_c0_s0_0.png",
+    "arm": "setgen",
+    "caption": "sample_0",
+    "cap_idx": 0,
+    "seed": 0
+  },
+  {
+    "file": "setgen_c0_s1_0.png",
+    "arm": "setgen",
+    "caption": "sample_0",
+    "cap_idx": 0,
+    "seed": 1
+  },
+  {
+    "file": "setgen_c1_s0_0.png",
+    "arm": "setgen",
+    "caption": "sample_1",
+    "cap_idx": 1,
+    "seed": 0
+  },
+  {
+    "file": "setgen_c1_s1_0.png",
+    "arm": "setgen",
+    "caption": "sample_1",
+    "cap_idx": 1,
+    "seed": 1
+  },
+  {
+    "file": "setgen_c2_s0_0.png",
+    "arm": "setgen",
+    "caption": "sample_2",
+    "cap_idx": 2,
+    "seed": 0
+  },
+  {
+    "file": "setgen_c2_s1_0.png",
+    "arm": "setgen",
+    "caption": "sample_2",
+    "cap_idx": 2,
+    "seed": 1
+  },
+  {
+    "file": "setgen_c3_s0_0.png",
+    "arm": "setgen",
+    "caption": "sample_3",
+    "cap_idx": 3,
+    "seed": 0
+  },
+  {
+    "file": "setgen_c3_s1_0.png",
+    "arm": "setgen",
+    "caption": "sample_3",
+    "cap_idx": 3,
+    "seed": 1
+  },
+  {
+    "file": "setgen_c4_s0_0.png",
+    "arm": "setgen",
+    "caption": "sample_4",
+    "cap_idx": 4,
+    "seed": 0
+  },
+  {
+    "file": "setgen_c4_s1_0.png",
+    "arm": "setgen",
+    "caption": "sample_4",
+    "cap_idx": 4,
+    "seed": 1
+  },
+  {
+    "file": "setgen_c5_s0_0.png",
+    "arm": "setgen",
+    "caption": "sample_5",
+    "cap_idx": 5,
+    "seed": 0
+  },
+  {
+    "file": "setgen_c5_s1_0.png",
+    "arm": "setgen",
+    "caption": "sample_5",
+    "cap_idx": 5,
+    "seed": 1
+  },
+  {
+    "file": "setgen_c6_s0_0.png",
+    "arm": "setgen",
+    "caption": "sample_6",
+    "cap_idx": 6,
+    "seed": 0
+  },
+  {
+    "file": "setgen_c6_s1_0.png",
+    "arm": "setgen",
+    "caption": "sample_6",
+    "cap_idx": 6,
+    "seed": 1
+  },
+  {
+    "file": "setgen_c7_s0_0.png",
+    "arm": "setgen",
+    "caption": "sample_7",
+    "cap_idx": 7,
+    "seed": 0
+  },
+  {
+    "file": "setgen_c7_s1_0.png",
+    "arm": "setgen",
+    "caption": "sample_7",
+    "cap_idx": 7,
+    "seed": 1
+  }
+]

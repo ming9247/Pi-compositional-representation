@@ -44,13 +44,23 @@ def load_gen(gen_path, dev):
     repr_ = ck.get("repr", "patch_ae")
     vocab = build_mo_vocab()
     vocab.itos = ck["vocab"]; vocab.stoi = {w: i for i, w in enumerate(vocab.itos)}
-    dcfg = DiTConfig(**ck["dcfg"])
+    dcfg_dict = dict(ck["dcfg"])
+    for _k in ("route_mask", "route_kind", "route_filter"):
+        dcfg_dict.pop(_k, None)
+    dcfg = DiTConfig(**dcfg_dict)
     tenc = TextEncoder(len(vocab), max_len=dcfg.text_len, width=dcfg.text_width,
                        depth=dcfg.text_depth, heads=dcfg.heads)
     model = MMDiTMicro(dcfg, tenc).to(dev); model.load_state_dict(ck["model"]); model.eval()
     mu_s, sd_s = ck["stats"]
     mu_s = mu_s.to(dev) if isinstance(mu_s, torch.Tensor) else torch.tensor(mu_s, device=dev)
     sd_s = sd_s.to(dev) if isinstance(sd_s, torch.Tensor) else torch.tensor(sd_s, device=dev)
+    if repr_.startswith("a2cb") or repr_ == "pi_factorized_cb":
+        from pi.models.ae_registry import load_ae
+        ae, _k, _c, mu_s, sd_s = load_ae(ck["ae"], dev)
+        mu_s = mu_s.to(dev) if isinstance(mu_s, torch.Tensor) else torch.tensor(mu_s, device=dev)
+        sd_s = sd_s.to(dev) if isinstance(sd_s, torch.Tensor) else torch.tensor(sd_s, device=dev)
+        return {"kind": "a2cb", "ae": ae, "model": model, "vocab": vocab,
+                "mu_s": mu_s, "sd_s": sd_s, "dcfg": dcfg}
     if repr_.startswith("pi"):
         tok_path = ck["args"]["tokenizer"]
         fcfg = FuncConfig(**ck["fcfg"])

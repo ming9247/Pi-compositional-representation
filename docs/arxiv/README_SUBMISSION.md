@@ -26,7 +26,7 @@ pdflatex main.tex          # 第二遍解析交叉引用
 | 文件 | 对应正文 | 来源 |
 |---|---|---|
 | `fig1_arch.png` | Fig.1 架构示意 | `docs/assets/paper/fig_pi_v3_arch.png` |
-| `fig2_shape_source.png` | Fig.2 shape-source 消融 | `docs/assets/paper/fig_bench128_g2.png` |
+| `fig2_shape_source.png` | Fig.2 shape-source 消融 | `runs/shape_source/fig_shape_source.png` |
 | `fig3_cliff.png` | Fig.3 分辨率-保真 cliff | `runs/pi_transfer_diag/fig_pi_transfer.png` |
 | `fig4_refiner.png` | Fig.4 解码端重建 vs 生成 | `runs/griddecode_diag/refiner_compare_128.png` |
 | `fig5_fidelity_vs_g2.png` | Fig.5 保真 vs 组合主图 | `runs/griddecode_diag/routeB_fidelity_vs_G2.png` |

@@ -1,0 +1,23 @@
+{
+  "res": 128,
+  "n_pairs": 40,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "plain_full_prompt": {
+    "both": 1.0,
+    "hue": 1.0,
+    "shape": 1.0
+  },
+  "subspace_cfg": {
+    "both": 0.9583333333333334,
+    "hue": 0.9791666666666666,
+    "shape": 0.9916666666666667
+  },
+  "subspace_counter_subset": {
+    "n_objs": 102,
+    "shape_acc": 1.0
+  }
+}

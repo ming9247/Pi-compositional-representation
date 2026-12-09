@@ -1,0 +1,122 @@
+[
+  {
+    "psnr": 23.576574325561523,
+    "S_IoU": 0.8028816610766697,
+    "rt_G1": 0.75,
+    "rt_G2": 0.8,
+    "rt_counter_hue": 1.0,
+    "rt_counter_shape": 0.9,
+    "name": "mask48_s0",
+    "ae": "D:\\Pi\\runs\\ec_hardcal\\mask\\tok\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 23.986222743988037,
+    "S_IoU": 0.8266023056276474,
+    "rt_G1": 0.875,
+    "rt_G2": 0.75,
+    "rt_counter_hue": 0.975,
+    "rt_counter_shape": 0.825,
+    "name": "lumnorm48_s0",
+    "ae": "D:\\Pi\\runs\\ec_hardcal\\lumnorm\\tok\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 24.516258239746094,
+    "S_IoU": 0.8255246413430818,
+    "rt_G1": 0.9,
+    "rt_G2": 0.875,
+    "rt_counter_hue": 1.0,
+    "rt_counter_shape": 0.9,
+    "name": "mask32_s0",
+    "ae": "D:\\Pi\\runs\\ec_hardcal_seed\\32_mask_s0\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 23.776376247406006,
+    "S_IoU": 0.8110069952644184,
+    "rt_G1": 0.9,
+    "rt_G2": 0.85,
+    "rt_counter_hue": 0.975,
+    "rt_counter_shape": 0.925,
+    "name": "mask32_s1",
+    "ae": "D:\\Pi\\runs\\ec_hardcal_seed\\32_mask_s1\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 23.677737712860107,
+    "S_IoU": 0.8201745054152937,
+    "rt_G1": 0.85,
+    "rt_G2": 0.825,
+    "rt_counter_hue": 0.95,
+    "rt_counter_shape": 0.875,
+    "name": "mask32_s2",
+    "ae": "D:\\Pi\\runs\\ec_hardcal_seed\\32_mask_s2\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 24.028279781341553,
+    "S_IoU": 0.8487252894629931,
+    "rt_G1": 0.875,
+    "rt_G2": 0.825,
+    "rt_counter_hue": 1.0,
+    "rt_counter_shape": 0.825,
+    "name": "lumnorm32_s0",
+    "ae": "D:\\Pi\\runs\\ec_hardcal_seed\\32_lumnorm_s0\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 23.667328357696533,
+    "S_IoU": 0.8242092581058859,
+    "rt_G1": 0.775,
+    "rt_G2": 0.8,
+    "rt_counter_hue": 0.95,
+    "rt_counter_shape": 0.85,
+    "name": "lumnorm32_s1",
+    "ae": "D:\\Pi\\runs\\ec_hardcal_seed\\32_lumnorm_s1\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 24.149813652038574,
+    "S_IoU": 0.8469394909330268,
+    "rt_G1": 0.875,
+    "rt_G2": 0.775,
+    "rt_counter_hue": 0.975,
+    "rt_counter_shape": 0.8,
+    "name": "lumnorm32_s2",
+    "ae": "D:\\Pi\\runs\\ec_hardcal_seed\\32_lumnorm_s2\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 23.64410638809204,
+    "S_IoU": 0.7665116229817136,
+    "rt_G1": 0.775,
+    "rt_G2": 0.575,
+    "rt_counter_hue": 0.975,
+    "rt_counter_shape": 0.625,
+    "name": "mask48_s1",
+    "ae": "D:\\Pi\\runs\\ec_hardcal_seed\\48_mask_s1\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 22.882821559906006,
+    "S_IoU": 0.7718432819897462,
+    "rt_G1": 0.65,
+    "rt_G2": 0.675,
+    "rt_counter_hue": 1.0,
+    "rt_counter_shape": 0.8,
+    "name": "mask48_s2",
+    "ae": "D:\\Pi\\runs\\ec_hardcal_seed\\48_mask_s2\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 24.36368465423584,
+    "S_IoU": 0.8196971561931329,
+    "rt_G1": 0.9,
+    "rt_G2": 0.7,
+    "rt_counter_hue": 0.95,
+    "rt_counter_shape": 0.8,
+    "name": "lumnorm48_s1",
+    "ae": "D:\\Pi\\runs\\ec_hardcal_seed\\48_lumnorm_s1\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 23.3780837059021,
+    "S_IoU": 0.8072218626541362,
+    "rt_G1": 0.8,
+    "rt_G2": 0.675,
+    "rt_counter_hue": 0.925,
+    "rt_counter_shape": 0.825,
+    "name": "lumnorm48_s2",
+    "ae": "D:\\Pi\\runs\\ec_hardcal_seed\\48_lumnorm_s2\\a2cb_ae.pt"
+  }
+]

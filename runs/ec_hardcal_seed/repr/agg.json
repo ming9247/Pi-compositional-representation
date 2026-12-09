@@ -1,0 +1,54 @@
+{
+  "32_lumnorm": {
+    "n": 3,
+    "cntShape_mean": 0.8249999999999998,
+    "cntShape_range": [
+      0.8,
+      0.85
+    ],
+    "rtG2_mean": 0.7999999999999999,
+    "rtG2_range": [
+      0.775,
+      0.825
+    ]
+  },
+  "32_mask": {
+    "n": 3,
+    "cntShape_mean": 0.9,
+    "cntShape_range": [
+      0.875,
+      0.925
+    ],
+    "rtG2_mean": 0.85,
+    "rtG2_range": [
+      0.825,
+      0.875
+    ]
+  },
+  "48_lumnorm": {
+    "n": 3,
+    "cntShape_mean": 0.8166666666666668,
+    "cntShape_range": [
+      0.8,
+      0.825
+    ],
+    "rtG2_mean": 0.7083333333333334,
+    "rtG2_range": [
+      0.675,
+      0.75
+    ]
+  },
+  "48_mask": {
+    "n": 3,
+    "cntShape_mean": 0.775,
+    "cntShape_range": [
+      0.625,
+      0.9
+    ],
+    "rtG2_mean": 0.6833333333333332,
+    "rtG2_range": [
+      0.575,
+      0.8
+    ]
+  }
+}

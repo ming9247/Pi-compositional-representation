@@ -1,0 +1,21 @@
+{
+  "runs": [
+    {
+      "arm": "ec_hardcal_smoke",
+      "kind": "a2cb",
+      "G1": 0.0,
+      "G2": 0.0,
+      "decomp": {
+        "n": 80,
+        "hue_acc": 0.175,
+        "shape_acc": 0.3,
+        "paired_acc": 0.05,
+        "snap": 0.4
+      },
+      "per_seed_g2": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "res": 128,
+  "gen": "D:\\Pi\\runs\\pi_adapt\\piG0_s0\\gen.pt",
+  "n_pairs": 40,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "genA_identity": {
+    "both": 1.0,
+    "hue": 1.0,
+    "shape": 1.0
+  },
+  "compose_shapeA_colorB": {
+    "both": 0.9250000000000002,
+    "left": 0.9250000000000002,
+    "right": 1.0,
+    "hue": 1.0,
+    "shape": 0.9625
+  },
+  "counter_subset": {
+    "n_objs": 102,
+    "shape_acc": 0.9705882352941176
+  }
+}

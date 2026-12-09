@@ -642,6 +642,12 @@ class PiFactorCBConfig(FuncConfig):
     use_edge: bool = True       # True -> shape_in_ch=2；False -> shape_in_ch=1
     color_width: int = 64       # color encoder trunk 宽度（默认收窄以匹配 +20% 预算）
     color_depth: int = 2        # color encoder trunk 残差块数
+    # --- 方向二/组合泛化 E-A：shape 分支输入来源消融（oracle mask vs 无 mask）---
+    #   "mask"    : oracle 前景 mask(|x−bg|)+edge（原 A2-CB，用已知背景）
+    #   "lum"     : 亮度 Y=0.299R+0.587G+0.114B (+edge)（无 oracle，但含颜色/光照）
+    #   "lumnorm" : 逐图 min-max 归一化 Y (+edge)
+    #   "leaky"   : 原始 R、G 两通道（颜色泄漏对照下界）
+    shape_source: str = "mask"
 
 
 class PiFactorizedTokenizerCB(nn.Module):
@@ -662,8 +668,8 @@ class PiFactorizedTokenizerCB(nn.Module):
 
     def __init__(self, cfg: PiFactorCBConfig):
         super().__init__()
-        if int(cfg.n_slots) != 32:
-            raise ValueError(f"A2-CB 要求 n_slots=32，得到 {cfg.n_slots}")
+        if int(cfg.n_slots) not in (32, 48, 64):
+            raise ValueError(f"A2-CB 支持 n_slots in (32,48,64)，得到 {cfg.n_slots}")
         if int(cfg.feat_dim) != 8:
             raise ValueError(f"A2-CB 要求 feat_dim=8，得到 {cfg.feat_dim}")
         if int(cfg.shape_in_ch) not in (1, 2):
@@ -677,9 +683,9 @@ class PiFactorizedTokenizerCB(nn.Module):
 
         self.cfg = cfg
         self.h_dim = int(cfg.feat_dim)          # 每支 h 的维度 = 8
-        if self.n_tokens * (4 + 2 * self.h_dim) != TOTAL_LATENT:
+        if self.n_tokens * (4 + 2 * self.h_dim) not in (640, 960, 1280):
             raise ValueError(
-                f"A2-CB latent 必须=640，得到 {self.n_tokens}×(4+2×{self.h_dim})"
+                f"A2-CB latent 应为 640/960/1280，得到 {self.n_tokens}×(4+2×{self.h_dim})"
                 f"={self.n_tokens * (4 + 2 * self.h_dim)}")
 
         def _func_cfg(**overrides):
@@ -723,10 +729,32 @@ class PiFactorizedTokenizerCB(nn.Module):
         return self.n_tokens * self.latent_ch
 
     def _shape_input(self, x: torch.Tensor) -> torch.Tensor:
-        """RGB -> 前景 mask(+edge)：只用 x 与固定 bg，不使用 label，color-blind。"""
-        return build_shape_input(x, "mask", self.bg,
-                                 in_ch=int(self.cfg.shape_in_ch),
-                                 thr=float(self.cfg.mask_thr))
+        """shape 分支输入，按 cfg.shape_source 选择来源。
+
+        "mask" 用已知背景推前景 mask（oracle，color-blind）；
+        其余用亮度/颜色通道（无 oracle mask，会不同程度泄漏颜色）。
+        """
+        src = str(getattr(self.cfg, "shape_source", "mask"))
+        thr = float(self.cfg.mask_thr)
+        in_ch = int(self.cfg.shape_in_ch)
+        if src == "mask":
+            return build_shape_input(x, "mask", self.bg, in_ch=in_ch, thr=thr)
+        if src == "leaky":
+            si = torch.cat([x[:, 0:1], x[:, 1:2]], dim=1)          # R, G（颜色泄漏）
+            return si
+        lum = 0.299 * x[:, 0:1] + 0.587 * x[:, 1:2] + 0.114 * x[:, 2:3]
+        if src == "lum":
+            si = lum
+        elif src == "lumnorm":
+            flat = lum.flatten(2)
+            mn = flat.min(dim=2).values[..., None, None]
+            mx = flat.max(dim=2).values[..., None, None]
+            si = (lum - mn) / (mx - mn).clamp_min(1e-6)
+        else:
+            raise ValueError(f"未知 shape_source: {src}")
+        if in_ch == 2:
+            si = torch.cat([si, _edge_map(si)], dim=1)
+        return si
 
     def encode(self, x):
         """(B,3,H,W) -> (B,32,20) token=[mu2,sigma2,h_s8,h_c8]"""

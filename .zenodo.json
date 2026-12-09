@@ -1,0 +1,24 @@
+{
+  "title": "Pi: code and figures for a controlled study of compositional image representation",
+  "description": "Source code, experiment scripts, and figures accompanying the preprint 'What Makes an Image Representation Compositional? A Controlled Study with Honest Negatives, a Resolution-to-Factorization Story, and a Real-Domain Floor Probe'. Includes the factorized A2-CB tokenizer, the Pi function-primitive backbone arms, evaluation/probe scripts, and the paper's figures. Large run artifacts, datasets, and model weights are excluded (regenerable from the training scripts).",
+  "creators": [
+    {
+      "name": "Zhutong",
+      "affiliation": "School of Materials Science and Engineering, Hunan University of Science and Technology"
+    }
+  ],
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "version": "v4",
+  "publication_date": "2026-12-09",
+  "keywords": [
+    "compositional generalization",
+    "text-to-image",
+    "image representation",
+    "tokenization",
+    "negative results",
+    "controlled study"
+  ]
+}

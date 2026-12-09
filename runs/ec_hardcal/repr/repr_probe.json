@@ -1,0 +1,52 @@
+[
+  {
+    "psnr": 23.576574325561523,
+    "S_IoU": 0.8028816610766697,
+    "rt_G1": 0.75,
+    "rt_G2": 0.8,
+    "rt_counter_hue": 1.0,
+    "rt_counter_shape": 0.9,
+    "name": "mask48",
+    "ae": "D:\\Pi\\runs\\ec_hardcal\\mask\\tok\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 23.986222743988037,
+    "S_IoU": 0.8266023056276474,
+    "rt_G1": 0.875,
+    "rt_G2": 0.75,
+    "rt_counter_hue": 0.975,
+    "rt_counter_shape": 0.825,
+    "name": "lumnorm48",
+    "ae": "D:\\Pi\\runs\\ec_hardcal\\lumnorm\\tok\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 24.8589825630188,
+    "S_IoU": 0.8441716043404235,
+    "rt_G1": 0.85,
+    "rt_G2": 0.775,
+    "rt_counter_hue": 1.0,
+    "rt_counter_shape": 0.8,
+    "name": "leaky48",
+    "ae": "D:\\Pi\\runs\\ec_hardcal\\leaky\\tok\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 21.10325813293457,
+    "S_IoU": 0.7122473802395209,
+    "rt_G1": 0.375,
+    "rt_G2": 0.55,
+    "rt_counter_hue": 0.925,
+    "rt_counter_shape": 0.825,
+    "name": "mask32",
+    "ae": "D:\\Pi\\runs\\ec_hard\\mask\\tok\\a2cb_ae.pt"
+  },
+  {
+    "psnr": 20.66944122314453,
+    "S_IoU": 0.6509296283458422,
+    "rt_G1": 0.4,
+    "rt_G2": 0.225,
+    "rt_counter_hue": 0.95,
+    "rt_counter_shape": 0.45,
+    "name": "lumnorm32",
+    "ae": "D:\\Pi\\runs\\ec_hard\\lumnorm\\tok\\a2cb_ae.pt"
+  }
+]
