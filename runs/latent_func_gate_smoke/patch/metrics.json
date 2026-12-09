@@ -1,0 +1,26 @@
+{
+  "kind": "patch",
+  "params": 177134,
+  "n_tokens": 64,
+  "latent_ch": 10,
+  "total_latent": 640,
+  "steps": 30,
+  "batch": 16,
+  "lr": 0.001,
+  "final": {
+    "val_mse": 0.5558988647460937,
+    "val_l1": 0.5818740946451822,
+    "val_cosine": 0.6482510172526041,
+    "val_latent_psnr": 2.550042128745727
+  },
+  "val_history": [
+    {
+      "val_mse": 0.5558988647460937,
+      "val_l1": 0.5818740946451822,
+      "val_cosine": 0.6482510172526041,
+      "val_latent_psnr": 2.550042128745727,
+      "step": 30
+    }
+  ],
+  "manifest_recon_psnr_mean": 27.718839645385742
+}

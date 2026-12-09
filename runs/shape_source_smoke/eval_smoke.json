@@ -1,0 +1,16 @@
+{
+  "ae": "D:\\Pi\\runs\\shape_source_smoke\\a2cb_ae.pt",
+  "kind": "a2cb",
+  "shape_source": "lum",
+  "val_psnr": 17.216460704803467,
+  "rt_seen_both": 0.0,
+  "rt_heldout_both": 0.0,
+  "rt_heldout_counter_shape": 0.3,
+  "rt_heldout_counter_hue": 0.1,
+  "hue_probe_left": 0.41,
+  "hue_probe_right": 0.41333333333333333,
+  "hue_probe": 0.4116666666666666,
+  "shape_probe_left": 0.7033333333333334,
+  "shape_probe_right": 0.7100000000000001,
+  "shape_probe": 0.7066666666666668
+}

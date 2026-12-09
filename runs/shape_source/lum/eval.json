@@ -1,0 +1,16 @@
+{
+  "ae": "D:\\Pi\\runs\\shape_source\\lum\\a2cb_ae.pt",
+  "kind": "a2cb",
+  "shape_source": "lum",
+  "val_psnr": 37.120816707611084,
+  "rt_seen_both": 1.0,
+  "rt_heldout_both": 0.9,
+  "rt_heldout_counter_shape": 0.9,
+  "rt_heldout_counter_hue": 1.0,
+  "hue_probe_left": 0.2566666666666667,
+  "hue_probe_right": 0.245,
+  "hue_probe": 0.25083333333333335,
+  "shape_probe_left": 0.9283333333333333,
+  "shape_probe_right": 0.7783333333333334,
+  "shape_probe": 0.8533333333333334
+}

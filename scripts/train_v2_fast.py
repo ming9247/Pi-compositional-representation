@@ -198,7 +198,7 @@ def main():
         )
     )
     ap.add_argument("--arm", default="pi",
-                    choices=["dit", "mmdit", "pi", "pi_v2a", "pi_v2b", "setgen", "setgen_nogeo"])
+                    choices=["dit", "mmdit", "pi", "pi_v2a", "pi_v2b", "setgen", "setgen_nogeo", "setgen_dyn"])
     ap.add_argument("--v2_pos", choices=["none", "fourier"], default="none",
                     help="π_v2 位置编码模式（透传 ArmConfig.v2_pos）")
     ap.add_argument("--v2_op_mode", choices=["legacy", "bounded"], default="legacy",

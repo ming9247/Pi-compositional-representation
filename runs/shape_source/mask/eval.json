@@ -1,0 +1,16 @@
+{
+  "ae": "D:\\Pi\\runs\\shape_source\\mask\\a2cb_ae.pt",
+  "kind": "a2cb",
+  "shape_source": "mask",
+  "val_psnr": 36.92927837371826,
+  "rt_seen_both": 1.0,
+  "rt_heldout_both": 1.0,
+  "rt_heldout_counter_shape": 1.0,
+  "rt_heldout_counter_hue": 1.0,
+  "hue_probe_left": 0.17333333333333334,
+  "hue_probe_right": 0.195,
+  "hue_probe": 0.18416666666666667,
+  "shape_probe_left": 1.0,
+  "shape_probe_right": 1.0,
+  "shape_probe": 1.0
+}

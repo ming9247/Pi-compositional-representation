@@ -1,0 +1,16 @@
+{
+  "ae": "D:\\Pi\\runs\\shape_source\\leaky\\a2cb_ae.pt",
+  "kind": "a2cb",
+  "shape_source": "leaky",
+  "val_psnr": 36.92102909088135,
+  "rt_seen_both": 1.0,
+  "rt_heldout_both": 0.775,
+  "rt_heldout_counter_shape": 0.775,
+  "rt_heldout_counter_hue": 1.0,
+  "hue_probe_left": 0.3,
+  "hue_probe_right": 0.23500000000000001,
+  "hue_probe": 0.2675,
+  "shape_probe_left": 1.0,
+  "shape_probe_right": 1.0,
+  "shape_probe": 1.0
+}

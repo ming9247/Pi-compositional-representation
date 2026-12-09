@@ -1,0 +1,26 @@
+{
+  "kind": "func",
+  "params": 392839,
+  "n_tokens": 32,
+  "latent_ch": 20,
+  "total_latent": 640,
+  "steps": 30,
+  "batch": 16,
+  "lr": 0.001,
+  "final": {
+    "val_mse": 0.7896074523925781,
+    "val_l1": 0.713068613688151,
+    "val_cosine": 0.42355724589029947,
+    "val_latent_psnr": 1.0258876140516202
+  },
+  "val_history": [
+    {
+      "val_mse": 0.7896074523925781,
+      "val_l1": 0.713068613688151,
+      "val_cosine": 0.42355724589029947,
+      "val_latent_psnr": 1.0258876140516202,
+      "step": 30
+    }
+  ],
+  "manifest_recon_psnr_mean": 27.718839645385742
+}

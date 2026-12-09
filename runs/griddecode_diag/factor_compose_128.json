@@ -1,0 +1,35 @@
+{
+  "res": 128,
+  "n_pairs": 40,
+  "identity_seen": {
+    "both": 1.0,
+    "hue": 1.0,
+    "shape": 1.0
+  },
+  "compose_shapeA_colorB": {
+    "both": 0.875,
+    "left": 0.95,
+    "right": 0.925,
+    "hue": 0.9625,
+    "shape": 0.9624999999999999
+  },
+  "compose_shapeB_colorA": {
+    "both": 0.9,
+    "left": 0.925,
+    "right": 0.975,
+    "hue": 0.975,
+    "shape": 0.9624999999999999
+  },
+  "counter_subset": [
+    {
+      "tag": "shapeA+colorB",
+      "n_counter_objs": 36,
+      "counter_shape_acc": 0.9444444444444444
+    },
+    {
+      "tag": "shapeB+colorA",
+      "n_counter_objs": 44,
+      "counter_shape_acc": 0.9545454545454546
+    }
+  ]
+}

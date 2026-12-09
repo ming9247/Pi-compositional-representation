@@ -1,0 +1,6 @@
+{
+  "sf": 0.18215,
+  "pixel_psnr_func_vs_orig": 13.716836969484774,
+  "pixel_psnr_patch_vs_orig": 17.28312193030557,
+  "manifest_vae_floor_psnr": 27.718839645385742
+}

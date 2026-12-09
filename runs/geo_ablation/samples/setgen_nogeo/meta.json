@@ -1,0 +1,114 @@
+[
+  {
+    "file": "setgen_nogeo_c0_s0_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_0",
+    "cap_idx": 0,
+    "seed": 0
+  },
+  {
+    "file": "setgen_nogeo_c0_s1_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_0",
+    "cap_idx": 0,
+    "seed": 1
+  },
+  {
+    "file": "setgen_nogeo_c1_s0_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_1",
+    "cap_idx": 1,
+    "seed": 0
+  },
+  {
+    "file": "setgen_nogeo_c1_s1_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_1",
+    "cap_idx": 1,
+    "seed": 1
+  },
+  {
+    "file": "setgen_nogeo_c2_s0_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_2",
+    "cap_idx": 2,
+    "seed": 0
+  },
+  {
+    "file": "setgen_nogeo_c2_s1_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_2",
+    "cap_idx": 2,
+    "seed": 1
+  },
+  {
+    "file": "setgen_nogeo_c3_s0_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_3",
+    "cap_idx": 3,
+    "seed": 0
+  },
+  {
+    "file": "setgen_nogeo_c3_s1_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_3",
+    "cap_idx": 3,
+    "seed": 1
+  },
+  {
+    "file": "setgen_nogeo_c4_s0_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_4",
+    "cap_idx": 4,
+    "seed": 0
+  },
+  {
+    "file": "setgen_nogeo_c4_s1_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_4",
+    "cap_idx": 4,
+    "seed": 1
+  },
+  {
+    "file": "setgen_nogeo_c5_s0_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_5",
+    "cap_idx": 5,
+    "seed": 0
+  },
+  {
+    "file": "setgen_nogeo_c5_s1_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_5",
+    "cap_idx": 5,
+    "seed": 1
+  },
+  {
+    "file": "setgen_nogeo_c6_s0_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_6",
+    "cap_idx": 6,
+    "seed": 0
+  },
+  {
+    "file": "setgen_nogeo_c6_s1_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_6",
+    "cap_idx": 6,
+    "seed": 1
+  },
+  {
+    "file": "setgen_nogeo_c7_s0_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_7",
+    "cap_idx": 7,
+    "seed": 0
+  },
+  {
+    "file": "setgen_nogeo_c7_s1_0.png",
+    "arm": "setgen_nogeo",
+    "caption": "sample_7",
+    "cap_idx": 7,
+    "seed": 1
+  }
+]

@@ -113,6 +113,19 @@ class SetGenBackbone(nn.Module):
 
         self.in_proj = nn.Linear(cfg.token_dim, cfg.width)
 
+        # --- 动态几何（方向二变体）：从当前 token 内容预测 per-sample μ,σ ---
+        # 固定网格 μ0+dmu 仍是"基准/兜底"；动态支路在低噪声阶段(t→1)按内容微调几何。
+        self.use_dyn = bool(getattr(cfg, "setgen_dyn_geo", False))
+        if self.use_dyn:
+            hw = max(16, cfg.width // 2)
+            self.geo_mu = nn.Sequential(nn.Linear(cfg.width, hw), nn.SiLU(), nn.Linear(hw, 2))
+            self.geo_ls = nn.Sequential(nn.Linear(cfg.width, hw), nn.SiLU(), nn.Linear(hw, 2))
+            nn.init.zeros_(self.geo_mu[-1].weight); nn.init.zeros_(self.geo_mu[-1].bias)
+            nn.init.zeros_(self.geo_ls[-1].weight); nn.init.zeros_(self.geo_ls[-1].bias)
+            self.dyn_gate_t0 = float(getattr(cfg, "setgen_dyn_t0", 0.5))
+            self.dyn_gate_k = float(getattr(cfg, "setgen_dyn_k", 8.0))
+            self._last_dyn_mu = None
+
         # --- 几何元数据：μ 的固定网格锚点 + 零初始化修正；σ 的每槽位 log 尺度 ---
         self.register_buffer("mu0", _grid_coords(cfg.n_tokens), persistent=False)  # (N,2), 8×8 in [-1,1]
         self.dmu = nn.Parameter(torch.zeros(cfg.n_tokens, 2))                       # 零初始化 → μ 初始即网格
@@ -192,7 +205,21 @@ class SetGenBackbone(nn.Module):
         if self.fourier is not None:
             h = h + self.fourier(mu_eff)                 # 连续坐标嵌入（共享 MLP）
         c = self.t_embed(t)
-        bias = self.geometry_bias(mu_eff, sigma_eff)     # None → 退化为普通 set attention
+
+        # 动态几何：从内容特征预测 per-sample (μ,σ)，按 t 门控（t→1=数据期才信任）
+        if self.use_dyn:
+            b = h.shape[0]
+            base_mu = mu_eff if mu_eff.dim() == 3 else mu_eff[None].expand(b, -1, -1)   # (B,N,2)
+            base_sig = sigma_eff if sigma_eff.dim() == 3 else sigma_eff[None].expand(b, -1, -1)
+            res_mu = 0.35 * torch.tanh(self.geo_mu(h))     # (B,N,2)
+            res_ls = 0.5 * torch.tanh(self.geo_ls(h))      # (B,N,2)
+            w = torch.sigmoid(self.dyn_gate_k * (t.view(b, 1, 1) - self.dyn_gate_t0))  # (B,1,1)
+            mu_dyn = (base_mu + w * res_mu).clamp(-1.0, 1.0)
+            sig_dyn = (torch.log(base_sig.clamp_min(1e-3)) + w * res_ls).exp().clamp(0.25, 2.0)
+            self._last_dyn_mu = mu_dyn.detach()
+            bias = self.geometry_bias(mu_dyn, sig_dyn)     # (B,1,N,N)
+        else:
+            bias = self.geometry_bias(mu_eff, sigma_eff)   # None → 退化为普通 set attention
         use_ckpt = bool(getattr(self.cfg, "grad_checkpoint", False)) and self.training
         for blk in self.blocks:
             if use_ckpt:

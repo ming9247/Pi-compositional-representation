@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the preprint and this software release."
+title: "Pi: code and figures for a controlled study of compositional image representation"
+type: software
+authors:
+  - family-names: "Zhutong"
+    email: "3299393845@qq.com"
+    affiliation: "School of Materials Science and Engineering, Hunan University of Science and Technology"
+repository-code: "https://github.com/ming9247/Pi-compositional-representation"
+url: "https://github.com/ming9247/Pi-compositional-representation"
+license: MIT
+version: "v4"
+date-released: "2026-12-09"
+keywords:
+  - compositional generalization
+  - text-to-image
+  - image representation
+  - tokenization
+  - controlled study

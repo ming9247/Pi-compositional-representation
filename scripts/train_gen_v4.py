@@ -49,7 +49,7 @@ def render_batch(task, labels, vocab, omit_prob, text_drop, rng):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", choices=["c1", "c2"], required=True)
-    ap.add_argument("--repr", choices=["pi", "patch"], required=True)
+    ap.add_argument("--repr", choices=["pi", "patch", "a2cb"], required=True)
     ap.add_argument("--prefix", type=str, required=True)
     ap.add_argument("--tokenizer", type=str, default=None)
     ap.add_argument("--ae", type=str, default=None)
@@ -99,7 +99,7 @@ def main():
         Z, LAB = encode_all(ds)
         mu_s = Z.mean(dim=(0, 1)); sd_s = Z.std(dim=(0, 1)).clamp_min(1e-4)
         extra_common = {"fcfg": fcfg.__dict__, "repr": "pi_func"}
-    else:
+    elif args.repr == "patch":
         assert args.ae, "patch repr 需要 --ae"
         ack = torch.load(args.ae, map_location="cpu", weights_only=False)
         acfg = PatchAEConfig(**ack["cfg"])
@@ -120,6 +120,21 @@ def main():
 
         Z, LAB = encode_all(ds)
         extra_common = {"ae": args.ae, "ae_cfg": acfg.__dict__, "repr": "patch_ae"}
+    else:  # a2cb：任意 AE（走 ae_registry，按 ckpt 的 kind 分派）
+        from pi.models.ae_registry import load_ae
+        assert args.ae, "a2cb repr 需要 --ae"
+        ae, _akind, _acfg, mu_s, sd_s = load_ae(args.ae, dev)
+
+        def encode_all(dataset):
+            zs, labs = [], []
+            dl = torch.utils.data.DataLoader(dataset, batch_size=64, shuffle=False)
+            with torch.no_grad():
+                for x, _, _, lab in dl:
+                    zs.append(ae.encode(x.to(dev)).cpu()); labs.append(lab)
+            return torch.cat(zs), torch.cat(labs)
+
+        Z, LAB = encode_all(ds)
+        extra_common = {"ae": args.ae, "ae_cfg": _acfg, "repr": "a2cb", "ae_kind": _akind}
 
     print("latent", tuple(Z.shape), "mean", round(Z.mean().item(), 4),
           "std", round(Z.std().item(), 4))

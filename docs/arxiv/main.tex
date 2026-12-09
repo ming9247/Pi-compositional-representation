@@ -1,6 +1,9 @@
 % !TEX program = pdflatex
-% arXiv preprint source — compile with pdflatex (twice) or upload this folder to Overleaf.
+% arXiv preprint source -- compile with pdflatex (twice) or upload this folder to Overleaf.
 \documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
@@ -17,7 +20,7 @@
 \title{What Makes an Image Representation Compositional?\\[2pt]
 \large A Controlled Study with Honest Negatives, a Resolution-to-Factorization Story,\\ and a Real-Domain Floor Probe}
 
-\author{[Author list TBD] \\ \small [Affiliation TBD] \\ \small Target: arXiv preprint (cs.CV)}
+\author{Zhutong \\ \small School of Materials Science and Engineering, Hunan University of Science and Technology \\ \small \texttt{3299393845@qq.com}}
 \date{Preprint draft v4 --- \today}
 
 \begin{document}
@@ -364,7 +367,7 @@ Pre-registration + unique archival matrix; de-duplication with true hold-out (37
 Under a controlled microscope, \textbf{explicit shape/color factorization in the representation} --- not a color-blind encoder, an oracle mask, a high-fidelity conv decoder, tiling, or decode-side repair --- is the single load-bearing and scalable lever for composition: it yields near-ceiling held-out accuracy (generation G2 $\approx$ 0.985 at $128^2$; round-trip G2 1.000 at $256^2$) at modest fidelity, whereas a smooth function-primitive is $64^2$-local (resolution cliff 44.9$\rightarrow$19.3 dB) and can be rescued at higher resolution only by tiling (a fidelity repair, G2 0.61--0.68) whose decode-side ``improvements'' are reconstruction artifacts that harm generation (G2 0.615$\rightarrow$0.420). Capacity is not the bottleneck, $512^2$ is VRAM-bound, and --- because the representation is factorized --- composition lives in factor space and is controllable (counter shape 0.94--1.00). On the real domain, latent metrics can rise while perception fails, and a scaling probe crosses a usability floor while exposing a $\pi$ lr-instability and a val-loss/perception gap. We release a rigorous small-scale protocol and frame all claims --- including the negatives --- within an honest, controlled scope.
 
 \section*{Acknowledgments}
-We thank the anonymous raters of the frozen blind reviews. [Funding / institutional acknowledgments TBD.]
+We thank the anonymous raters of the frozen blind reviews. This work received no external funding.
 
 \section*{Compute \& Data Statement}
 All experiments ran on consumer GPUs (a laptop RTX 4060 8\,GB for the controlled/synthetic study and speed baselines; RTX 4090/5090 cloud instances for the real-domain Step-1, M3 and Scale-1 runs); total cloud spend for the reported cloud runs was on the order of a few tens of USD. The synthetic mo2 family is programmatically generated (no license). The real-domain study uses a public self-generated dataset (Qwen-Image-Self-Generated-Dataset, \texttt{diffusion\_db} subset); frozen SD-VAE (ft-mse) and CLIP ViT-L/14 are used under their respective model licenses. No proprietary or personal data is used.
