@@ -11,6 +11,9 @@ url: "https://github.com/ming9247/Pi-compositional-representation"
 license: MIT
 version: "v4"
 date-released: "2026-12-11"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25083582
 keywords:
   - compositional generalization
   - text-to-image
