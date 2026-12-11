@@ -2,6 +2,8 @@
 
 > **📄 论文预印本（Zenodo, 2026）DOI**：[10.5281/zenodo.25082892](https://doi.org/10.5281/zenodo.25082892)
 
+> **🧩 代码 DOI（Zenodo, 2026）**：[10.5281/zenodo.25083582](https://doi.org/10.5281/zenodo.25083582)
+
 > **🔗 代码仓库（与本文同源）**：[github.com/ming9247/Pi-compositional-representation](https://github.com/ming9247/Pi-compositional-representation)
 
 > 把每张图像视作一个连续图像函数 π（坐标 → 颜色场），

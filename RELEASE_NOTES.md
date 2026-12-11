@@ -23,4 +23,4 @@ Large arrays, datasets, and model weights are excluded (see `.gitignore`); regen
 
 ## Cite
 - **Paper DOI:** 10.5281/zenodo.25082892
-- **Code DOI:** minted by Zenodo for this release.
+- **Code DOI:** 10.5281/zenodo.25083582
