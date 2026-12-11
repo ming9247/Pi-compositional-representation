@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "title": "What Makes an Image Representation Compositional? A Controlled Study with Honest Negatives, a Resolution-to-Factorization Story, and a Real-Domain Floor Probe",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "description": "<p>We study what drives compositional generalization in text-to-image generation under compute budgets orders of magnitude smaller than large systems, holding data, generator, capacity and hyper-parameters fixed while varying only the image representation and its factorization. We report a coherent positive picture and several honest negatives. (i) Factorization, not the encoder input, solves controlled systematicity: a factorized shape/color decoder (S*C+(1-S)*B) reaches near-ceiling held-out accuracy (G2 ~ 0.98-1.0), even when the shape branch sees raw color channels rather than an oracle mask. (ii) The function-primitive (\"pi\") advantage is 64x64-local and does not transfer: pi leads at 64x64 (G2 0.615) but a smooth, low-pass function-primitive decoder has a resolution-fidelity cliff (recon 44.9/27.2/19.3 dB at 64/128/256), unfixable by cheap capacity, and pi falls to G2 0.168 at 128x128. (iii) Tiling is a fidelity repair, not a compositional lever: tiling with a transformer rescues pi (G2 0.607/0.675 at 128/256), but per-tile tokenizers face a crop-diversity x fixed-slot capacity ceiling (~21-&gt;27 dB), and tiling breaks a factorized tokenizer. (iv) Decode-side repair is a reconstruction artifact: overlapped tiling plus a GT-supervised conv refiner restores reconstruction to 43.5/43.8 dB, yet on generated images it degrades composition (generation G2 0.615-&gt;0.420). (v) The real lever is a global (non-tiled), explicitly factorized representation: at 128x128, high-frequency conv representations break the fidelity cliff (45 dB) but fail composition (G2 0.02/0.44), whereas a factorized A2-CB reaches generation G2 ~ 0.99 at only 37.5 dB -- fidelity is not composition; factorization is. (vi) Capacity is not the bottleneck (32 slots suffice; more slots add &lt;= +0.05 G2) and 512x512 is blocked by an 8 GB VRAM wall (256x256 is our validated ceiling). (vii) Composition lives in factor space and is controllable: swapping shape/color factors synthesizes unseen (counter) combinations (shape-acc 0.94 real / 0.97 generated), and a single-pass subspace-CFG sampler steers shape and color subspaces independently (held-out counter shape 1.00). Alongside, we report two real-domain negatives -- latent metrics can rise while human blind review fails (a 256x256 generation floor), and a data x parameter scaling probe crosses a usability floor while exposing a pi-specific learning-rate instability and a persistent val-loss/perception gap -- and a reusable evaluation protocol. All claims are framed within an honest, small-scale, controlled scope.</p>",
+    "creators": [
+      {
+        "name": "Zhutong",
+        "affiliation": "School of Materials Science and Engineering, Hunan University of Science and Technology"
+      }
+    ],
+    "keywords": [
+      "compositional generalization",
+      "text-to-image",
+      "image representation",
+      "tokenization",
+      "systematicity",
+      "negative results",
+      "controlled study"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "language": "eng",
+    "publication_date": "2026-12-11",
+    "related_identifiers": [
+      {
+        "relation": "isSupplementedBy",
+        "identifier": "https://github.com/ming9247/Pi-compositional-representation",
+        "resource_type": "software"
+      }
+    ]
+  }
+}
