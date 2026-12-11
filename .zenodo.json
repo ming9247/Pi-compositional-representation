@@ -1,6 +1,6 @@
 {
   "title": "Pi: code and figures for a controlled study of compositional image representation",
-  "description": "Source code, experiment scripts, and figures accompanying the preprint 'What Makes an Image Representation Compositional? A Controlled Study with Honest Negatives, a Resolution-to-Factorization Story, and a Real-Domain Floor Probe'. Includes the factorized A2-CB tokenizer, the Pi function-primitive backbone arms, evaluation/probe scripts, and the paper's figures. Large run artifacts, datasets, and model weights are excluded (regenerable from the training scripts).",
+  "description": "Source code, experiment scripts, and figures accompanying the preprint 'What Makes an Image Representation Compositional? A Controlled Study with Honest Negatives, a Resolution-to-Factorization Story, and a Real-Domain Floor Probe'. Includes the factorized A2-CB tokenizer, the Pi function-primitive backbone arms, evaluation/probe scripts, and the paper's figures. Large run artifacts, datasets, and model weights are excluded (regenerable from the training scripts). Paper (preprint) DOI: 10.5281/zenodo.25082892.",
   "creators": [
     {
       "name": "Zhutong",
@@ -12,7 +12,7 @@
   "access_right": "open",
   "language": "eng",
   "version": "v4",
-  "publication_date": "2026-12-09",
+  "publication_date": "2026-12-11",
   "keywords": [
     "compositional generalization",
     "text-to-image",
@@ -20,5 +20,12 @@
     "tokenization",
     "negative results",
     "controlled study"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "10.5281/zenodo.25082892",
+      "resource_type": "publication"
+    }
   ]
 }
