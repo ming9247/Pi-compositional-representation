@@ -10,10 +10,18 @@ repository-code: "https://github.com/ming9247/Pi-compositional-representation"
 url: "https://github.com/ming9247/Pi-compositional-representation"
 license: MIT
 version: "v4"
-date-released: "2026-12-09"
+date-released: "2026-12-11"
 keywords:
   - compositional generalization
   - text-to-image
   - image representation
   - tokenization
   - controlled study
+preferred-citation:
+  type: article
+  title: "What Makes an Image Representation Compositional? A Controlled Study with Honest Negatives, a Resolution-to-Factorization Story, and a Real-Domain Floor Probe"
+  authors:
+    - family-names: "Zhutong"
+  year: 2026
+  doi: "10.5281/zenodo.25082892"
+  url: "https://doi.org/10.5281/zenodo.25082892"
