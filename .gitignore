@@ -75,3 +75,9 @@ _release/_tools/cleanup_plan.tsv
 runs/**/*.tar
 runs/**/*.html
 runs/real/qwen15k/caps_full.json
+
+# ---- 取消远端追踪：本地保留但不再入库 ----
+/runs/cloud/
+/deploy/
+/scripts/_*
+runs/**/*.md
